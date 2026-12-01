@@ -995,9 +995,23 @@ body.site-brand .heating-check-promo .cta-primary {
     border: 2px solid #c6ff00 !important;
 }
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
 body.site-brand .services {
     background: #ffffff !important;
     color: #1f1a2e;
+    padding: 1.15rem 0 2.5rem !important;
 }
 
 body.site-brand .testimonials {
@@ -1245,32 +1259,49 @@ body.site-brand .services-kicker {
 
 body.site-brand .services .services-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 1rem !important;
+    gap: 0.85rem !important;
+    align-items: stretch;
 }
 
 body.site-brand .services .service-card {
-    padding: 1.15rem 1rem 1.25rem !important;
+    padding: 1rem 0.95rem 0.9rem !important;
     border: 1px solid #e6e6e6 !important;
+    border-radius: 16px;
     background: #ffffff !important;
     text-align: left;
+    box-shadow: none;
+}
+
+body.site-brand .services .service-card:hover {
+    transform: translateY(-2px);
+    border-color: #d5d5d5 !important;
+    background: #ffffff !important;
 }
 
 body.site-brand .services .service-card h3 {
     color: #1f1a2e !important;
-    font-size: 1.2rem !important;
-    line-height: 1.2 !important;
+    -webkit-text-fill-color: #1f1a2e !important;
+    font-family: Nunito, "Segoe UI", sans-serif;
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.01em;
+    line-height: 1.25 !important;
     text-wrap: balance;
-    margin-bottom: 0.4rem;
+    margin: 0 0 0.3rem;
 }
 
 body.site-brand .services .service-card p {
-    color: #1f1a2e !important;
+    color: #333333 !important;
+    -webkit-text-fill-color: #333333 !important;
+    margin: 0 0 0.7rem !important;
+    font-size: 0.95rem !important;
+    line-height: 1.45 !important;
 }
 
 body.site-brand .services .service-icon {
-    width: 56px;
-    height: 56px;
-    margin-bottom: 0.8rem !important;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 0.6rem !important;
     border-radius: 50%;
     background: #c6ff00;
     color: #1f1a2e;
@@ -1280,9 +1311,99 @@ body.site-brand .services .service-icon {
 }
 
 body.site-brand .services .service-icon svg {
-    width: 28px;
-    height: 28px;
+    width: 22px;
+    height: 22px;
     stroke: #1f1a2e !important;
+}
+
+body.site-brand .services .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    margin-top: auto;
+    font-size: 0.95rem;
+    line-height: 1.35;
+}
+
+body.site-brand .services-heating {
+    margin-top: 1.5rem;
+    max-width: 960px;
+}
+
+body.site-brand .services-heating .section-title {
+    font-size: clamp(1.45rem, 2.1vw, 1.8rem) !important;
+    text-align: left !important;
+    margin: 0 0 0.4rem !important;
+    line-height: 1.15 !important;
+}
+
+body.site-brand .services-heating .homepage-body {
+    max-width: 42rem;
+    margin: 0 0 0.9rem;
+    font-size: 1.02rem !important;
+    line-height: 1.55 !important;
+    color: #333333 !important;
+    -webkit-text-fill-color: #333333 !important;
+}
+
+body.site-brand .services-heating-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+body.site-brand .services-note {
+    background: #f7f7f5;
+    border: 1px solid #e6e6e6;
+    border-radius: 14px;
+    padding: 0.9rem 0.95rem;
+}
+
+body.site-brand .services-note h3 {
+    font-family: Nunito, "Segoe UI", sans-serif;
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    line-height: 1.3;
+    margin: 0 0 0.28rem;
+    color: #1f1a2e !important;
+    -webkit-text-fill-color: #1f1a2e !important;
+}
+
+body.site-brand .services-note p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: #333333 !important;
+    -webkit-text-fill-color: #333333 !important;
+}
+
+body.site-brand .services-heating-cta {
+    margin: 0.95rem 0 0 !important;
+}
+
+@media (max-width: 900px) {
+    body.site-brand .services {
+        padding: 0.85rem 0 2rem !important;
+    }
+
+    body.site-brand .services-heating .homepage-body {
+        padding: 0 !important;
+    }
+
+    body.site-brand .services-heating-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    body.site-brand .services-heating-grid {
+        grid-template-columns: 1fr;
+    }
+
+    body.site-brand .services .service-link {
+        min-height: 44px;
+        align-items: center;
+    }
 }
 
 body.site-brand .service-link,
