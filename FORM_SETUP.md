@@ -10,7 +10,7 @@ Live lead forms are Netlify Forms. Each form is static HTML with `data-netlify="
 | `heating-repair-request` | `/services/heating-repair/` |
 | `ac-repair-request` | `/services/ac-repair/` |
 
-`heating-repair-request` and `ac-repair-request` submit name, phone, ZIP, issue, optional SMS consent, `service_requested`, and the same UTM hidden fields as the $49 heating check. `src/js/main.js` posts them with `fetch` and fires the existing Google Ads form conversion only after Netlify accepts the submission.
+`heating-repair-request` and `ac-repair-request` submit name, phone, ZIP, issue, optional SMS consent, `service_requested`, and the same UTM hidden fields as the Heating Safety Check. `src/js/main.js` posts them with `fetch` and fires the existing Google Ads form conversion only after Netlify accepts the submission.
 
 The Formspree steps below are not how these forms are wired.
 
