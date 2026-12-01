@@ -720,7 +720,7 @@ function reportConfirmedLead(formName) {
     try {
         const leadLabels = {
             'homepage-contact': 'Homepage Contact Form Submission',
-            'heating-check': '$49 Heating Check',
+            'heating-check': 'Heating Safety Check',
             'heating-repair-request': 'Heating Repair Request',
             'ac-repair-request': 'AC Repair Request',
             'maintenance-request': 'Maintenance Request',
@@ -731,7 +731,7 @@ function reportConfirmedLead(formName) {
             event_label: leadLabels[formName] || 'Contact Form Submission'
         };
         if (formName === 'heating-check') {
-            leadEvent.offer = 'heating_check_49';
+            leadEvent.offer = 'heating_safety_check';
         } else if (formName === 'heating-repair-request') {
             leadEvent.offer = 'heating_repair';
         } else if (formName === 'ac-repair-request') {
@@ -757,9 +757,9 @@ function showHeatingCheckSuccess(form) {
     success.setAttribute('role', 'status');
     success.setAttribute('aria-live', 'polite');
     success.setAttribute('aria-atomic', 'true');
-    success.innerHTML = '<h2 id="hc-success-title" tabindex="-1">Your $49 Heating Check Request Was Received!</h2>'
-        + '<p>Thank you for contacting Crazy Comfort! We\'ve received your request for a $49 Heating Check. We will call you to confirm the time.</p>'
-        + '<p class="hc-success-note">Submitting this form requests an appointment. It does not confirm the time. Or ' + bookingAnchorHtml('$49 Heating Check success') + ' if you prefer to pick a time yourself.</p>'
+    success.innerHTML = '<h2 id="hc-success-title" tabindex="-1">Your Heating Safety Check Request Was Received!</h2>'
+        + '<p>Thank you for contacting Crazy Comfort! We\'ve received your request for a Heating Safety Check. We will call you to confirm the time.</p>'
+        + '<p class="hc-success-note">Submitting this form requests an appointment. It does not confirm the time. Or ' + bookingAnchorHtml('Heating Safety Check success') + ' if you prefer to pick a time yourself.</p>'
         + '<p class="hc-legal"><a href="/privacy-policy">Privacy Policy</a> | <a href="/terms-conditions">Terms &amp; Conditions</a></p>';
 
     if (card) {
