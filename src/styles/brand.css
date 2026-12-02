@@ -1,9 +1,10 @@
 /* Sitewide Crazy Comfort brand layer. Appended after main.css.
-   Header and footer still use assets/images/brand/wordmark.svg.
-   Favicon, app icons, and the social preview use the van logo:
+   Header and footer use the van logo (WebP, PNG fallback):
+   assets/images/brand/wordmark.webp
+   assets/images/brand/wordmark.png
+   Favicon, app icons, and the social preview use the same mark:
    assets/images/brand/favicon-logo.png
    assets/images/brand/og-share.png
-   assets/images/brand/wordmark.png
    Tokens below are the source of truth for the light theme. */
 
 :root {
@@ -18,7 +19,8 @@
     --cc-bg: #ffffff;
     --cc-bg-soft: #f7f7f5;
     --cc-line: #e6e6e6;
-    --cc-logo: url("/assets/images/brand/wordmark.svg");
+    --cc-logo: url("/assets/images/brand/wordmark.webp");
+    --cc-logo-ratio: 933 / 660;
     --cc-hero-image: url("/assets/images/brand/service-van.webp");
     --bg-body: var(--cc-bg);
     --bg-section: var(--cc-bg);
@@ -707,15 +709,22 @@ body.lp-light .logo a,
     overflow: visible !important;
 }
 
+body.site-brand .logo picture,
+body.lp-light .logo picture,
+.hc-logo picture,
+.footer-section picture {
+    display: flex;
+    align-items: center;
+    line-height: 0;
+}
+
 body.site-brand .logo-image,
 body.lp-light .logo-image,
 .hc-logo img,
 .footer-brand-logo {
-    height: 56px !important;
     width: auto !important;
-    max-width: 240px !important;
-    max-height: none !important;
     object-fit: contain;
+    object-position: left center;
     background: transparent !important;
 }
 
@@ -789,13 +798,15 @@ body.site-brand .footer span {
     body.site-brand .logo-image,
     body.lp-light .logo-image,
     .hc-logo img {
-        height: 72px !important;
-        max-width: 300px !important;
+        height: 68px !important;
+        max-height: 68px !important;
+        max-width: 140px !important;
     }
 
     .footer-brand-logo {
-        height: 84px !important;
-        max-width: 340px !important;
+        height: 120px !important;
+        max-height: 120px !important;
+        max-width: 200px !important;
     }
 }
 
@@ -1885,15 +1896,68 @@ body.site-brand .footer a:hover {
 }
 
 body.site-brand .logo-image,
-body.site-brand .footer-brand-logo,
 body.lp-light .logo-image,
 .hc-logo img {
-    aspect-ratio: 1100 / 540;
-    width: min(220px, 52vw) !important;
-    height: auto !important;
-    max-height: 72px !important;
+    aspect-ratio: var(--cc-logo-ratio) !important;
+    width: auto !important;
+    height: 42px !important;
+    max-width: 96px !important;
+    max-height: 42px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+    background: transparent !important;
+}
+
+.footer-brand-logo {
+    aspect-ratio: var(--cc-logo-ratio) !important;
+    display: block;
+    width: auto !important;
+    height: 96px !important;
+    max-width: 168px !important;
+    max-height: 96px !important;
+    margin: 0 auto 0.85rem !important;
     object-fit: contain !important;
     object-position: center !important;
+    background: transparent !important;
+}
+
+.footer-section picture + h3,
+.footer-brand-logo + h3 {
+    margin-top: 0;
+}
+
+@media (min-width: 769px) {
+    body.site-brand,
+    body.lp-light {
+        --header-height: 92px;
+        --total-header-height: calc(92px + var(--top-bar-height));
+    }
+
+    body.site-brand .logo-image,
+    body.lp-light .logo-image,
+    .hc-logo img {
+        height: 68px !important;
+        max-height: 68px !important;
+        max-width: 140px !important;
+    }
+
+    .footer-brand-logo {
+        height: 120px !important;
+        max-height: 120px !important;
+        max-width: 200px !important;
+        margin: 0 0 1rem !important;
+    }
+
+    .footer-section picture {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-section picture {
+        justify-content: center;
+        width: 100%;
+    }
 }
 
 .cc-price-badge {
@@ -2582,7 +2646,7 @@ body.site-brand .request-form select {
     }
 }
 
-/* Mobile header: keep the full wordmark inside the 56px bar, centered with Book and the menu. */
+/* Mobile header: keep the van badge inside the 56px bar, clear of Book and the menu. */
 @media (max-width: 768px) {
     body.site-brand .header,
     body.lp-light .header,
@@ -2618,11 +2682,11 @@ body.site-brand .request-form select {
     body.lp-light .header .logo-image,
     .hc-bar .hc-logo img {
         display: block !important;
-        height: 44px !important;
+        height: 42px !important;
         width: auto !important;
-        max-width: calc(100vw - 11.5rem) !important;
-        max-height: 44px !important;
-        aspect-ratio: 1100 / 540 !important;
+        max-width: 96px !important;
+        max-height: 42px !important;
+        aspect-ratio: var(--cc-logo-ratio) !important;
         object-fit: contain !important;
         object-position: left center !important;
         transform: none !important;

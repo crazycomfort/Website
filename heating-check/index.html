@@ -41,7 +41,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap"></noscript>
     <link rel="preload" as="image" href="/assets/images/brand/service-van-cut-600.avif" type="image/avif" media="(max-width: 899px)" fetchpriority="high">
-    <link rel="stylesheet" href="/dist/styles.css?v=202611260300">
+    <link rel="stylesheet" href="/dist/styles.css?v=202612021945">
     <style>
         .hc-page {
             background: #ffffff;
@@ -68,9 +68,11 @@
 
         .hc-logo img {
             display: block;
-            height: 56px;
+            height: 52px;
             width: auto;
-            max-height: none;
+            max-height: 52px;
+            max-width: 110px;
+            object-fit: contain;
             background: transparent;
         }
 
@@ -613,7 +615,7 @@
     <a href="#book" class="skip-to-content">Skip to booking form</a>
     <header class="hc-bar">
         <a href="/" class="hc-logo" aria-label="Crazy Comfort home">
-            <img src="/assets/images/brand/wordmark.svg" alt="Crazy Comfort">
+            <picture><source srcset="/assets/images/brand/wordmark.webp" type="image/webp"><img src="/assets/images/brand/wordmark.png" alt="Crazy Comfort" width="933" height="660" decoding="async"></picture>
         </a>
         <a class="hc-header-phone" href="tel:832-403-7466">832-403-7466</a>
     </header>
