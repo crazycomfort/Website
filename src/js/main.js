@@ -419,9 +419,57 @@ function initHeaderScroll() {
     setTimeout(updateHeader, 50);
 }
 
+function initServiceTileLight() {
+    if (document.documentElement.dataset.svcLight) return;
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('.svc-tile, .svc-mini'));
+    if (!tiles.length) return;
+    document.documentElement.dataset.svcLight = '1';
+    tiles.forEach(function (tile) { tile.classList.remove('is-lit'); });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(min-width: 900px)').matches) return;
+
+    var userMoved = false;
+    function clearLit() {
+        tiles.forEach(function (tile) { tile.classList.remove('is-lit'); });
+    }
+    function updateLit() {
+        if (!userMoved || window.scrollY < 80) {
+            clearLit();
+            return;
+        }
+        var mid = window.innerHeight * 0.5;
+        var bandTop = window.innerHeight * 0.32;
+        var bandBottom = window.innerHeight * 0.68;
+        var best = null;
+        var bestDist = Infinity;
+        tiles.forEach(function (tile) {
+            var rect = tile.getBoundingClientRect();
+            var center = rect.top + rect.height / 2;
+            if (center < bandTop || center > bandBottom) return;
+            var dist = Math.abs(center - mid);
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = tile;
+            }
+        });
+        tiles.forEach(function (tile) { tile.classList.toggle('is-lit', tile === best); });
+    }
+    window.addEventListener('scroll', function () {
+        userMoved = true;
+        updateLit();
+    }, { passive: true });
+    window.addEventListener('touchstart', function () {
+        userMoved = true;
+        updateLit();
+    }, { passive: true });
+}
+
 // Initialize immediately and on DOMContentLoaded
 initHeaderScroll();
+initServiceTileLight();
 document.addEventListener('DOMContentLoaded', initHeaderScroll);
+document.addEventListener('DOMContentLoaded', initServiceTileLight);
 requestAnimationFrame(() => initHeaderScroll());
 
 // Mobile menu toggle - Declare these first
