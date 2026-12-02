@@ -36,3 +36,9 @@
 # Temporary Instagram campaign link for the $49 Heating Check
 /49heat-ig                  /heating-check/?utm_source=instagram&utm_medium=social&utm_campaign=heating_check_49  302
 /49heat-ig/                 /heating-check/?utm_source=instagram&utm_medium=social&utm_campaign=heating_check_49  302
+
+# Short link to Crazy Comfort's Google review form.
+# 302 so a changed Place ID is not cached. Forced (!) so a file cannot shadow it.
+# Both slash forms go to the same external URL. A forced slash-to-slash rule would loop.
+/review                     https://search.google.com/local/writereview?placeid=ChIJaZ_a8wW1tkARS4Pvg8BcrSw  302!
+/review/                    https://search.google.com/local/writereview?placeid=ChIJaZ_a8wW1tkARS4Pvg8BcrSw  302!
