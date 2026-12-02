@@ -420,20 +420,49 @@ function initHeaderScroll() {
 }
 
 function initServiceTileLight() {
-    var tiles = document.querySelectorAll('.svc-tile, .svc-mini');
-    if (!tiles.length || !('IntersectionObserver' in window)) return;
+    if (document.documentElement.dataset.svcLight) return;
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('.svc-tile, .svc-mini'));
+    if (!tiles.length) return;
+    document.documentElement.dataset.svcLight = '1';
+    tiles.forEach(function (tile) { tile.classList.remove('is-lit'); });
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            var lit = entry.isIntersecting && entry.intersectionRatio >= 0.65;
-            entry.target.classList.toggle('is-lit', lit);
+    if (window.matchMedia('(min-width: 900px)').matches) return;
+
+    var userMoved = false;
+    function clearLit() {
+        tiles.forEach(function (tile) { tile.classList.remove('is-lit'); });
+    }
+    function updateLit() {
+        if (!userMoved || window.scrollY < 80) {
+            clearLit();
+            return;
+        }
+        var mid = window.innerHeight * 0.5;
+        var bandTop = window.innerHeight * 0.32;
+        var bandBottom = window.innerHeight * 0.68;
+        var best = null;
+        var bestDist = Infinity;
+        tiles.forEach(function (tile) {
+            var rect = tile.getBoundingClientRect();
+            var center = rect.top + rect.height / 2;
+            if (center < bandTop || center > bandBottom) return;
+            var dist = Math.abs(center - mid);
+            if (dist < bestDist) {
+                bestDist = dist;
+                best = tile;
+            }
         });
-    }, {
-        threshold: [0.35, 0.65, 0.9],
-        rootMargin: '-30% 0px -30% 0px'
-    });
-    tiles.forEach(function (tile) { observer.observe(tile); });
+        tiles.forEach(function (tile) { tile.classList.toggle('is-lit', tile === best); });
+    }
+    window.addEventListener('scroll', function () {
+        userMoved = true;
+        updateLit();
+    }, { passive: true });
+    window.addEventListener('touchstart', function () {
+        userMoved = true;
+        updateLit();
+    }, { passive: true });
 }
 
 // Initialize immediately and on DOMContentLoaded

@@ -3346,7 +3346,7 @@ body.site-brand a.svc-tile .svc-art::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: #f3f6ee;
+    background: #f4f4f2;
     clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
     transition: background-color 0.28s ease;
 }
