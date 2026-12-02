@@ -212,13 +212,21 @@ function initWrapChrome() {
     if (!footer) return;
     var footerSection = footer.querySelector('.footer-section');
     if (footerSection && !footer.querySelector('.footer-brand-logo')) {
+        var picture = document.createElement('picture');
+        var source = document.createElement('source');
+        source.type = 'image/webp';
+        source.srcset = '/assets/images/brand/wordmark.webp';
         var logo = document.createElement('img');
         logo.className = 'footer-brand-logo';
-        logo.src = '/assets/images/brand/wordmark.svg';
+        logo.src = '/assets/images/brand/wordmark.png';
         logo.alt = 'Crazy Comfort Heating & Cooling';
-        logo.width = 280;
-        logo.height = 120;
-        footerSection.insertBefore(logo, footerSection.firstChild);
+        logo.width = 933;
+        logo.height = 660;
+        logo.decoding = 'async';
+        logo.loading = 'lazy';
+        picture.appendChild(source);
+        picture.appendChild(logo);
+        footerSection.insertBefore(picture, footerSection.firstChild);
     }
     if (!document.querySelector('.cc-van-strip') && !document.querySelector('img[src*="service-van"]')) {
         var strip = document.createElement('section');

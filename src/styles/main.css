@@ -218,8 +218,8 @@ body.hero-transparent-header .header:not(.is-scrolled) {
 }
 
 :root {
-    --header-h-desktop: 128px;
-    --header-h-mobile: 100px;
+    --header-h-desktop: 112px;
+    --header-h-mobile: 96px;
     --top-bar-height: 44px;
     --header-height: var(--header-h-desktop);
     --total-header-height: calc(var(--header-height) + var(--top-bar-height));
