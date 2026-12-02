@@ -1887,15 +1887,25 @@ body.site-brand .footer a:hover {
 }
 
 body.site-brand .logo-image,
-body.site-brand .footer-brand-logo,
 body.lp-light .logo-image,
 .hc-logo img {
-    aspect-ratio: 1100 / 540;
-    width: min(220px, 52vw) !important;
-    height: auto !important;
-    max-height: 72px !important;
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: 100px !important;
+    max-height: 100px !important;
+    max-width: 230px !important;
     object-fit: contain !important;
-    object-position: center !important;
+    object-position: left center !important;
+}
+
+body.site-brand .footer-brand-logo {
+    aspect-ratio: 1100 / 540;
+    width: auto !important;
+    height: auto !important;
+    max-height: 84px !important;
+    max-width: 320px !important;
+    object-fit: contain !important;
 }
 
 .cc-price-badge {
@@ -1954,8 +1964,8 @@ body.lp-light .logo-image,
 
 @media (max-width: 768px) {
     :root {
-        --header-h-mobile: 56px;
-        --top-bar-height: 32px;
+        --header-h-mobile: 100px;
+        --top-bar-height: 36px;
     }
 
     body.site-brand .top-contact-bar {
@@ -2620,14 +2630,21 @@ body.site-brand .request-form select {
     body.lp-light .header .logo-image,
     .hc-bar .hc-logo img {
         display: block !important;
-        height: 44px !important;
+        flex: 0 0 auto !important;
+        height: 78px !important;
         width: auto !important;
-        max-width: calc(100vw - 11.5rem) !important;
-        max-height: 44px !important;
-        aspect-ratio: 1100 / 540 !important;
+        max-width: calc(100vw - 11.75rem) !important;
+        max-height: 78px !important;
         object-fit: contain !important;
         object-position: left center !important;
         transform: none !important;
+    }
+
+    body.site-brand .header .nav-actions,
+    body.lp-light .header .nav-actions {
+        flex-shrink: 0 !important;
+        align-items: center !important;
+        gap: 0.4rem !important;
     }
 }
 
@@ -2724,5 +2741,484 @@ body.site-brand .request-form select {
 
     body.site-brand .hero-new .cc-hero-visual {
         margin-top: 0.15rem !important;
+    }
+}
+
+/* Homepage: bigger wordmark, bold service tiles, $59 heating check. */
+body.site-brand .cc-heat-offer {
+    background: #181924 !important;
+    color: #f7f7f5 !important;
+    padding: 1rem 0 1.05rem !important;
+}
+
+body.site-brand .cc-heat-offer-card {
+    width: min(1180px, calc(100% - 2rem));
+    margin: 0 auto;
+    display: grid;
+    gap: 0.35rem 1.5rem;
+    align-items: center;
+}
+
+body.site-brand .cc-heat-offer-kicker {
+    justify-self: start;
+    margin: 0 !important;
+    padding: 0.22rem 0.62rem !important;
+    background: #A8E600 !important;
+    color: #181924 !important;
+    -webkit-text-fill-color: #181924 !important;
+    font-family: Nunito, "Segoe UI", sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.12em;
+    line-height: 1.2 !important;
+    text-transform: uppercase;
+    border-radius: 999px;
+}
+
+body.site-brand .cc-heat-offer-title {
+    margin: 0.15rem 0 0 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: clamp(1.7rem, 3vw, 2.35rem) !important;
+    line-height: 1.05 !important;
+    letter-spacing: 0.01em;
+    text-align: left !important;
+}
+
+body.site-brand .cc-heat-offer-title .cc-heat-offer-price {
+    display: inline-block;
+    margin-right: 0.28rem;
+    padding: 0.02em 0.34em 0.06em;
+    background: #EC1878 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-radius: 10px;
+    line-height: 1.05;
+}
+
+body.site-brand .cc-heat-offer-lead {
+    max-width: 42rem !important;
+    margin: 0.15rem 0 0.35rem !important;
+    color: #f4f4f6 !important;
+    -webkit-text-fill-color: #f4f4f6 !important;
+    font-size: 1rem !important;
+    font-weight: 650 !important;
+    line-height: 1.45 !important;
+}
+
+body.site-brand a.cc-heat-offer-cta,
+body.site-brand a.cc-heat-offer-cta:hover {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: start;
+    width: auto;
+    min-height: 46px;
+    margin: 0.2rem 0 0;
+    padding: 0.7rem 1.15rem !important;
+    background: #A8E600 !important;
+    color: #181924 !important;
+    -webkit-text-fill-color: #181924 !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+}
+
+@media (max-width: 859px) {
+    body.site-brand a.cc-heat-offer-cta,
+    body.site-brand a.cc-heat-offer-cta:hover {
+        width: 100%;
+    }
+}
+
+@media (min-width: 860px) {
+    body.site-brand .cc-heat-offer-card {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "kicker cta"
+            "title cta"
+            "lead cta";
+    }
+
+    body.site-brand .cc-heat-offer-kicker { grid-area: kicker; }
+    body.site-brand .cc-heat-offer-title { grid-area: title; }
+    body.site-brand .cc-heat-offer-lead { grid-area: lead; margin-bottom: 0 !important; }
+    body.site-brand a.cc-heat-offer-cta { grid-area: cta; margin-top: 0; }
+}
+
+body.site-brand .services {
+    background: #f3f2ee !important;
+    padding: 1.15rem 0 1.7rem !important;
+}
+
+body.site-brand .svc-grid,
+body.site-brand .svc-row {
+    display: grid;
+    gap: 1rem;
+    align-items: stretch;
+}
+
+body.site-brand .svc-grid {
+    grid-template-columns: 1fr;
+    margin-bottom: 0.85rem;
+}
+
+body.site-brand .svc-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+}
+
+body.site-brand a.svc-tile,
+body.site-brand a.svc-mini {
+    position: relative;
+    z-index: 0;
+    display: grid;
+    min-width: 0;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: #181924 !important;
+    text-decoration: none !important;
+    border-radius: 18px;
+    isolation: isolate;
+}
+
+body.site-brand a.svc-tile {
+    grid-template-columns: minmax(0, 1fr) 104px;
+    min-height: 104px;
+    box-shadow: 6px 7px 0 var(--svc);
+}
+
+body.site-brand a.svc-tile::before {
+    content: none;
+}
+
+body.site-brand a.svc-tile:hover,
+body.site-brand a.svc-mini:hover {
+    transform: translateY(-2px);
+}
+
+body.site-brand a.svc-tile:focus-visible,
+body.site-brand a.svc-mini:focus-visible {
+    outline: 3px solid #A8E600;
+    outline-offset: 3px;
+}
+
+body.site-brand .svc-ac { --svc: #168AE2; }
+body.site-brand .svc-heat { --svc: #E42622; }
+body.site-brand .svc-maint { --svc: #A8E600; }
+body.site-brand .svc-replace { --svc: #EC1878; }
+body.site-brand .svc-iaq { --svc: #168AE2; }
+body.site-brand .svc-com { --svc: #EC1878; }
+
+body.site-brand .svc-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0.18rem;
+    min-width: 0;
+    padding: 0.8rem 0.75rem 0.85rem 0.95rem;
+}
+
+body.site-brand .svc-name {
+    margin: 0 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-family: "Lilita One", Nunito, sans-serif !important;
+    font-size: 1.4rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.01em;
+    line-height: 1.05 !important;
+}
+
+body.site-brand .svc-blurb {
+    margin: 0 !important;
+    color: #f4f4f6 !important;
+    -webkit-text-fill-color: #f4f4f6 !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+}
+
+body.site-brand .svc-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    max-width: 100%;
+    margin-top: 0.2rem;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 0.92rem;
+    font-weight: 800;
+    line-height: 1.25;
+    border-bottom: 2px solid #A8E600;
+    padding-bottom: 1px;
+}
+
+body.site-brand .svc-arrow {
+    color: #A8E600 !important;
+    -webkit-text-fill-color: #A8E600 !important;
+    background: none !important;
+    font-weight: 800;
+}
+
+body.site-brand .svc-art {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    color: #ffffff;
+}
+
+body.site-brand a.svc-tile .svc-art {
+    background: var(--svc);
+    border-radius: 0 16px 16px 0;
+}
+
+body.site-brand a.svc-maint .svc-art {
+    color: #181924;
+}
+
+body.site-brand .svc-art svg {
+    display: block;
+    width: 64px;
+    height: 56px;
+}
+
+body.site-brand a.svc-mini {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 0.15rem;
+    padding: 0.75rem 0.7rem 0.8rem;
+    border-top: 5px solid var(--svc);
+    border-radius: 16px;
+}
+
+body.site-brand a.svc-mini .svc-art {
+    justify-content: start;
+    color: var(--svc);
+    background: transparent;
+}
+
+body.site-brand a.svc-mini .svc-art svg {
+    width: 46px;
+    height: 42px;
+}
+
+body.site-brand a.svc-mini .svc-copy {
+    padding: 0;
+    gap: 0.12rem;
+}
+
+body.site-brand a.svc-mini .svc-name {
+    font-size: 1.12rem !important;
+}
+
+body.site-brand a.svc-mini .svc-blurb,
+body.site-brand a.svc-mini .svc-cta {
+    font-size: 0.82rem !important;
+}
+
+body.site-brand .services-heating {
+    margin-top: 1.35rem;
+}
+
+body.site-brand .cc-heat-inline {
+    margin-top: 0.2rem !important;
+}
+
+@media (min-width: 760px) {
+    body.site-brand .svc-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.15rem 1.2rem;
+    }
+
+    body.site-brand a.svc-tile {
+        grid-template-columns: minmax(0, 1fr) 124px;
+        min-height: 138px;
+    }
+
+    body.site-brand .svc-name {
+        font-size: 1.75rem !important;
+    }
+
+    body.site-brand .svc-copy {
+        padding: 1rem 0.9rem 1.05rem 1.15rem;
+    }
+
+    body.site-brand a.svc-tile .svc-art svg {
+        width: 78px;
+        height: 68px;
+    }
+
+    body.site-brand .svc-row {
+        gap: 1.15rem;
+    }
+
+    body.site-brand a.svc-mini {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 0.85rem;
+        padding: 0.95rem 1.05rem;
+        border-top: 0;
+        border-left: 6px solid var(--svc);
+    }
+
+    body.site-brand a.svc-mini .svc-art svg {
+        width: 58px;
+        height: 52px;
+    }
+
+    body.site-brand a.svc-mini .svc-name {
+        font-size: 1.45rem !important;
+    }
+
+    body.site-brand a.svc-mini .svc-blurb,
+    body.site-brand a.svc-mini .svc-cta {
+        font-size: 0.95rem !important;
+    }
+}
+
+@media (max-width: 359px) {
+    body.site-brand .svc-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.site-brand a.svc-tile,
+    body.site-brand a.svc-mini {
+        transition: none;
+    }
+}
+
+body.site-brand h1.hc-title {
+    font-size: clamp(2rem, 4vw, 2.8rem) !important;
+    line-height: 1.08 !important;
+    text-align: left !important;
+    max-width: 12em;
+}
+
+body.site-brand p.hc-offer-price {
+    display: inline-block !important;
+    width: fit-content !important;
+    margin: 0.35rem 0 0.1rem !important;
+    padding: 0.08em 0.42em 0.12em !important;
+    background: #EC1878 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-family: "Lilita One", Nunito, sans-serif !important;
+    font-size: 3.35rem !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.01em;
+    border-radius: 14px;
+    text-align: left !important;
+}
+
+body.site-brand .hc-kicker {
+    margin: 0.65rem 0 0 !important;
+    text-align: left !important;
+}
+
+body.site-brand .hc-kicker-chip {
+    display: inline-block;
+    padding: 0.28rem 0.62rem;
+    background: #A8E600 !important;
+    color: #181924 !important;
+    -webkit-text-fill-color: #181924 !important;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    border-radius: 999px;
+}
+
+body.site-brand .hc-scope {
+    margin-top: 0.35rem;
+    text-align: left !important;
+}
+
+body.site-brand .hc-scope h2 {
+    margin: 0 0 0.7rem !important;
+    color: #181924 !important;
+    -webkit-text-fill-color: #181924 !important;
+    font-size: 1.55rem !important;
+    line-height: 1.15 !important;
+    text-align: left !important;
+}
+
+body.site-brand .hc-scope-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body.site-brand .hc-scope-grid li {
+    margin: 0;
+    padding: 0.8rem 0.9rem;
+    background: #181924 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-radius: 14px;
+    border-left: 6px solid var(--scope, #A8E600);
+}
+
+body.site-brand .hc-scope-safe { --scope: #E42622; }
+body.site-brand .hc-scope-perf { --scope: #EC1878; }
+body.site-brand .hc-scope-assess { --scope: #A8E600; }
+
+body.site-brand .hc-scope-grid h3 {
+    margin: 0 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-family: "Lilita One", Nunito, sans-serif !important;
+    font-size: 1.2rem !important;
+    font-weight: 400 !important;
+    line-height: 1.15 !important;
+}
+
+body.site-brand .hc-plain {
+    margin-top: 0.8rem;
+    padding: 0.95rem 1rem;
+    background: #ffffff;
+    border: 1px solid #e6e6e6;
+    border-radius: 14px;
+}
+
+body.site-brand .hc-plain h3 {
+    margin: 0 0 0.35rem !important;
+    color: #181924 !important;
+    -webkit-text-fill-color: #181924 !important;
+    font-family: Nunito, "Segoe UI", sans-serif !important;
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+}
+
+body.site-brand .hc-plain p {
+    margin: 0 0 0.55rem !important;
+    color: #333333 !important;
+    -webkit-text-fill-color: #333333 !important;
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+    text-align: left !important;
+}
+
+body.site-brand .hc-plain p:last-child {
+    margin-bottom: 0 !important;
+}
+
+@media (min-width: 800px) {
+    body.site-brand .hc-scope-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    body.site-brand p.hc-offer-price {
+        font-size: 4rem !important;
     }
 }
