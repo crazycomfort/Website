@@ -3400,3 +3400,83 @@ body.site-brand .hc-scope-grid h3 {
     -webkit-text-fill-color: #141414 !important;
 }
 
+/* Service tiles light up in their own color on hover, focus, and mobile scroll. */
+body.site-brand .svc-ac { --svc-lit: #d7eeff; }
+body.site-brand .svc-heat { --svc-lit: #ffd9d6; }
+body.site-brand .svc-maint { --svc-lit: #edffb0; }
+body.site-brand .svc-replace { --svc-lit: #ffd4ea; }
+body.site-brand .svc-iaq { --svc: #0097c7; --svc-lit: #d5f6ff; }
+body.site-brand .svc-com { --svc-lit: #ffd4ea; }
+
+body.site-brand a.svc-tile,
+body.site-brand a.svc-mini {
+    transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+}
+
+body.site-brand a.svc-tile.is-lit,
+body.site-brand a.svc-mini.is-lit,
+body.site-brand a.svc-tile:hover,
+body.site-brand a.svc-mini:hover,
+body.site-brand a.svc-tile:focus-visible,
+body.site-brand a.svc-mini:focus-visible {
+    background: var(--svc-lit) !important;
+    border-color: var(--svc) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--svc) 55%, #ffffff), 0 12px 26px color-mix(in srgb, var(--svc) 38%, transparent);
+    transform: translateY(-4px);
+}
+
+body.site-brand a.svc-tile.is-lit .svc-name,
+body.site-brand a.svc-mini.is-lit .svc-name,
+body.site-brand a.svc-tile:hover .svc-name,
+body.site-brand a.svc-mini:hover .svc-name,
+body.site-brand a.svc-tile:focus-visible .svc-name,
+body.site-brand a.svc-mini:focus-visible .svc-name {
+    color: #141414 !important;
+    -webkit-text-fill-color: #141414 !important;
+}
+
+body.site-brand a.svc-tile.is-lit .svc-blurb,
+body.site-brand a.svc-mini.is-lit .svc-blurb,
+body.site-brand a.svc-tile:hover .svc-blurb,
+body.site-brand a.svc-mini:hover .svc-blurb,
+body.site-brand a.svc-tile:focus-visible .svc-blurb,
+body.site-brand a.svc-mini:focus-visible .svc-blurb {
+    color: #1f1f1f !important;
+    -webkit-text-fill-color: #1f1f1f !important;
+}
+
+body.site-brand a.svc-tile.is-lit .svc-cta,
+body.site-brand a.svc-mini.is-lit .svc-cta,
+body.site-brand a.svc-tile:hover .svc-cta,
+body.site-brand a.svc-mini:hover .svc-cta,
+body.site-brand a.svc-tile:focus-visible .svc-cta,
+body.site-brand a.svc-mini:focus-visible .svc-cta {
+    background: #141414 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body.site-brand a.svc-tile.is-lit .svc-arrow,
+body.site-brand a.svc-mini.is-lit .svc-arrow,
+body.site-brand a.svc-tile:hover .svc-arrow,
+body.site-brand a.svc-mini:hover .svc-arrow,
+body.site-brand a.svc-tile:focus-visible .svc-arrow,
+body.site-brand a.svc-mini:focus-visible .svc-arrow {
+    background: transparent !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body.site-brand a.svc-tile:active,
+body.site-brand a.svc-mini:active {
+    transform: translateY(0) scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.site-brand a.svc-tile,
+    body.site-brand a.svc-mini,
+    body.site-brand a.svc-tile .svc-art svg {
+        transition: none !important;
+    }
+}
+

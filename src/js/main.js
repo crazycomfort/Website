@@ -419,9 +419,28 @@ function initHeaderScroll() {
     setTimeout(updateHeader, 50);
 }
 
+function initServiceTileLight() {
+    var tiles = document.querySelectorAll('.svc-tile, .svc-mini');
+    if (!tiles.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            var lit = entry.isIntersecting && entry.intersectionRatio >= 0.65;
+            entry.target.classList.toggle('is-lit', lit);
+        });
+    }, {
+        threshold: [0.35, 0.65, 0.9],
+        rootMargin: '-30% 0px -30% 0px'
+    });
+    tiles.forEach(function (tile) { observer.observe(tile); });
+}
+
 // Initialize immediately and on DOMContentLoaded
 initHeaderScroll();
+initServiceTileLight();
 document.addEventListener('DOMContentLoaded', initHeaderScroll);
+document.addEventListener('DOMContentLoaded', initServiceTileLight);
 requestAnimationFrame(() => initHeaderScroll());
 
 // Mobile menu toggle - Declare these first
