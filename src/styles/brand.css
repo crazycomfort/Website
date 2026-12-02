@@ -3346,8 +3346,9 @@ body.site-brand a.svc-tile .svc-art::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: var(--svc);
+    background: #f3f6ee;
     clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+    transition: background-color 0.28s ease;
 }
 
 body.site-brand a.svc-tile .svc-art svg {
@@ -3377,8 +3378,13 @@ body.site-brand a.svc-mini .svc-arrow {
 
 body.site-brand a.svc-mini {
     border-top: 0 !important;
-    border-left: 7px solid var(--svc);
+    border-left: 7px solid #dfe3d6 !important;
     box-shadow: 5px 5px 0 #141414;
+}
+
+body.site-brand a.svc-tile .svc-art,
+body.site-brand a.svc-mini .svc-art {
+    color: #141414 !important;
 }
 
 body.site-brand .services {
@@ -3423,6 +3429,36 @@ body.site-brand a.svc-mini:focus-visible {
     border-color: var(--svc) !important;
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--svc) 55%, #ffffff), 0 12px 26px color-mix(in srgb, var(--svc) 38%, transparent);
     transform: translateY(-4px);
+}
+
+body.site-brand a.svc-tile.is-lit .svc-art::before,
+body.site-brand a.svc-tile:hover .svc-art::before,
+body.site-brand a.svc-tile:focus-visible .svc-art::before {
+    background-color: var(--svc) !important;
+}
+
+body.site-brand a.svc-tile.is-lit .svc-art,
+body.site-brand a.svc-tile:hover .svc-art,
+body.site-brand a.svc-tile:focus-visible .svc-art {
+    color: #ffffff !important;
+}
+
+body.site-brand a.svc-maint.is-lit .svc-art,
+body.site-brand a.svc-maint:hover .svc-art,
+body.site-brand a.svc-maint:focus-visible .svc-art {
+    color: #141414 !important;
+}
+
+body.site-brand a.svc-mini.is-lit,
+body.site-brand a.svc-mini:hover,
+body.site-brand a.svc-mini:focus-visible {
+    border-left-color: var(--svc) !important;
+}
+
+body.site-brand a.svc-mini.is-lit .svc-art,
+body.site-brand a.svc-mini:hover .svc-art,
+body.site-brand a.svc-mini:focus-visible .svc-art {
+    color: var(--svc) !important;
 }
 
 body.site-brand a.svc-tile.is-lit .svc-name,
@@ -3475,7 +3511,8 @@ body.site-brand a.svc-mini:active {
 @media (prefers-reduced-motion: reduce) {
     body.site-brand a.svc-tile,
     body.site-brand a.svc-mini,
-    body.site-brand a.svc-tile .svc-art svg {
+    body.site-brand a.svc-tile .svc-art svg,
+    body.site-brand a.svc-tile .svc-art::before {
         transition: none !important;
     }
 }
