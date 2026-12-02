@@ -1,6 +1,4 @@
-import type { Config } from "@netlify/edge-functions";
-
-// Keep this in sync with the /review rules in _redirects.
+// Keep this URL in sync with the /review rules in _redirects.
 const GOOGLE_REVIEW_URL =
   "https://search.google.com/local/writereview?placeid=ChIJaZ_a8wW1tkARS4Pvg8BcrSw";
 
@@ -25,13 +23,9 @@ const PREVIEW_AGENTS = [
   "snapchat",
 ];
 
-function isPreviewAgent(userAgent: string): boolean {
-  const agent = userAgent.toLowerCase();
-  return PREVIEW_AGENTS.some((name) => agent.includes(name));
-}
-
-export default async (req: Request) => {
-  if (!isPreviewAgent(req.headers.get("user-agent") ?? "")) {
+export default async (req) => {
+  const agent = (req.headers.get("user-agent") || "").toLowerCase();
+  if (!PREVIEW_AGENTS.some((name) => agent.includes(name))) {
     return;
   }
 
@@ -74,8 +68,8 @@ export default async (req: Request) => {
   });
 };
 
-export const config: Config = {
-  path: ["/review", "/review/"],
-  method: ["GET", "HEAD"],
+// One path. The generated route also matches /review/.
+export const config = {
+  path: "/review",
   onError: "bypass",
 };
