@@ -2941,7 +2941,7 @@ body.site-brand a.svc-mini {
 body.site-brand a.svc-tile {
     grid-template-columns: minmax(0, 1fr) 104px;
     min-height: 104px;
-    box-shadow: 6px 7px 0 var(--svc);
+    box-shadow: none;
 }
 
 body.site-brand a.svc-tile::before {
@@ -3275,5 +3275,296 @@ body.site-brand .hc-plain p:last-child {
 
     body.site-brand p.hc-offer-price {
         font-size: 4rem !important;
+    }
+}
+
+/* Homepage polish: dark hero, tight winter strip, diagonal service tiles. */
+body.site-brand .hero-new {
+    background: #121318 !important;
+    color: #ffffff !important;
+    overflow: hidden;
+}
+
+body.site-brand .hero-new::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    z-index: 0;
+    top: auto;
+    right: auto;
+    bottom: -30px;
+    left: -70px;
+    width: 220px;
+    height: 180px;
+    pointer-events: none;
+    background: #b7f300;
+    clip-path: polygon(0 28%, 100% 100%, 0 100%);
+}
+
+body.site-brand .hero-new::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: 0;
+    left: auto;
+    bottom: auto;
+    width: min(34vw, 320px);
+    height: 150px;
+    background: #f0226f;
+    clip-path: polygon(28% 0, 100% 0, 100% 100%);
+    pointer-events: none;
+}
+
+body.site-brand .hero-new .cc-trust,
+body.site-brand .hero-new .page-contact-request {
+    display: none !important;
+}
+
+body.site-brand .hero-new .hero-new-headline,
+body.site-brand .hero-new .hero-new-headline strong {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 38px !important;
+    line-height: 1.02 !important;
+    letter-spacing: 0.01em;
+    max-width: 11em;
+}
+
+body.site-brand .hero-new .hero-new-body,
+body.site-brand .hero-new .hero-new-body p {
+    color: #f4f6f8 !important;
+    -webkit-text-fill-color: #f4f6f8 !important;
+    font-size: 1.05rem !important;
+    line-height: 1.4 !important;
+}
+
+body.site-brand .hero-new .cc-rating,
+body.site-brand .hero-new .cc-rating:hover {
+    background: transparent !important;
+    border: 2px solid #b7f300 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body.site-brand .hero-new .cc-stars {
+    color: #ffb800 !important;
+    -webkit-text-fill-color: #ffb800 !important;
+}
+
+body.site-brand .hero-new .cta-primary,
+body.site-brand .hero-new .cta-primary:hover {
+    background: #b7f300 !important;
+    color: #121318 !important;
+    -webkit-text-fill-color: #121318 !important;
+}
+
+body.site-brand .hero-new .cta-secondary,
+body.site-brand .hero-new .cta-secondary:hover,
+body.site-brand .hero-new .cta-buttons > a.hero-call,
+body.site-brand .hero-new .cta-buttons > a.hero-call[href^="tel:"] {
+    display: inline-flex !important;
+    background: #f0226f !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: none !important;
+}
+
+body.site-brand .hero-new .cc-cred {
+    order: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.4rem;
+    margin: 0.85rem 0 0 !important;
+    color: #f4f6f8 !important;
+    -webkit-text-fill-color: #f4f6f8 !important;
+    font-size: 0.84rem !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+}
+
+body.site-brand .hero-new .cc-cred span {
+    color: #b7f300 !important;
+    -webkit-text-fill-color: #b7f300 !important;
+}
+
+body.site-brand .cc-heat-offer {
+    background: #121318 !important;
+    padding: 0.95rem 0 1rem !important;
+}
+
+body.site-brand .cc-heat-offer-kicker {
+    background: #b7f300 !important;
+    color: #121318 !important;
+    -webkit-text-fill-color: #121318 !important;
+}
+
+body.site-brand .cc-heat-offer-title .cc-heat-offer-price {
+    background: #f0226f !important;
+}
+
+body.site-brand .cc-heat-offer-lead {
+    max-width: 46rem !important;
+    margin-bottom: 0.15rem !important;
+}
+
+body.site-brand a.cc-heat-offer-cta,
+body.site-brand a.cc-heat-offer-cta:hover {
+    background: #b7f300 !important;
+    color: #121318 !important;
+    -webkit-text-fill-color: #121318 !important;
+}
+
+body.site-brand a.svc-tile,
+body.site-brand a.svc-mini {
+    background: #121318 !important;
+    box-shadow: 7px 7px 0 #07080c;
+}
+
+body.site-brand a.svc-tile .svc-art {
+    position: relative;
+    overflow: hidden;
+    background: transparent !important;
+}
+
+body.site-brand a.svc-tile .svc-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--svc);
+    clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+body.site-brand a.svc-tile .svc-art svg {
+    position: relative;
+    z-index: 1;
+}
+
+body.site-brand a.svc-tile .svc-cta,
+body.site-brand a.svc-mini .svc-cta {
+    border-bottom: 0 !important;
+    background: #b7f300 !important;
+    color: #121318 !important;
+    -webkit-text-fill-color: #121318 !important;
+    border-radius: 999px;
+    padding: 0.32rem 0.75rem;
+    margin-top: 0.4rem;
+    font-size: 0.84rem !important;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+body.site-brand a.svc-tile .svc-arrow,
+body.site-brand a.svc-mini .svc-arrow {
+    color: #121318 !important;
+    -webkit-text-fill-color: #121318 !important;
+}
+
+body.site-brand a.svc-mini {
+    border-top: 0 !important;
+    border-left: 7px solid var(--svc);
+    box-shadow: 5px 5px 0 #07080c;
+}
+
+body.site-brand .services {
+    padding: 1.35rem 0 1.85rem !important;
+}
+
+body.hc-page .hc-hero {
+    background: #121318 !important;
+    color: #ffffff !important;
+    overflow: hidden;
+}
+
+body.hc-page .hc-hero::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: auto;
+    right: auto;
+    bottom: -24px;
+    left: -60px;
+    width: 200px;
+    height: 160px;
+    pointer-events: none;
+    background: #b7f300;
+    clip-path: polygon(0 30%, 100% 100%, 0 100%);
+}
+
+body.hc-page .hc-hero::after {
+    background: #f0226f !important;
+    height: 8px !important;
+    clip-path: none !important;
+}
+
+body.hc-page .hc-hero .hc-title,
+body.hc-page .hc-hero .hc-lead,
+body.hc-page .hc-hero .cc-trust li {
+    color: #f4f6f8 !important;
+    -webkit-text-fill-color: #f4f6f8 !important;
+}
+
+body.hc-page .hc-hero .cc-rating,
+body.hc-page .hc-hero .cc-rating:hover {
+    background: transparent !important;
+    border: 2px solid #b7f300 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body.hc-page .hc-hero a.hc-book,
+body.hc-page .hc-hero a.hc-book:hover {
+    background: #b7f300 !important;
+    color: #121318 !important;
+    -webkit-text-fill-color: #121318 !important;
+}
+
+body.hc-page .hc-hero a.hc-call-secondary,
+body.hc-page .hc-hero a.hc-call-secondary:hover {
+    background: #f0226f !important;
+    border-color: #f0226f !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: none !important;
+}
+
+@media (min-width: 900px) {
+    body.site-brand .hero-new .hero-new-headline,
+    body.site-brand .hero-new .hero-new-headline strong {
+        font-size: 56px !important;
+    }
+
+    body.site-brand .hero-new {
+        padding-top: calc(var(--total-header-height) + 1.6rem) !important;
+        padding-bottom: 1.8rem !important;
+    }
+}
+
+@media (max-width: 899px) {
+    body.site-brand .hero-new {
+        padding-top: calc(var(--total-header-height) + 0.85rem) !important;
+        padding-bottom: 1.5rem !important;
+    }
+
+    body.site-brand .hero-new .cta-buttons {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.65rem !important;
+    }
+
+    body.site-brand .hero-new .cta-buttons > a.cta-primary,
+    body.site-brand .hero-new .cta-buttons > a.hero-call {
+        width: 100% !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        font-size: 19px !important;
+        letter-spacing: 0 !important;
+        padding: 0 1rem !important;
+    }
+
+    body.site-brand .hero-new .cc-cred {
+        margin-top: 0.7rem !important;
     }
 }

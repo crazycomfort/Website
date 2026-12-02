@@ -185,7 +185,7 @@ function initWrapChrome() {
     var adPage = document.body.classList.contains('lp-light') || document.body.classList.contains('hc-page');
     if (adPage) return;
     var hero = document.querySelector('.hero-new') || document.querySelector('main .homepage-section');
-    if (hero && !document.querySelector('.cc-trust')) {
+    if (hero && !document.querySelector('.cc-trust') && !document.querySelector('.cc-cred')) {
         var trust = document.createElement('ul');
         trust.className = 'cc-trust';
         var items = ['Licensed & insured', 'Upfront pricing', 'Photo-documented service', 'TACLA00048090C'];
@@ -275,6 +275,7 @@ function requestServiceHref() {
 function ensureRequestService() {
     var href = requestServiceHref();
     document.querySelectorAll('.page-contact, .cta-buttons, .hc-actions, .lp-actions').forEach(function (group) {
+        if (group.closest('.hero-new') || group.closest('.hc-hero')) return;
         if (group.querySelector('.page-contact-request')) return;
         var hasBook = group.querySelector('a[href*="housecallpro.com"]');
         var hasCall = group.querySelector('a[href^="tel:"]');
