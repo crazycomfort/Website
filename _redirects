@@ -40,5 +40,7 @@
 # Short link to Crazy Comfort's Google review form.
 # 302 so a changed Place ID is not cached. Forced (!) so a file cannot shadow it.
 # Both slash forms go to the same external URL. A forced slash-to-slash rule would loop.
+# Link-preview crawlers are answered first by netlify/edge-functions/review-preview.js
+# so texts show the van-logo card. Keep that Google URL in sync with this one.
 /review                     https://search.google.com/local/writereview?placeid=ChIJaZ_a8wW1tkARS4Pvg8BcrSw  302!
 /review/                    https://search.google.com/local/writereview?placeid=ChIJaZ_a8wW1tkARS4Pvg8BcrSw  302!
