@@ -6,8 +6,8 @@
     <link rel="preload" as="image" href="/assets/images/brand/service-van-cut-600.avif" type="image/avif" media="(max-width: 899px)" fetchpriority="high">
     <link rel="preload" as="image" href="/assets/images/brand/service-van-cut-960.webp" type="image/webp" media="(min-width: 900px)" fetchpriority="high">
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/lilita-one-latin.woff2" crossorigin data-cc-fonts>
-    <link rel="preload" href="/dist/styles.css?v=202612022130" as="style">
-    <link id="site-css" rel="stylesheet" href="/dist/styles.css?v=202612022130">
+    <link rel="preload" href="/dist/styles.css?v=202612022200" as="style">
+    <link id="site-css" rel="stylesheet" href="/dist/styles.css?v=202612022200">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -45,10 +45,10 @@
         .nav-menu { display: flex; align-items: center; gap: 1.25rem; list-style: none; }
         .nav-menu a { color: #141414; text-decoration: none; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.3px; text-transform: uppercase; }
         .dropdown-menu { position: absolute; opacity: 0; visibility: hidden; }
-        .hero-new { min-height: 0; display: flex; align-items: flex-start; justify-content: center; padding: var(--total-header-height) 0 1.5rem; background: #121318; }
+        .hero-new { min-height: 0; display: flex; align-items: flex-start; justify-content: center; padding: var(--total-header-height) 0 1.5rem; background: linear-gradient(180deg, #eaff99 0%, #f4ffd6 55%, #ffffff 100%); }
         .hero-new-grid { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; text-align: left; width: 100%; min-height: 0; }
         .hero-new-left { display: flex; flex-direction: column; align-items: flex-start; text-align: left; width: 100%; max-width: 800px; }
-        .hero-new-headline { font-family: "Lilita One", Nunito, sans-serif; font-size: 3.5rem; font-weight: 400; line-height: 1.02; color: #ffffff; margin: 0.35rem 0 0.4rem; letter-spacing: 0.01em; text-shadow: none; }
+        .hero-new-headline { font-family: "Lilita One", Nunito, sans-serif; font-size: 4rem; font-weight: 400; line-height: 1.05; color: #141414; margin: 0.35rem 0 0.4rem; letter-spacing: 0.01em; text-shadow: none; }
         .cc-rating { display: inline-flex; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; background: #c6ff00; color: #1f1a2e; font-weight: 800; text-decoration: none; }
         .cc-hero-visual { display: flex; justify-content: center; }
         .cc-hero-visual .lp-van-cut { display: block; width: min(100%, 460px); height: auto; }
@@ -476,13 +476,12 @@
                     <div class="hero-new-body">
                         <p>Photo-documented HVAC in Katy and Fulshear.</p>
                     </div>
-                    <div class="hero-new-cta">
-                        <div class="cta-buttons">
-                            <a class="cta-primary" href="https://book.housecallpro.com/book/CrazyComfort/f81d5ca01b9c4621a3a4f261954ac6ac?v2=true" data-track="book-online" data-book-label="Hero" target="_blank" rel="noopener noreferrer">Book Online</a>
-                            <a class="cta-secondary hero-call" href="tel:832-403-7466">Call 832-403-7466</a>
-                        </div>
-                    </div>
-                    <p class="cc-cred">Licensed &amp; Insured <span aria-hidden="true">·</span> Upfront Pricing <span aria-hidden="true">·</span> Photo-Documented <span aria-hidden="true">·</span> TACLA00048090C</p>
+                    <ul class="cc-trust">
+                        <li>Licensed &amp; insured</li>
+                        <li>Upfront pricing</li>
+                        <li>Photo-documented service</li>
+                        <li>TACLA00048090C</li>
+                    </ul>
                 </div>
                 <div class="cc-hero-visual">
                     <picture>

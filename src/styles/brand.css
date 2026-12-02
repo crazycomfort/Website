@@ -3278,121 +3278,21 @@ body.site-brand .hc-plain p:last-child {
     }
 }
 
-/* Homepage polish: dark hero, tight winter strip, diagonal service tiles. */
-body.site-brand .hero-new {
-    background: #121318 !important;
-    color: #ffffff !important;
-    overflow: hidden;
-}
-
-body.site-brand .hero-new::before {
-    content: "" !important;
-    display: block !important;
-    position: absolute;
-    z-index: 0;
-    top: auto;
-    right: auto;
-    bottom: -30px;
-    left: -70px;
-    width: 220px;
-    height: 180px;
-    pointer-events: none;
-    background: #b7f300;
-    clip-path: polygon(0 28%, 100% 100%, 0 100%);
-}
-
-body.site-brand .hero-new::after {
-    content: "" !important;
-    display: block !important;
-    position: absolute;
-    z-index: 0;
-    top: 0;
-    right: 0;
-    left: auto;
-    bottom: auto;
-    width: min(34vw, 320px);
-    height: 150px;
-    background: #f0226f;
-    clip-path: polygon(28% 0, 100% 0, 100% 100%);
-    pointer-events: none;
-}
-
-body.site-brand .hero-new .cc-trust,
-body.site-brand .hero-new .page-contact-request {
-    display: none !important;
-}
-
-body.site-brand .hero-new .hero-new-headline,
-body.site-brand .hero-new .hero-new-headline strong {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    font-size: 38px !important;
-    line-height: 1.02 !important;
-    letter-spacing: 0.01em;
-    max-width: 11em;
-}
-
-body.site-brand .hero-new .hero-new-body,
-body.site-brand .hero-new .hero-new-body p {
-    color: #f4f6f8 !important;
-    -webkit-text-fill-color: #f4f6f8 !important;
-    font-size: 1.05rem !important;
-    line-height: 1.4 !important;
-}
-
-body.site-brand .hero-new .cc-rating,
-body.site-brand .hero-new .cc-rating:hover {
-    background: transparent !important;
-    border: 2px solid #b7f300 !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-}
-
-body.site-brand .hero-new .cc-stars {
-    color: #ffb800 !important;
-    -webkit-text-fill-color: #ffb800 !important;
-}
-
-body.site-brand .hero-new .cta-primary,
-body.site-brand .hero-new .cta-primary:hover {
-    background: #b7f300 !important;
-    color: #121318 !important;
-    -webkit-text-fill-color: #121318 !important;
-}
-
-body.site-brand .hero-new .cta-secondary,
-body.site-brand .hero-new .cta-secondary:hover,
-body.site-brand .hero-new .cta-buttons > a.hero-call,
-body.site-brand .hero-new .cta-buttons > a.hero-call[href^="tel:"] {
-    display: inline-flex !important;
-    background: #f0226f !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    text-shadow: none !important;
-}
-
-body.site-brand .hero-new .cc-cred {
-    order: 5;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.15rem 0.4rem;
-    margin: 0.85rem 0 0 !important;
-    color: #f4f6f8 !important;
-    -webkit-text-fill-color: #f4f6f8 !important;
-    font-size: 0.84rem !important;
-    font-weight: 800 !important;
-    line-height: 1.35 !important;
-}
-
-body.site-brand .hero-new .cc-cred span {
-    color: #b7f300 !important;
-    -webkit-text-fill-color: #b7f300 !important;
-}
-
+/* Light winter strip and white service tiles. Homepage hero stays the main stylesheet. */
 body.site-brand .cc-heat-offer {
-    background: #121318 !important;
+    background: #f4ffc4 !important;
+    color: #141414 !important;
     padding: 0.95rem 0 1rem !important;
+}
+
+body.site-brand .cc-heat-offer-title {
+    color: #141414 !important;
+    -webkit-text-fill-color: #141414 !important;
+}
+
+body.site-brand .cc-heat-offer-lead {
+    color: #141414 !important;
+    -webkit-text-fill-color: #141414 !important;
 }
 
 body.site-brand .cc-heat-offer-kicker {
@@ -3419,8 +3319,21 @@ body.site-brand a.cc-heat-offer-cta:hover {
 
 body.site-brand a.svc-tile,
 body.site-brand a.svc-mini {
-    background: #121318 !important;
-    box-shadow: 7px 7px 0 #07080c;
+    background: #ffffff !important;
+    border: 2px solid #141414;
+    box-shadow: 6px 6px 0 #141414;
+}
+
+body.site-brand .svc-name,
+body.site-brand a.svc-mini .svc-name {
+    color: #141414 !important;
+    -webkit-text-fill-color: #141414 !important;
+}
+
+body.site-brand .svc-blurb,
+body.site-brand a.svc-mini .svc-blurb {
+    color: #333333 !important;
+    -webkit-text-fill-color: #333333 !important;
 }
 
 body.site-brand a.svc-tile .svc-art {
@@ -3465,106 +3378,25 @@ body.site-brand a.svc-mini .svc-arrow {
 body.site-brand a.svc-mini {
     border-top: 0 !important;
     border-left: 7px solid var(--svc);
-    box-shadow: 5px 5px 0 #07080c;
+    box-shadow: 5px 5px 0 #141414;
 }
 
 body.site-brand .services {
+    background: #ffffff !important;
     padding: 1.35rem 0 1.85rem !important;
 }
 
-body.hc-page .hc-hero {
-    background: #121318 !important;
-    color: #ffffff !important;
-    overflow: hidden;
+body.site-brand .hc-scope-grid li {
+    background: #ffffff !important;
+    color: #141414 !important;
+    -webkit-text-fill-color: #141414 !important;
+    border: 1px solid #e6e6e6;
+    border-left: 7px solid var(--scope, #b7f300);
+    box-shadow: 0 8px 18px rgba(20, 20, 20, 0.05);
 }
 
-body.hc-page .hc-hero::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    top: auto;
-    right: auto;
-    bottom: -24px;
-    left: -60px;
-    width: 200px;
-    height: 160px;
-    pointer-events: none;
-    background: #b7f300;
-    clip-path: polygon(0 30%, 100% 100%, 0 100%);
+body.site-brand .hc-scope-grid h3 {
+    color: #141414 !important;
+    -webkit-text-fill-color: #141414 !important;
 }
 
-body.hc-page .hc-hero::after {
-    background: #f0226f !important;
-    height: 8px !important;
-    clip-path: none !important;
-}
-
-body.hc-page .hc-hero .hc-title,
-body.hc-page .hc-hero .hc-lead,
-body.hc-page .hc-hero .cc-trust li {
-    color: #f4f6f8 !important;
-    -webkit-text-fill-color: #f4f6f8 !important;
-}
-
-body.hc-page .hc-hero .cc-rating,
-body.hc-page .hc-hero .cc-rating:hover {
-    background: transparent !important;
-    border: 2px solid #b7f300 !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-}
-
-body.hc-page .hc-hero a.hc-book,
-body.hc-page .hc-hero a.hc-book:hover {
-    background: #b7f300 !important;
-    color: #121318 !important;
-    -webkit-text-fill-color: #121318 !important;
-}
-
-body.hc-page .hc-hero a.hc-call-secondary,
-body.hc-page .hc-hero a.hc-call-secondary:hover {
-    background: #f0226f !important;
-    border-color: #f0226f !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    text-shadow: none !important;
-}
-
-@media (min-width: 900px) {
-    body.site-brand .hero-new .hero-new-headline,
-    body.site-brand .hero-new .hero-new-headline strong {
-        font-size: 56px !important;
-    }
-
-    body.site-brand .hero-new {
-        padding-top: calc(var(--total-header-height) + 1.6rem) !important;
-        padding-bottom: 1.8rem !important;
-    }
-}
-
-@media (max-width: 899px) {
-    body.site-brand .hero-new {
-        padding-top: calc(var(--total-header-height) + 0.85rem) !important;
-        padding-bottom: 1.5rem !important;
-    }
-
-    body.site-brand .hero-new .cta-buttons {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 0.65rem !important;
-    }
-
-    body.site-brand .hero-new .cta-buttons > a.cta-primary,
-    body.site-brand .hero-new .cta-buttons > a.hero-call {
-        width: 100% !important;
-        height: 48px !important;
-        min-height: 48px !important;
-        font-size: 19px !important;
-        letter-spacing: 0 !important;
-        padding: 0 1rem !important;
-    }
-
-    body.site-brand .hero-new .cc-cred {
-        margin-top: 0.7rem !important;
-    }
-}
