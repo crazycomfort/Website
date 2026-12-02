@@ -1,11 +1,9 @@
 /* Sitewide Crazy Comfort brand layer. Appended after main.css.
-   Header and footer use the sharp wordmark until the final logo files arrive.
-   Swap these files when the final logo and van wrap arrive:
-   assets/images/brand/wordmark.svg
-   assets/images/brand/wordmark.png
+   Header and footer still use assets/images/brand/wordmark.svg.
+   Favicon, app icons, and the social preview use the van logo:
    assets/images/brand/favicon-logo.png
-   assets/images/brand/service-van.webp
-   assets/images/brand/service-van.jpg
+   assets/images/brand/og-share.png
+   assets/images/brand/wordmark.png
    Tokens below are the source of truth for the light theme. */
 
 :root {
