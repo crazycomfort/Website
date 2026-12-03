@@ -228,13 +228,6 @@ function initWrapChrome() {
         picture.appendChild(logo);
         footerSection.insertBefore(picture, footerSection.firstChild);
     }
-    if (!document.querySelector('.cc-van-strip') && !document.querySelector('img[src*="service-van"]')) {
-        var strip = document.createElement('section');
-        strip.className = 'cc-van-strip';
-        strip.setAttribute('aria-label', 'Crazy Comfort service van');
-        strip.innerHTML = '<img src="/assets/images/brand/service-van-cut.webp" width="1129" height="466" alt="Crazy Comfort Heating &amp; Cooling service van" loading="lazy" decoding="async">';
-        footer.parentNode.insertBefore(strip, footer);
-    }
     if (!document.querySelector('.cc-book-prompt')) {
         var prompt = document.createElement('section');
         prompt.className = 'cc-book-prompt';
