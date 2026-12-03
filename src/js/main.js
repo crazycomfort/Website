@@ -3,8 +3,8 @@
 // An empty value skips the phone_conversion_number config below.
 const WEBSITE_CALL_CONVERSION_LABEL = 'qQVLCJWMyLYdEIWpvbpC';
 
-// Matches Google's snippet and the on-page text. The header renders this as
-// "832-403-7466" (sometimes with a phone emoji in the same text node).
+// Matches Google's snippet and the on-page call links. The lime top bar
+// renders this as "832-403-7466", sometimes with a phone emoji.
 const WEBSITE_CALL_PHONE_NUMBER = '832-403-7466';
 
 // GA4 measurement id. Events that omit send_to are delivered to every gtag
@@ -228,13 +228,6 @@ function initWrapChrome() {
         picture.appendChild(logo);
         footerSection.insertBefore(picture, footerSection.firstChild);
     }
-    if (!document.querySelector('.cc-van-strip') && !document.querySelector('img[src*="service-van"]')) {
-        var strip = document.createElement('section');
-        strip.className = 'cc-van-strip';
-        strip.setAttribute('aria-label', 'Crazy Comfort service van');
-        strip.innerHTML = '<img src="/assets/images/brand/service-van-cut.webp" width="1129" height="466" alt="Crazy Comfort Heating &amp; Cooling service van" loading="lazy" decoding="async">';
-        footer.parentNode.insertBefore(strip, footer);
-    }
     if (!document.querySelector('.cc-book-prompt')) {
         var prompt = document.createElement('section');
         prompt.className = 'cc-book-prompt';
@@ -246,13 +239,9 @@ function initWrapChrome() {
 }
 
 function ensureHeaderPhone() {
-    document.querySelectorAll('.nav-actions').forEach(function (actions) {
-        if (actions.querySelector('.nav-phone')) return;
-        var phone = document.createElement('a');
-        phone.className = 'nav-phone';
-        phone.href = 'tel:832-403-7466';
-        phone.textContent = '832-403-7466';
-        actions.insertBefore(phone, actions.firstChild);
+    // The number already lives in the lime top bar. Do not repeat it beside Book Online.
+    document.querySelectorAll('.nav-actions .nav-phone').forEach(function (phone) {
+        phone.remove();
     });
     document.querySelectorAll('.nav-menu a[href="/service-area"]').forEach(function (link) {
         if (link.textContent.trim() === 'Service Area') link.textContent = 'Service Areas';

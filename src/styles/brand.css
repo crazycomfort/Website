@@ -218,12 +218,10 @@ body.site-brand .nav-menu a {
 }
 
 body.site-brand .nav-phone,
-body.site-brand .nav-phone:hover {
-    display: none;
-    color: #1f1a2e !important;
-    font-weight: 800;
-    text-decoration: none;
-    white-space: nowrap;
+body.site-brand .nav-phone:hover,
+body.lp-light .nav-phone,
+body.lp-light .nav-phone:hover {
+    display: none !important;
 }
 
 @media (min-width: 900px) {
@@ -246,10 +244,46 @@ body.site-brand .nav-phone:hover {
         display: none !important;
     }
 
-    body.site-brand .nav-phone {
-        display: inline-flex;
+    /* Room freed by dropping the duplicate header phone. Logo, links, and
+       the two buttons share one row from laptop (1024) through desktop. */
+    body.site-brand .header .nav,
+    body.lp-light .header .nav {
+        justify-content: space-between;
         align-items: center;
-        font-size: 1rem;
+        gap: clamp(1rem, 2vw, 2.5rem);
+        padding-left: clamp(1rem, 2vw, 2.25rem);
+        padding-right: clamp(1rem, 2vw, 2.25rem);
+    }
+
+    body.site-brand .header .logo,
+    body.lp-light .header .logo {
+        flex: 0 0 auto;
+    }
+
+    body.site-brand .header .nav-menu,
+    body.lp-light .header .nav-menu {
+        flex: 1 1 auto;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(0.8rem, 1.45vw, 1.75rem);
+        min-width: 0;
+    }
+
+    body.site-brand .header .nav-menu > li,
+    body.lp-light .header .nav-menu > li {
+        flex: 0 0 auto;
+    }
+
+    body.site-brand .header .nav-menu > li > a,
+    body.lp-light .header .nav-menu > li > a {
+        white-space: nowrap;
+    }
+
+    body.site-brand .header .nav-actions,
+    body.lp-light .header .nav-actions {
+        flex: 0 0 auto;
+        margin-left: 0;
+        gap: clamp(0.65rem, 1.1vw, 1rem);
     }
 }
 
@@ -795,8 +829,13 @@ body.site-brand .footer span {
 }
 
 @media (min-width: 769px) {
-    body.site-brand .logo-image,
-    body.lp-light .logo-image,
+    body.site-brand .header .logo-image,
+    body.lp-light .header .logo-image {
+        height: 84px !important;
+        max-height: 84px !important;
+        max-width: 140px !important;
+    }
+
     .hc-logo img {
         height: 92px !important;
         max-height: 92px !important;
@@ -1041,6 +1080,44 @@ body.site-brand .testimonials .testimonial-content {
     color: #f4f4f6 !important;
 }
 
+/* Three homepage reviews: one even row on desktop, a single stack on smaller screens. */
+body.site-brand .testimonials .services-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    align-items: stretch;
+}
+
+body.site-brand .testimonials .testimonial-card {
+    display: flex !important;
+    height: 100%;
+    min-width: 0;
+    opacity: 1 !important;
+}
+
+body.site-brand .testimonials .testimonial-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 1.5rem 1.35rem !important;
+}
+
+body.site-brand .testimonials .testimonial-content > p {
+    flex: 1 1 auto;
+    margin-bottom: 1.25rem;
+}
+
+body.site-brand .testimonials .testimonial-author {
+    margin-top: auto;
+    justify-content: flex-start;
+}
+
+@media (min-width: 960px) {
+    body.site-brand .testimonials .services-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+}
+
 body.site-brand .crazy-cards-section {
     background: #fff0f4 !important;
     color: #1f1a2e !important;
@@ -1049,8 +1126,8 @@ body.site-brand .crazy-cards-section {
 @media (min-width: 900px) {
     body.site-brand .hero-new {
         min-height: 0;
-        padding-top: calc(var(--total-header-height) + 1.25rem);
-        padding-bottom: 1.25rem;
+        padding-top: calc(var(--total-header-height) + 0.5rem);
+        padding-bottom: 1.1rem;
     }
 
     body.site-brand .hero-new-grid {
@@ -1085,7 +1162,7 @@ body.site-brand .crazy-cards-section {
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 360px;
+        min-height: 0;
     }
 
     body.site-brand .cc-hero-visual .lp-van-cut {
@@ -1931,12 +2008,18 @@ body.lp-light .logo-image,
 @media (min-width: 769px) {
     body.site-brand,
     body.lp-light {
-        --header-height: 112px;
-        --total-header-height: calc(112px + var(--top-bar-height));
+        --top-bar-height: 38px;
+        --header-height: 100px;
+        --total-header-height: calc(100px + var(--top-bar-height));
     }
 
-    body.site-brand .logo-image,
-    body.lp-light .logo-image,
+    body.site-brand .header .logo-image,
+    body.lp-light .header .logo-image {
+        height: 84px !important;
+        max-height: 84px !important;
+        max-width: 140px !important;
+    }
+
     .hc-logo img {
         height: 92px !important;
         max-height: 92px !important;
@@ -2018,8 +2101,9 @@ body.lp-light .logo-image,
 
 @media (max-width: 768px) {
     :root {
-        --header-h-mobile: 96px;
-        --top-bar-height: 36px;
+        --header-h-mobile: 88px;
+        --header-height: 88px;
+        --top-bar-height: 34px;
     }
 
     body.site-brand .top-contact-bar {
@@ -2599,7 +2683,7 @@ body.site-brand a.nav-request {
     white-space: nowrap;
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1024px) {
     body.site-brand a.nav-request {
         display: inline-flex !important;
     }
@@ -2681,7 +2765,19 @@ body.site-brand .request-form select {
     }
 
     body.site-brand .header .logo-image,
-    body.lp-light .header .logo-image,
+    body.lp-light .header .logo-image {
+        display: block !important;
+        flex: 0 0 auto !important;
+        aspect-ratio: var(--cc-logo-ratio) !important;
+        height: 70px !important;
+        width: auto !important;
+        max-width: min(116px, calc(100vw - 12.5rem)) !important;
+        max-height: 70px !important;
+        object-fit: contain !important;
+        object-position: left center !important;
+        transform: none !important;
+    }
+
     .hc-bar .hc-logo img {
         display: block !important;
         flex: 0 0 auto !important;
@@ -2708,7 +2804,7 @@ body.site-brand .request-form select {
 @media (max-width: 899px) {
     body.site-brand .hero-new {
         min-height: 0 !important;
-        padding: calc(var(--total-header-height) + 0.3rem) 0 1.35rem !important;
+        padding: calc(var(--total-header-height) + 0.15rem) 0 1rem !important;
     }
 
     body.site-brand .hero-new-grid {
