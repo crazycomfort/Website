@@ -1945,14 +1945,6 @@ body.site-brand .service-card li {
     -webkit-text-fill-color: #1f1a2e !important;
 }
 
-body.site-brand span[style*="5-Star"],
-body.site-brand span[style*="5-star"] {
-    background: #c6ff00 !important;
-    color: #1f1a2e !important;
-    -webkit-text-fill-color: #1f1a2e !important;
-    border-color: #1f1a2e !important;
-}
-
 body.site-brand .footer [style*="color: #141414"],
 body.site-brand .footer [style*="color:#141414"] {
     color: #f5f5f5 !important;
@@ -2304,6 +2296,15 @@ body.site-brand .cc-owned {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
+.owned-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 100%;
+}
+
 .woman-owned-badge,
 .top-bar-badge.woman-owned,
 body.site-brand .woman-owned-badge {
@@ -2622,9 +2623,9 @@ body.site-brand:not(.lp-light) main > .homepage-section:first-of-type:not(.hero-
 
 .cc-chip-row {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
-    width: min(720px, 100%);
+    width: min(880px, 100%);
     margin: 0.25rem auto 0.5rem;
 }
 
@@ -2644,7 +2645,13 @@ body.site-brand:not(.lp-light) main > .homepage-section:first-of-type:not(.hero-
     text-align: center;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 800px) {
+    .cc-chip-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
     .cc-chip-row {
         grid-template-columns: 1fr;
     }
