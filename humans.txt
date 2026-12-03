@@ -15,7 +15,7 @@ Standards: HTML5, CSS3, JavaScript
 Components: Accessible, Mobile-First, SEO Optimized
 
 /* BUSINESS */
-Type: Woman-Owned HVAC Company
+Type: Family-Owned and Woman-Owned HVAC Company
 Services: AC Repair, Heating, Installation, Maintenance, Indoor Air Quality
 Promise: Every visit documented with real-time, timestamped photos
 Phone: 832-403-7466
