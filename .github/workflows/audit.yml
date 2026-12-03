@@ -15,9 +15,16 @@ jobs:
       - run: npm run build
       - run: python3 scripts/link-check.py
       - run: npm install --no-save puppeteer-core pngjs
-      - run: sudo apt-get update && sudo apt-get install -y chromium-browser || sudo apt-get install -y chromium
+      - name: Chrome for contrast
+        run: |
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v google-chrome-stable >/dev/null 2>&1; then
+            wget -q -O /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+            sudo apt-get update
+            sudo apt-get install -y /tmp/chrome.deb
+          fi
       - run: python3 -m http.server 8765 >/tmp/site.log 2>&1 &
       - name: Pixel contrast
         run: |
-          CHROME=$(command -v chromium-browser || command -v chromium || command -v google-chrome)
+          CHROME=$(command -v google-chrome || command -v google-chrome-stable)
+          test -n "$CHROME"
           SITE_BASE=http://127.0.0.1:8765 CHROME="$CHROME" node scripts/pixel-contrast.mjs

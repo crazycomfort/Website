@@ -3490,8 +3490,8 @@ body.site-brand .cc-coupon-kicker {
     margin: 0 !important;
     padding: 0.18rem 0.55rem !important;
     background: #ffffff !important;
-    color: #FF2D6D !important;
-    -webkit-text-fill-color: #FF2D6D !important;
+    color: #141414 !important;
+    -webkit-text-fill-color: #141414 !important;
     border: 1px solid #FF2D6D;
     border-radius: 999px;
     font-family: Nunito, "Segoe UI", sans-serif !important;
@@ -3604,8 +3604,12 @@ body.site-brand .specials-kicker {
 }
 
 body.site-brand .specials-coupon .specials-kicker {
-    color: #FF2D6D !important;
-    -webkit-text-fill-color: #FF2D6D !important;
+    display: inline-block;
+    padding: 0.12rem 0.5rem;
+    border: 1px solid #FF2D6D;
+    border-radius: 999px;
+    color: #141414 !important;
+    -webkit-text-fill-color: #141414 !important;
 }
 
 .specials-primary h2,
