@@ -6,8 +6,8 @@
     <link rel="preload" as="image" href="/assets/images/brand/service-van-cut-600.avif" type="image/avif" media="(max-width: 899px)" fetchpriority="high">
     <link rel="preload" as="image" href="/assets/images/brand/service-van-cut-960.webp" type="image/webp" media="(min-width: 900px)" fetchpriority="high">
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/lilita-one-latin.woff2" crossorigin data-cc-fonts>
-    <link rel="preload" href="/dist/styles.css?v=202612030610" as="style">
-    <link id="site-css" rel="stylesheet" href="/dist/styles.css?v=202612030610">
+    <link rel="preload" href="/dist/styles.css?v=202612031610" as="style">
+    <link id="site-css" rel="stylesheet" href="/dist/styles.css?v=202612031610">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -228,21 +228,24 @@
               "author": {"@type": "Person", "name": "Dianne L."},
               "datePublished": "2026-01-15",
               "reviewBody": "They came to my rescue when the heater went out before a freeze, and the work was finished before the cold hit.",
-              "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
+              "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"},
+              "itemReviewed": {"@id": "https://crazycomfort.com/#business"}
             },
             {
               "@type": "Review",
               "author": {"@type": "Person", "name": "Grace I."},
               "datePublished": "2025-09-02",
               "reviewBody": "Our AC went out on a hot weekend. The technician arrived, stabilized the unit, and replaced it later that week.",
-              "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
+              "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"},
+              "itemReviewed": {"@id": "https://crazycomfort.com/#business"}
             },
             {
               "@type": "Review",
               "author": {"@type": "Person", "name": "Robin S."},
               "datePublished": "2025-12-23",
               "reviewBody": "You fixed it. I am the happiest person in Katy right now.",
-              "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
+              "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"},
+              "itemReviewed": {"@id": "https://crazycomfort.com/#business"}
             }
           ],
           "hasCredential": [
@@ -352,7 +355,7 @@
               "name": "How much does AC repair cost in Katy TX?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "AC repair costs vary based on the issue. Our diagnostic fee is $129 for residential systems, which is applied toward the repair if you proceed. We provide upfront pricing before any work begins, and you'll see documented evidence of the problem before approving repairs. Katy AC repair has the neighborhood details."
+                "text": "AC repair costs vary based on the issue. Our diagnostic fee is $129 for residential systems, which is applied toward the repair if you proceed. We provide upfront pricing before any work begins, and you'll see documented evidence of the problem before approving repairs. In Katy, that includes the calls we see in Cinco Ranch, Firethorne, and the rest of town."
               }
             },
             {
@@ -382,15 +385,27 @@
         },
         {
           "@type": "Offer",
+          "@id": "https://crazycomfort.com/#offer-heating-safety-check",
+          "name": "$59 Heating Safety Check",
+          "description": "Winter special: safety inspection, heating performance check, and system assessment. If the heat is already out, the visit is the $129 diagnostic, credited toward an approved repair. Cannot be combined with the $50 off first service call coupon.",
+          "category": "HVAC Services",
+          "price": "59.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "offeredBy": {"@id": "https://crazycomfort.com/#business"},
+          "url": "https://crazycomfort.com/heating-check/"
+        },
+        {
+          "@type": "Offer",
           "@id": "https://crazycomfort.com/#offer-first-service-50",
-          "name": "$50 OFF Your First Service Call",
-          "description": "Get $50 off your first AC repair or tune-up. The discount code is sent after you request it.",
+          "name": "$50 Off Your First Service Call",
+          "description": "$50 off the first repair or service call for new customers. Mention this coupon when you call or book. Cannot be combined with the $59 Heating Safety Check.",
           "category": "HVAC Services",
           "priceCurrency": "USD",
           "discount": "50",
           "availability": "https://schema.org/InStock",
           "offeredBy": {"@id": "https://crazycomfort.com/#business"},
-          "url": "https://crazycomfort.com/"
+          "url": "https://crazycomfort.com/specials/"
         }]
     }
     </script>
@@ -477,6 +492,17 @@
                 <h2 id="heat-offer-heading" class="cc-heat-offer-title"><span class="cc-heat-offer-price">$59</span> Heating Safety Check</h2>
                 <p class="cc-heat-offer-lead">Full heating safety inspection and performance check — upfront pricing before any repair starts.</p>
                 <a class="cta-primary cc-heat-offer-cta" href="/heating-check/">Book $59 Heating Check →</a>
+            </div>
+        </section>
+
+        <section class="cc-coupon" aria-labelledby="first-call-coupon">
+            <div class="cc-coupon-card">
+                <p class="cc-coupon-kicker">New customers</p>
+                <div class="cc-coupon-copy">
+                    <h2 id="first-call-coupon">$50 off your first service call</h2>
+                    <p>First repair or service call. Mention this coupon when you call <a href="tel:832-403-7466">832-403-7466</a> or book. Cannot be combined with the $59 Heating Safety Check.</p>
+                </div>
+                <a class="cc-coupon-details" href="/specials/">Coupon details</a>
             </div>
         </section>
 
@@ -599,8 +625,8 @@
 
                 <div id="furnace-heating-repair" class="services-heating">
                     <h2 class="section-title">Furnace and heating repair in Katy and Fulshear</h2>
-                    <p class="homepage-body">Cold weather is when furnaces and heat pumps in Katy and Fulshear get the call. Crazy Comfort diagnoses the system, shows you photos, and prices the repair before any work starts. Book <a class="cc-text-link" href="/services/heating-repair/">heating repair</a> when you are ready.</p>
-                    <p class="homepage-body cc-heat-inline">Winter special: <a class="cc-text-link" href="/heating-check/">$59 Heating Safety Check</a>. That visit is a safety inspection, a heating performance check, and a system assessment. If the heat is already out, the visit is the $129 diagnostic.</p>
+                    <p class="homepage-body">Cold weather is when furnaces and heat pumps in <a class="cc-text-link" href="/services/heating-repair-katy/">Katy</a> and <a class="cc-text-link" href="/services/heating-repair-fulshear/">Fulshear</a> get the call. Crazy Comfort diagnoses the system, shows you photos, and prices the repair before any work starts.</p>
+                    <p class="homepage-body cc-heat-inline">Winter special: <a class="cc-text-link" href="/heating-check/">$59 Heating Safety Check</a>. We look at safety, heating performance, and the condition of the system. If the heat is already out, we start with the $129 diagnostic and credit it toward an approved repair. <a class="cc-text-link" href="/services/heating-repair/">Book heating repair</a> when you are ready.</p>
                     <div class="services-heating-grid">
                         <div class="services-note">
                             <h3>$129 diagnostic</h3>
@@ -619,7 +645,6 @@
                             <p>Monday–Friday, 8am–4pm. Call <a class="cc-text-link" href="tel:832-403-7466">832-403-7466</a> for current availability.</p>
                         </div>
                     </div>
-                    <p class="homepage-body services-heating-cta"><a class="cta-primary" href="/services/heating-repair/">Heating repair</a></p>
                 </div>
             </div>
         </section>
@@ -747,7 +772,7 @@
                     <details style="background: var(--bg-white); border: 2px solid var(--border-color); border-radius: 12px; margin-bottom: 1rem; overflow: hidden;">
                         <summary style="padding: 1.25rem; cursor: pointer; font-weight: 600; color: var(--text-dark); font-size: 1.05rem;">How much does AC repair cost in Katy TX?</summary>
                         <div style="padding: 0 1.25rem 1.25rem; color: var(--text-muted); line-height: 1.7;">
-                            AC repair costs vary based on the issue. Our diagnostic fee is $129 for residential systems, which is applied toward the repair if you proceed. We provide upfront, flat-rate pricing before any work begins, and you'll see documented evidence of the problem before approving repairs. No surprises. <a href="/services/ac-repair-katy/" class="cc-text-link">Katy AC repair</a> has the neighborhood details.
+                            AC repair costs vary based on the issue. Our diagnostic fee is $129 for residential systems, which is applied toward the repair if you proceed. We provide upfront, flat-rate pricing before any work begins, and you'll see documented evidence of the problem before approving repairs. No surprises. <a href="/services/ac-repair-katy/" class="cc-text-link">Katy AC repair</a> covers the calls we see in Cinco Ranch, Firethorne, and the rest of town.
                         </div>
                     </details>
 
@@ -887,6 +912,7 @@
                         <li><a href="/reviews">Reviews</a></li>
                         <li><a href="/contact">Contact</a></li>
                         <li><a href="/financing">Financing</a></li>
+                        <li><a href="/specials/">Specials</a></li>
                         <li><a href="/careers">Careers</a></li>
                         <li><a href="/shop">Shop</a></li>
                         <li><a href="/comfort-to-all" style="color: #c6ff00;">Comfort To All ❤️</a></li>
@@ -970,6 +996,6 @@
         </div>
     </footer>
 
-    <script src="/dist/main.js?v=202612030520" defer></script>
+    <script src="/dist/main.js?v=202612031610" defer></script>
 </body>
 </html>
