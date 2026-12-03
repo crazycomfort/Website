@@ -1,3 +1,5 @@
+import "./google-reviews.js";
+
 // Google Ads "Calls from website" conversion label (the segment after AW-17839379589/).
 // A full AW-17839379589/LABEL value is also accepted.
 // An empty value skips the phone_conversion_number config below.

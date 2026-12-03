@@ -75,10 +75,17 @@
             "ratingValue": "4.9",
             "bestRating": "5",
             "worstRating": "1",
-            "reviewCount": "21",
-            "ratingCount": "21"
+            "reviewCount": "22",
+            "ratingCount": "22"
           },
           "review": [
+            {
+              "@type": "Review",
+              "author": {"@type": "Person", "name": "Jack Philley"},
+              "reviewBody": "Excellent service friendly and knowledgeable people, I am a repeat and satisfied customer. Reliable quality work.",
+              "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"},
+              "itemReviewed": {"@id": "https://crazycomfort.com/#business"}
+            },
             {
               "@type": "Review",
               "author": {"@type": "Person", "name": "Dianne L."},
@@ -153,7 +160,7 @@
     }
     </script>
     
-    <link rel="stylesheet" href="/dist/styles.css?v=202612031610">
+    <link rel="stylesheet" href="/dist/styles.css?v=202612032230">
 <!-- MailerLite Universal -->
 <script>
     (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
@@ -170,7 +177,7 @@
         <div class="container">
             <a href="tel:832-403-7466" class="top-bar-phone">📞 832-403-7466</a>
             <span class="top-bar-divider">|</span>
-            <a class="top-bar-badge cc-rating" href="/reviews"><span class="cc-stars" aria-hidden="true">★</span> 4.9 · 21 Google reviews</a>
+            <a class="top-bar-badge cc-rating" data-google-rating data-google-review-count href="/reviews"><span class="cc-stars" aria-hidden="true">★</span> 4.9 · 22 Google reviews</a>
         </div>
     </div>
     <header class="header">
@@ -221,10 +228,10 @@
                 <!-- Aggregate Rating Display -->
                 <div style="text-align: center; margin: 1.5rem auto 2rem; max-width: 500px;">
                     <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 1rem;">
-                        <span style="font-size: 3.5rem; font-weight: 700; color: #141414; line-height: 1;">4.9</span>
+                        <span data-google-rating style="font-size: 3.5rem; font-weight: 700; color: #141414; line-height: 1;">4.9</span>
                         <div style="text-align: left;">
                             <div class="cc-stars" aria-hidden="true" aria-label="4.9 out of 5 stars">★★★★★</div>
-                            <p style="color: #1f1a2e; font-size: 1rem; font-weight: 700; margin: 0;">4.9 out of 5 · 21 Google reviews</p>
+                            <p data-google-review-count style="color: #1f1a2e; font-size: 1rem; font-weight: 700; margin: 0;">4.9 out of 5 · 22 Google reviews</p>
                         </div>
                     </div>
                     <p class="homepage-body" style="font-size: 1.1rem; margin: 0;">
@@ -251,9 +258,31 @@
             <div class="container">
                 <h2 class="homepage-headline" style="text-align: center; margin-bottom: 2rem;">What Our Customers Say</h2>
                 
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto;">
-                    
-                    <div style="background: #1a1a1a; border: 2px solid #4285F4; border-radius: 16px; padding: 1.75rem; position: relative;">
+                <div data-google-review-grid style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto;">
+
+                    <article class="cc-google-review-card" data-review-author="Jack Philley" data-review-text="Excellent service friendly and knowledgeable people, I am a repeat and satisfied customer. Reliable quality work.">
+                        <div class="cc-review-head">
+                            <span class="cc-review-badge">
+                                <span class="cc-review-google-icon"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></span>
+                                Repeat Customer · Google Review
+                            </span>
+                            <div class="cc-review-stars">
+                                <div class="cc-stars" role="img" aria-label="5 out of 5">★★★★★</div>
+                                <span class="cc-star-label">5 out of 5</span>
+                            </div>
+                        </div>
+                        <p class="cc-review-quote">"Excellent service friendly and knowledgeable people, I am a repeat and satisfied customer. Reliable quality work."</p>
+                        <div class="cc-review-foot">
+                            <div class="cc-review-avatar" aria-hidden="true">JP</div>
+                            <div>
+                                <p class="cc-review-name">Jack Philley</p>
+                                <p class="cc-review-meta">Verified Google review</p>
+                            </div>
+                            <span class="cc-review-check"><svg width="20" height="20" fill="#4285F4" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span>
+                        </div>
+                    </article>
+
+                    <div data-review-text="Hands down the best HVAC company I've dealt with. Completely transparent, broke down every aspect of repairs. Didn't get annoyed with my questions. Even seemed excited to help me understand. System running better than ever and my house is finally keeping a comfortable temperature. Thank yall so much!" style="background: #1a1a1a; border: 2px solid #4285F4; border-radius: 16px; padding: 1.75rem; position: relative;">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
                             <span style="display: inline-flex; align-items: center; gap: 0.4rem; background: #1a1a1a; border: 1px solid #e8e8e8; color: #ffffff; font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 6px;">
                                 <svg width="14" height="14" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
@@ -270,7 +299,7 @@
                     </div>
 
                     <!-- Review 1 - Installation -->
-                    <div style="background: #1a1a1a; border: 2px solid #e8e8e8; border-radius: 16px; padding: 1.75rem; position: relative;">
+                    <div data-review-text="Crazy Comfort installed a new HVAC system in our home and the difference is incredible! Our house stays perfectly comfortable now, and our energy bills have already decreased. The technicians were professional, clean, and explained everything clearly." style="background: #1a1a1a; border: 2px solid #e8e8e8; border-radius: 16px; padding: 1.75rem; position: relative;">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
                             <span style="background: linear-gradient(135deg, #c6ff00, #a8d900); color: #1a1a1a; font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 6px;">System Installation</span>
                             <div class="cc-stars" aria-hidden="true" aria-label="5 stars">★★★★★</div><span class="cc-star-label">5 out of 5</span>
@@ -284,7 +313,7 @@
                     </div>
 
                     <!-- Review 2 - AC Repair -->
-                    <div style="background: #1a1a1a; border: 2px solid #e8e8e8; border-radius: 16px; padding: 1.75rem; position: relative;">
+                    <div data-review-author="Robin S." data-review-text="OMG!!! You fixed it!! I am the happiest person in Katy Tx. right now! Ya'll Rock! Have a Merry Christmas and a Happy New Year 2026!" style="background: #1a1a1a; border: 2px solid #e8e8e8; border-radius: 16px; padding: 1.75rem; position: relative;">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
                             <span style="background: linear-gradient(135deg, #c6ff00, #a8d900); color: #0a0a0a; font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 6px;">AC Repair</span>
                             <div class="cc-stars" aria-hidden="true" aria-label="5 stars">★★★★★</div><span class="cc-star-label">5 out of 5</span>
@@ -301,7 +330,7 @@
                     </div>
 
                     <!-- Review 3 - Indoor Air Quality -->
-                    <div style="background: #1a1a1a; border: 2px solid #e8e8e8; border-radius: 16px; padding: 1.75rem; position: relative;">
+                    <div data-review-text="We had an air quality issue in our home, and Crazy Comfort's indoor air quality solutions completely solved the problem. They installed an air purifier and improved our ductwork. The air in our home is now fresh and clean, and my allergies have improved significantly!" style="background: #1a1a1a; border: 2px solid #e8e8e8; border-radius: 16px; padding: 1.75rem; position: relative;">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
                             <span style="background: linear-gradient(135deg, #c6ff00, #a8d900); color: #1a1a1a; font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 6px;">Indoor Air Quality</span>
                             <div class="cc-stars" aria-hidden="true" aria-label="5 stars">★★★★★</div><span class="cc-star-label">5 out of 5</span>
@@ -472,8 +501,8 @@
                     <p style="font-size: 0.85rem; color: rgba(255,255,255,0.8); margin: 0.25rem 0 0; text-transform: uppercase; letter-spacing: 0.5px;">Communities Served</p>
                 </div>
                 <div style="text-align: center;">
-                    <p style="font-size: 2.25rem; font-weight: 800; color: #141414; margin: 0; line-height: 1;">4.9</p>
-                    <p style="font-size: 0.85rem; color: #141414; margin: 0.25rem 0 0; text-transform: uppercase; letter-spacing: 0.5px;"><a href="/reviews">21 Google reviews</a></p>
+                    <p style="font-size: 2.25rem; font-weight: 800; color: #141414; margin: 0; line-height: 1;" data-google-rating>4.9</p>
+                    <p style="font-size: 0.85rem; color: #141414; margin: 0.25rem 0 0; text-transform: uppercase; letter-spacing: 0.5px;"><a href="/reviews" data-google-review-count>22 Google reviews</a></p>
                 </div>
                 <div style="text-align: center;">
                     <p style="font-size: 2.25rem; font-weight: 800; color: #c6ff00; margin: 0; line-height: 1;">100%</p>
@@ -587,6 +616,6 @@
         </div>
     </footer>
 
-    <script src="/dist/main.js?v=202612031610"></script>
+    <script src="/dist/main.js?v=202612032230"></script>
 </body>
 </html>
