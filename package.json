@@ -8,6 +8,7 @@
     "build:css": "postcss src/styles/main.css -o dist/styles.css && cat src/styles/brand.css >> dist/styles.css && esbuild dist/styles.css --minify --allow-overwrite --outfile=dist/styles.css",
     "build:js": "esbuild src/js/main.js --bundle --minify --outfile=dist/main.js",
     "dev": "npm run build && python3 -m http.server 8080",
+    "test:reviews": "node scripts/test-google-reviews.mjs",
     "watch": "npm run build && chokidar 'src/**/*' -c 'npm run build'"
   },
   "keywords": [
@@ -19,6 +20,7 @@
     "autoprefixer": "^10.4.16",
     "chokidar-cli": "^3.0.0",
     "esbuild": "^0.19.8",
+    "linkedom": "^0.18.15",
     "netlify-cli": "^23.13.0",
     "postcss": "^8.4.32",
     "postcss-cli": "^10.1.0"

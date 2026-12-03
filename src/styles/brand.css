@@ -4040,3 +4040,121 @@ body.site-brand a.svc-mini:active {
     }
 }
 
+/* Live Google review cards stay on the light theme. */
+.cc-google-review-card {
+    background: #ffffff !important;
+    color: #1f1a2e !important;
+    border: 2px solid #4285F4;
+    border-radius: 16px;
+    padding: 1.75rem;
+    position: relative;
+}
+
+.cc-google-review-card .cc-review-head,
+.cc-review-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.cc-google-review-card .cc-review-stars,
+.cc-review-stars {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+.cc-google-review-card .cc-review-badge,
+.cc-review-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex: 1 1 14rem;
+    max-width: 100%;
+    min-width: min(100%, 14rem);
+    background: #ffffff !important;
+    border: 1px solid #e8e8e8;
+    color: #1f1a2e !important;
+    -webkit-text-fill-color: #1f1a2e !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.35;
+    padding: 0.3rem 0.75rem;
+    border-radius: 6px;
+}
+
+.cc-google-review-card .cc-review-quote,
+.cc-review-quote {
+    color: #1f1a2e !important;
+    -webkit-text-fill-color: #1f1a2e !important;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin: 0 0 1.25rem;
+    font-style: italic;
+}
+
+.cc-google-review-card .cc-review-foot,
+.cc-review-foot {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #ece8f2;
+}
+
+.cc-google-review-card .cc-review-name,
+.cc-review-name {
+    color: #1f1a2e !important;
+    -webkit-text-fill-color: #1f1a2e !important;
+    font-weight: 600;
+    margin: 0;
+}
+
+.cc-google-review-card .cc-review-meta,
+.cc-review-meta {
+    color: #5c5670 !important;
+    -webkit-text-fill-color: #5c5670 !important;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.cc-google-review-card .cc-review-avatar,
+.cc-review-avatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #4285F4, #34A853);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 600;
+    font-size: 1.1rem;
+    flex: 0 0 auto;
+}
+
+.cc-google-review-card .cc-review-check,
+.cc-review-check {
+    margin-left: auto;
+    display: inline-flex;
+    line-height: 0;
+}
+
+.cc-google-review-card .cc-review-google-icon,
+.cc-review-google-icon {
+    display: inline-flex;
+    line-height: 0;
+}
+
+.cc-google-review-card .cc-star-empty,
+.cc-star-empty {
+    color: #d9d4e3 !important;
+    -webkit-text-fill-color: #d9d4e3 !important;
+}
+
