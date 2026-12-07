@@ -6,8 +6,8 @@
     <link rel="preload" as="image" href="/assets/images/brand/mascot-left.webp" type="image/webp" fetchpriority="high">
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fredoka-700.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/lilita-one-latin.woff2" crossorigin data-cc-fonts>
-    <link rel="preload" href="/dist/styles.css?v=202612080140" as="style">
-    <link id="site-css" rel="stylesheet" href="/dist/styles.css?v=202612080140">
+    <link rel="preload" href="/dist/styles.css?v=202612080225" as="style">
+    <link id="site-css" rel="stylesheet" href="/dist/styles.css?v=202612080225">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -506,6 +506,17 @@
             </div>
         </section>
 
+        <svg class="park-ticket-filters" width="0" height="0" aria-hidden="true" focusable="false">
+            <filter id="park-ticket-stroke" x="-3%" y="-4%" width="106%" height="112%" color-interpolation-filters="sRGB">
+                <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="dilated"></feMorphology>
+                <feFlood flood-color="#352c56" result="flood"></feFlood>
+                <feComposite in="flood" in2="dilated" operator="in" result="outline"></feComposite>
+                <feMerge>
+                    <feMergeNode in="outline"></feMergeNode>
+                    <feMergeNode in="SourceGraphic"></feMergeNode>
+                </feMerge>
+            </filter>
+        </svg>
         <section class="park-tickets" aria-labelledby="park-tickets-heading">
             <div class="container">
                 <p class="park-kicker park-sr">Current offers</p>

@@ -531,20 +531,18 @@ body.home-park .hero-new .cc-trust {
     margin-top: 1rem;
 }
 
+.park-ticket-filters {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
 .park-ticket-shell {
     display: flex;
     height: 100%;
     transition: transform 200ms ease;
-    filter:
-        drop-shadow(1px 0 0 #352c56)
-        drop-shadow(-1px 0 0 #352c56)
-        drop-shadow(0 1px 0 #352c56)
-        drop-shadow(0 -1px 0 #352c56)
-        drop-shadow(1px 1px 0 #352c56)
-        drop-shadow(-1px 1px 0 #352c56)
-        drop-shadow(1px -1px 0 #352c56)
-        drop-shadow(-1px -1px 0 #352c56)
-        drop-shadow(0 8px 12px rgba(40, 44, 56, 0.12));
+    filter: url("#park-ticket-stroke") drop-shadow(0 7px 12px rgba(40, 44, 56, 0.12));
 }
 
 .park-ticket {
@@ -569,19 +567,19 @@ body.home-park .hero-new .cc-trust {
     color: #352c56;
     transition: background-color 200ms ease;
     -webkit-mask-image:
-        radial-gradient(circle at 0 0, transparent var(--scallop), #000 calc(var(--scallop) + 0.6px)),
-        radial-gradient(circle at 100% 0, transparent var(--scallop), #000 calc(var(--scallop) + 0.6px)),
-        radial-gradient(circle at 0 100%, transparent var(--scallop), #000 calc(var(--scallop) + 0.6px)),
-        radial-gradient(circle at 100% 100%, transparent var(--scallop), #000 calc(var(--scallop) + 0.6px)),
-        radial-gradient(circle at var(--tear-x) 0, transparent var(--bite), #000 calc(var(--bite) + 0.6px)),
-        radial-gradient(circle at var(--tear-x) 100%, transparent var(--bite), #000 calc(var(--bite) + 0.6px)),
-        radial-gradient(circle at var(--tear-x) 18%, transparent var(--hole), #000 calc(var(--hole) + 0.6px)),
-        radial-gradient(circle at var(--tear-x) 30%, transparent var(--hole), #000 calc(var(--hole) + 0.6px)),
-        radial-gradient(circle at var(--tear-x) 42%, transparent var(--hole), #000 calc(var(--hole) + 0.6px)),
-        radial-gradient(circle at var(--tear-x) 54%, transparent var(--hole), #000 calc(var(--hole) + 0.6px)),
-        radial-gradient(circle at var(--tear-x) 66%, transparent var(--hole), #000 calc(var(--hole) + 0.6px)),
-        radial-gradient(circle at var(--tear-x) 78%, transparent var(--hole), #000 calc(var(--hole) + 0.6px)),
-        radial-gradient(circle at var(--tear-x) 90%, transparent var(--hole), #000 calc(var(--hole) + 0.6px));
+        radial-gradient(circle at 0 0, transparent calc(var(--scallop) - 0.8px), #000 calc(var(--scallop) + 0.8px)),
+        radial-gradient(circle at 100% 0, transparent calc(var(--scallop) - 0.8px), #000 calc(var(--scallop) + 0.8px)),
+        radial-gradient(circle at 0 100%, transparent calc(var(--scallop) - 0.8px), #000 calc(var(--scallop) + 0.8px)),
+        radial-gradient(circle at 100% 100%, transparent calc(var(--scallop) - 0.8px), #000 calc(var(--scallop) + 0.8px)),
+        radial-gradient(circle at var(--tear-x) 0, transparent calc(var(--bite) - 0.7px), #000 calc(var(--bite) + 0.7px)),
+        radial-gradient(circle at var(--tear-x) 100%, transparent calc(var(--bite) - 0.7px), #000 calc(var(--bite) + 0.7px)),
+        radial-gradient(circle at var(--tear-x) 18%, transparent calc(var(--hole) - 0.55px), #000 calc(var(--hole) + 0.55px)),
+        radial-gradient(circle at var(--tear-x) 30%, transparent calc(var(--hole) - 0.55px), #000 calc(var(--hole) + 0.55px)),
+        radial-gradient(circle at var(--tear-x) 42%, transparent calc(var(--hole) - 0.55px), #000 calc(var(--hole) + 0.55px)),
+        radial-gradient(circle at var(--tear-x) 54%, transparent calc(var(--hole) - 0.55px), #000 calc(var(--hole) + 0.55px)),
+        radial-gradient(circle at var(--tear-x) 66%, transparent calc(var(--hole) - 0.55px), #000 calc(var(--hole) + 0.55px)),
+        radial-gradient(circle at var(--tear-x) 78%, transparent calc(var(--hole) - 0.55px), #000 calc(var(--hole) + 0.55px)),
+        radial-gradient(circle at var(--tear-x) 90%, transparent calc(var(--hole) - 0.55px), #000 calc(var(--hole) + 0.55px));
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
     -webkit-mask-composite: source-in, source-in, source-in, source-in, source-in, source-in, source-in, source-in, source-in, source-in, source-in, source-in;
@@ -610,14 +608,14 @@ body.home-park .hero-new .cc-trust {
     justify-content: flex-start;
     gap: 0.28rem;
     min-width: 0;
-    padding: 1.35rem 0.85rem 1rem;
+    padding: 1.35rem 28px 28px;
     text-align: center;
 }
 
 .park-ticket-main::before {
     content: "";
     position: absolute;
-    inset: 12px 8px 12px 12px;
+    inset: 12px;
     border: 1px solid rgba(53, 44, 86, 0.55);
     border-radius: 10px;
     pointer-events: none;
@@ -1492,15 +1490,15 @@ body.site-brand [style*="outline"][style*="#c3d833"] {
 }
 
 .park-ticket-blue:is(:hover, :focus-within, .is-lit) {
-    background-color: color-mix(in srgb, #008ec4 12%, #ffffff);
+    background-color: #e3f4fa;
 }
 
 .park-ticket-lime:is(:hover, :focus-within, .is-lit) {
-    background-color: color-mix(in srgb, var(--cc-lime-ui) 28%, #ffffff);
+    background-color: #efffb8;
 }
 
 .park-ticket-pink:is(:hover, :focus-within, .is-lit) {
-    background-color: color-mix(in srgb, #ed326e 12%, #ffffff);
+    background-color: #fde7ee;
 }
 
 .park-ticket-blue:is(:hover, :focus-within, .is-lit)::before { background: #008ec4; }
@@ -1550,19 +1548,19 @@ body.home-park .park-ticket:not(:hover):not(:focus-within):not(.is-lit) > .park-
         --tear-x: 50%;
         flex-direction: column;
         -webkit-mask-image:
-            radial-gradient(circle at 0 0, transparent var(--scallop), #000 calc(var(--scallop) + 0.6px)),
-            radial-gradient(circle at 100% 0, transparent var(--scallop), #000 calc(var(--scallop) + 0.6px)),
-            radial-gradient(circle at 0 100%, transparent var(--scallop), #000 calc(var(--scallop) + 0.6px)),
-            radial-gradient(circle at 100% 100%, transparent var(--scallop), #000 calc(var(--scallop) + 0.6px)),
-            radial-gradient(circle at 0 calc(100% - var(--stub)), transparent var(--bite), #000 calc(var(--bite) + 0.6px)),
-            radial-gradient(circle at 100% calc(100% - var(--stub)), transparent var(--bite), #000 calc(var(--bite) + 0.6px)),
-            radial-gradient(circle at 16% calc(100% - var(--stub)), transparent var(--hole), #000 calc(var(--hole) + 0.6px)),
-            radial-gradient(circle at 28% calc(100% - var(--stub)), transparent var(--hole), #000 calc(var(--hole) + 0.6px)),
-            radial-gradient(circle at 40% calc(100% - var(--stub)), transparent var(--hole), #000 calc(var(--hole) + 0.6px)),
-            radial-gradient(circle at 52% calc(100% - var(--stub)), transparent var(--hole), #000 calc(var(--hole) + 0.6px)),
-            radial-gradient(circle at 64% calc(100% - var(--stub)), transparent var(--hole), #000 calc(var(--hole) + 0.6px)),
-            radial-gradient(circle at 76% calc(100% - var(--stub)), transparent var(--hole), #000 calc(var(--hole) + 0.6px)),
-            radial-gradient(circle at 88% calc(100% - var(--stub)), transparent var(--hole), #000 calc(var(--hole) + 0.6px));
+            radial-gradient(circle at 0 0, transparent calc(var(--scallop) - 0.8px), #000 calc(var(--scallop) + 0.8px)),
+            radial-gradient(circle at 100% 0, transparent calc(var(--scallop) - 0.8px), #000 calc(var(--scallop) + 0.8px)),
+            radial-gradient(circle at 0 100%, transparent calc(var(--scallop) - 0.8px), #000 calc(var(--scallop) + 0.8px)),
+            radial-gradient(circle at 100% 100%, transparent calc(var(--scallop) - 0.8px), #000 calc(var(--scallop) + 0.8px)),
+            radial-gradient(circle at 0 calc(100% - var(--stub)), transparent calc(var(--bite) - 0.7px), #000 calc(var(--bite) + 0.7px)),
+            radial-gradient(circle at 100% calc(100% - var(--stub)), transparent calc(var(--bite) - 0.7px), #000 calc(var(--bite) + 0.7px)),
+            radial-gradient(circle at 16% calc(100% - var(--stub)), transparent calc(var(--hole) - 0.55px), #000 calc(var(--hole) + 0.55px)),
+            radial-gradient(circle at 28% calc(100% - var(--stub)), transparent calc(var(--hole) - 0.55px), #000 calc(var(--hole) + 0.55px)),
+            radial-gradient(circle at 40% calc(100% - var(--stub)), transparent calc(var(--hole) - 0.55px), #000 calc(var(--hole) + 0.55px)),
+            radial-gradient(circle at 52% calc(100% - var(--stub)), transparent calc(var(--hole) - 0.55px), #000 calc(var(--hole) + 0.55px)),
+            radial-gradient(circle at 64% calc(100% - var(--stub)), transparent calc(var(--hole) - 0.55px), #000 calc(var(--hole) + 0.55px)),
+            radial-gradient(circle at 76% calc(100% - var(--stub)), transparent calc(var(--hole) - 0.55px), #000 calc(var(--hole) + 0.55px)),
+            radial-gradient(circle at 88% calc(100% - var(--stub)), transparent calc(var(--hole) - 0.55px), #000 calc(var(--hole) + 0.55px));
     }
 
     .park-ticket-stub {
@@ -1574,8 +1572,12 @@ body.home-park .park-ticket:not(:hover):not(:focus-within):not(.is-lit) > .park-
         gap: 0.8rem;
     }
 
+    .park-ticket-main {
+        padding: 1.15rem 28px 28px;
+    }
+
     .park-ticket-main::before {
-        inset: 12px 12px 8px;
+        inset: 12px;
     }
 }
 
