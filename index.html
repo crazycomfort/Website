@@ -470,16 +470,19 @@
 
     <main id="main-content">
         <!-- HERO SECTION -->
-        <section id="home" class="hero-new park-hero" style="position: relative; overflow: hidden;">
-            <img class="park-hat" src="/assets/images/brand/jester-hat.webp" width="480" height="302" alt="" decoding="async">
-            <div class="container hero-new-grid park-hero-grid" style="position: relative; z-index: 1;">
+        <section id="home" class="hero-new park-hero">
+            <div class="park-skyline" aria-hidden="true"></div>
+            <div class="park-hero-grid">
                 <div class="hero-new-left">
                     <p class="park-badges">
                         <span class="park-badge park-badge-pink">Woman-Owned</span>
                         <span class="park-badge park-badge-lime">Family-Owned &amp; Operated</span>
                     </p>
                     <p class="lp-rating-row"><a class="cc-rating" data-google-rating data-google-review-count href="/reviews"><span class="cc-stars" aria-hidden="true">★</span> 4.9 · 22 Google reviews</a></p>
-                    <h1 class="hero-new-headline">Comfort This Good is Crazy!</h1>
+                    <h1 class="hero-new-headline">
+                        <span class="park-sr">Comfort This Good is Crazy!</span>
+                        <img class="park-tagline" src="/assets/images/brand/tagline-1100.webp" width="1935" height="248" alt="">
+                    </h1>
                     <div class="hero-new-body">
                         <p>Photo-documented heating and cooling in Katy, Fulshear, and West Houston. You see the problem, and the price, before any work starts.</p>
                     </div>
@@ -494,8 +497,24 @@
                         <li>TACLA00048090C</li>
                     </ul>
                 </div>
-                <div class="cc-hero-visual park-hero-mascot">
+                <div class="park-hero-van">
+                    <img src="/assets/images/brand/van-side-1100.webp" srcset="/assets/images/brand/van-side-640.webp 640w, /assets/images/brand/van-side-1100.webp 1100w, /assets/images/brand/van-side-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 54vw" width="3609" height="1781" alt="Lime Crazy Comfort service van, side view" decoding="async">
+                </div>
+                <div class="park-hero-mascot">
                     <img src="/assets/images/brand/mascot-left.webp" width="538" height="844" alt="Crazy Comfort mascot, a jester on a unicycle holding a wrench" fetchpriority="high" decoding="async">
+                </div>
+            </div>
+        </section>
+
+        <section class="park-vans" aria-labelledby="lime-van-heading">
+            <div class="container">
+                <div class="park-vans-band">
+                    <p class="park-kicker">On the road</p>
+                    <h2 id="lime-van-heading" class="park-display">Look for the lime van</h2>
+                    <p>Crazy Comfort rolls through Katy, Fulshear, and West Houston in a lime wrap. Call <a href="tel:832-403-7466">832-403-7466</a> when you are ready.</p>
+                    <div class="park-van-row">
+                        <img src="/assets/images/brand/van-rear-1100.webp" srcset="/assets/images/brand/van-rear-640.webp 640w, /assets/images/brand/van-rear-1100.webp 1100w, /assets/images/brand/van-rear-1500.webp 1500w" sizes="(max-width: 700px) 94vw, 640px" width="3332" height="2105" alt="Lime Crazy Comfort service van, rear three-quarter view" decoding="async" loading="lazy">
+                    </div>
                 </div>
             </div>
         </section>

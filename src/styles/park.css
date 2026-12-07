@@ -132,10 +132,17 @@ body.site-brand .cc-highlight {
 }
 
 /* Header, top bar, bunting */
-body.site-brand .top-contact-bar,
+body.site-brand .top-contact-bar {
+    background-color: #c3d833 !important;
+    background-image: url("/assets/images/brand/lime-swoosh.webp") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    color: #282c38 !important;
+}
+
 body.site-brand .top-bar-phone,
 body.site-brand .top-bar-phone:hover {
-    background: #c3d833 !important;
+    background: transparent !important;
     color: #282c38 !important;
 }
 
@@ -144,6 +151,7 @@ body.site-brand .header.is-scrolled {
     background: #ffffff !important;
     border-bottom: 0 !important;
     box-shadow: none !important;
+    overflow: visible !important;
 }
 
 body.site-brand .header::after {
@@ -284,17 +292,47 @@ body.site-brand .cc-rating .cc-stars {
 
 /* Hero */
 body.home-park .park-hero {
-    background: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 72%) !important;
+    position: relative;
+    background: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 68%) !important;
     padding-top: calc(var(--total-header-height) + 1.35rem) !important;
-    padding-bottom: 1.5rem !important;
+    padding-bottom: 0 !important;
     overflow: hidden;
 }
 
+.park-skyline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    height: 132px;
+    pointer-events: none;
+    background: url("/assets/images/brand/skyline.svg") left bottom / auto 132px repeat-x;
+}
+
 body.home-park .park-hero-grid {
+    position: relative;
+    z-index: 2;
     display: grid !important;
-    grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr);
-    align-items: center;
-    gap: 0.5rem 1.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 42%);
+    grid-template-rows: auto auto;
+    align-items: end;
+    width: min(1440px, 100%);
+    margin: 0 auto;
+    padding: 0 0.75rem 0 1.5rem;
+    gap: 0.35rem 0.5rem;
+}
+
+.park-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 body.home-park .park-badges {
@@ -325,14 +363,42 @@ body.home-park .park-badges {
 }
 .park-badge-lime { background: #c3d833; color: #282c38; }
 
+body.home-park .hero-new-left {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    position: relative;
+    z-index: 3;
+    padding-bottom: 0.5rem;
+}
+
+.park-hero-van {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    z-index: 2;
+    align-self: end;
+}
+
+.park-hero-van img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 body.home-park .hero-new-headline {
-    max-width: 12em;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding-right: 0 !important;
-    font-size: clamp(2.4rem, 5vw, 4.3rem) !important;
-    line-height: 0.98 !important;
-    color: #352c56 !important;
+    position: relative;
+    max-width: 38rem;
+    margin: 0 0 0.8rem !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+
+.park-tagline {
+    display: block;
+    width: min(100%, 620px);
+    height: auto;
 }
 
 body.home-park .hero-new-body,
@@ -359,27 +425,58 @@ body.home-park .park-hero-actions a {
 }
 
 .park-hero-mascot {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: relative;
+    z-index: 3;
     display: flex;
-    justify-content: center;
     align-items: flex-end;
+    justify-content: center;
+    margin-bottom: 0;
 }
 
 .park-hero-mascot img {
-    width: min(100%, 420px);
-    height: auto;
-    max-height: 520px;
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 538 / 844 !important;
     object-fit: contain;
-    filter: drop-shadow(0 12px 0 color-mix(in srgb, #cdd5e6 80%, #ffffff));
 }
 
-.park-hat {
-    position: absolute;
-    top: 8px;
-    right: 8%;
-    width: 92px;
+.park-vans {
+    background: #ffffff !important;
+    padding: 1.6rem 0 2.2rem;
+}
+
+.park-vans-band {
+    background: #c3d833 url("/assets/images/brand/lime-swoosh.webp") center / cover no-repeat;
+    border: 2px solid #352c56;
+    border-radius: 22px;
+    padding: 1.2rem 1.2rem 0.4rem;
+    box-shadow: 6px 6px 0 #cdd5e6;
+}
+
+.park-vans-band .park-kicker,
+.park-vans-band h2,
+.park-vans-band p,
+.park-vans-band a {
+    color: #282c38 !important;
+    -webkit-text-fill-color: #282c38 !important;
+}
+
+.park-van-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.4rem;
+}
+
+.park-van-row img {
+    display: block;
+    width: min(100%, 720px);
     height: auto;
-    opacity: 0.95;
-    pointer-events: none;
+    margin: 0 auto;
 }
 
 /* Ticket offers */
@@ -484,9 +581,31 @@ body.home-park .park-hero-actions a {
     line-height: 1.45 !important;
 }
 
-.park-ticket a {
-    margin-top: auto;
-    align-self: flex-start;
+.park-ticket {
+    overflow: visible;
+}
+
+.park-ticket > a,
+body.home-park .park-ticket > a.park-call,
+body.home-park .park-ticket > a.park-book {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 52px !important;
+    height: auto !important;
+    margin: 0.9rem 0 0 !important;
+    padding: 0.75rem 1rem !important;
+    border-radius: 999px !important;
+    text-decoration: none !important;
+    text-align: center !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+    overflow: visible !important;
+    font-size: 1.05rem !important;
 }
 
 /* Sections, cards, services */
@@ -603,7 +722,64 @@ body.site-brand .cc-book-prompt,
 body.site-brand .heating-check-promo {
     background: var(--cc-peach-wash) !important;
     color: #282c38 !important;
-    border-top: 4px dashed #352c56;
+    border-top: 0;
+}
+
+body.site-brand .footer {
+    position: relative;
+}
+
+body.site-brand .footer::before {
+    content: "";
+    display: block;
+    height: 84px;
+    margin: 0 0 1rem;
+    background: url("/assets/images/brand/skyline.svg") center bottom / auto 84px repeat-x;
+    pointer-events: none;
+}
+
+body.site-brand:not(.home-park) main > .homepage-section:first-of-type {
+    background-image: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 78%), url("/assets/images/brand/skyline.svg") !important;
+    background-repeat: no-repeat, repeat-x !important;
+    background-position: center top, center bottom !important;
+    background-size: 100% 100%, auto 58px !important;
+    padding-bottom: 4.75rem !important;
+}
+
+.lp-van-cut,
+.hc-van-cut,
+.cc-van-strip img,
+.cc-hero-visual img.lp-van-cut,
+.cc-hero-visual img.hc-van-cut {
+    aspect-ratio: 3609 / 1781 !important;
+    width: min(100%, 760px) !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+}
+
+body.site-brand a.svc-tile .svc-art,
+body.site-brand a.svc-mini .svc-art,
+body.site-brand a.svc-tile:hover .svc-art,
+body.site-brand a.svc-mini:hover .svc-art,
+body.site-brand a.svc-tile.is-lit .svc-art,
+body.site-brand a.svc-mini.is-lit .svc-art {
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
+    background: color-mix(in srgb, #c3d833 35%, #ffffff) !important;
+}
+
+body.site-brand a.svc-tile .svc-art::before,
+body.site-brand a.svc-tile:hover .svc-art::before,
+body.site-brand a.svc-tile.is-lit .svc-art::before {
+    display: none !important;
+}
+
+body.site-brand .svc-art svg {
+    width: 48px !important;
+    height: 44px !important;
+    max-width: 100%;
 }
 
 body.site-brand .footer p,
@@ -684,8 +860,9 @@ body.site-brand:not(.home-park) main > .homepage-section:first-of-type::after {
     pointer-events: none;
 }
 
-body.site-brand main > .homepage-section:first-of-type {
-    background: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 78%) !important;
+body.home-park .park-hero {
+    background: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 68%) !important;
+    background-image: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 68%) !important;
 }
 
 body.site-brand :focus-visible {
@@ -699,12 +876,49 @@ body.site-brand :focus-visible {
         grid-template-columns: 1fr;
     }
 
-    .park-hero-mascot img {
-        width: min(78%, 280px);
-        max-height: 320px;
+    body.home-park .park-hero-grid {
+        grid-template-columns: 1fr !important;
+        padding: 0 1rem 0.25rem;
     }
 
-    .park-hat { display: none; }
+    body.home-park .hero-new-left,
+    body.home-park .park-hero-van,
+    body.home-park .park-hero-mascot {
+        grid-column: 1 !important;
+        grid-row: auto !important;
+    }
+
+    body.home-park .hero-new-left { order: 1 !important; }
+    body.home-park .park-hero-van { order: 2 !important; }
+    body.home-park .park-hero-mascot { order: 3 !important; margin-bottom: 4.75rem; }
+
+    .park-hero-mascot {
+        justify-content: center;
+        margin-top: 0.25rem;
+    }
+
+    .park-hero-mascot img {
+        width: min(88vw, 460px) !important;
+        max-height: none !important;
+    }
+
+    .park-skyline { height: 84px; background-size: auto 84px; }
+
+    .park-van-row { grid-template-columns: 1fr; }
+
+    body.site-brand .svc-row {
+        grid-template-columns: 1fr !important;
+    }
+
+    body.site-brand a.svc-tile {
+        grid-template-columns: minmax(0, 1fr) 76px !important;
+    }
+
+    body.site-brand .header::after {
+        height: 10px;
+        bottom: -10px;
+        background-size: 60px 10px;
+    }
 
     body.site-brand .logo-image,
     body.lp-light .logo-image {
@@ -753,6 +967,11 @@ body.site-brand :focus-visible {
     body.site-brand h1,
     body.site-brand .hero-new-headline {
         font-size: 2.15rem !important;
+    }
+
+    body.home-park .hero-new-headline {
+        font-size: 0 !important;
+        line-height: 0 !important;
     }
 }
 
@@ -834,4 +1053,20 @@ body.site-brand a[href^="tel:"][style*="#0a0a0a"] {
     border: 2px solid #352c56 !important;
     font-size: 19px !important;
     font-weight: 700 !important;
+}
+
+body.home-park .park-ticket > a.park-call,
+body.home-park .park-ticket > a.park-book {
+    display: flex !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 52px !important;
+    height: auto !important;
+    margin-top: 0.9rem !important;
+    padding: 0.75rem 1.1rem !important;
+    border-radius: 999px !important;
+    text-decoration: none !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
 }
