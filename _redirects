@@ -5,6 +5,10 @@
 /services/ac-maintenance    /hvac-maintenance-plan/    301
 /services/ac-maintenance/   /hvac-maintenance-plan/    301
 
+# Old coupon URL
+/coupons                    /specials/              301
+/coupons/                   /specials/              301
+
 # Common variations people might type
 /maintenance                /hvac-maintenance-plan/    301
 /maintenance/               /hvac-maintenance-plan/    301

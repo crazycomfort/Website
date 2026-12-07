@@ -731,6 +731,21 @@ body.site-brand main > section {
     color: #282c38 !important;
 }
 
+body.site-brand .testimonials h2,
+body.site-brand .testimonials .section-title,
+body.site-brand .testimonials .testimonial-card,
+body.site-brand .testimonials .testimonial-card p,
+body.site-brand .testimonials .testimonial-content,
+body.site-brand .testimonials .author-name,
+body.site-brand .testimonials .author-role,
+body.site-brand .testimonials .testimonial-content > p {
+    color: #282c38 !important;
+    -webkit-text-fill-color: #282c38 !important;
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+}
+
 body.site-brand .homepage-section:nth-child(even),
 body.site-brand .services {
     background: var(--cc-ice) !important;
@@ -1593,5 +1608,53 @@ body.home-park .park-ticket:not(:hover):not(:focus-within):not(.is-lit) > .park-
     .park-ticket-shell:focus-within,
     .park-ticket-shell:has(.park-ticket.is-lit) {
         transform: none;
+    }
+}
+
+/* Scroll fades are optional. Without the html class, everything stays readable. */
+body.site-brand .homepage-headline,
+body.site-brand .proof-strip,
+body.site-brand .hero-brand-landing-wrapper,
+body.site-brand .hero-new-right,
+body.site-brand .hero-title,
+body.site-brand .hero-subtitle,
+body.site-brand .stat-item,
+body.site-brand .trust-card,
+body.site-brand .service-card,
+body.site-brand .faq-item,
+body.site-brand .footer,
+body.site-brand .footer p,
+body.site-brand .footer a {
+    opacity: 1 !important;
+    animation: none !important;
+}
+
+body.site-brand:not(.home-park) main > .homepage-section.specials-page:first-of-type::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+}
+
+html.cc-reveal .cc-reveal-target {
+    transition: opacity 250ms ease, transform 250ms ease;
+}
+
+html.cc-reveal .cc-reveal-target:not(.is-in) {
+    opacity: 0.6 !important;
+    transform: translateY(8px);
+}
+
+html.cc-reveal .cc-reveal-target.is-in,
+html.cc-revealed .cc-reveal-target {
+    opacity: 1 !important;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.cc-reveal .cc-reveal-target,
+    html.cc-reveal .cc-reveal-target:not(.is-in) {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
     }
 }

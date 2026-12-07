@@ -1008,26 +1008,44 @@ if (ctaButton) {
     });
 }
 
-runAfterIdle(function () {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
+function initProgressiveReveal() {
+    if (!document.body || document.documentElement.dataset.revealReady) return;
+    document.documentElement.dataset.revealReady = '1';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+    var skip = '.park-hero, .park-tickets, .header, .top-contact-bar, .park-hero-mascot';
+    var nodes = document.querySelectorAll('.service-card, .about-content, .gallery-item, .faq-item, .homepage-headline, .stat-item, .trust-card');
+    var pending = [];
+    nodes.forEach(function (el) {
+        if (el.closest(skip)) return;
+        var rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) return;
+        el.classList.add('cc-reveal-target');
+        pending.push(el);
+    });
+    if (!pending.length) return;
+    document.documentElement.classList.add('cc-reveal');
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            observer.unobserve(entry.target);
         });
-    }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    });
+    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+    pending.forEach(function (el) { observer.observe(el); });
+    setTimeout(function () {
+        document.documentElement.classList.add('cc-revealed');
+        pending.forEach(function (el) { el.classList.add('is-in'); });
+    }, 1500);
+}
 
-    document.querySelectorAll('.service-card, .about-content, .gallery-item, .faq-item').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProgressiveReveal);
+} else {
+    initProgressiveReveal();
+}
 
+runAfterIdle(function () {
     window.addEventListener('scroll', () => {
         const scrolled = window.pageYOffset;
         const hero = document.querySelector('.hero-background');
@@ -1279,21 +1297,8 @@ function initAtticModal() {
 
 // Scroll-based animations for headlines
 function initScrollAnimations() {
-    const headlines = document.querySelectorAll('.homepage-headline');
-    
-    const headlineObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, {
-        threshold: 0.2,
-        rootMargin: '0px 0px -50px 0px'
-    });
-
-    headlines.forEach(headline => {
-        headlineObserver.observe(headline);
+    document.querySelectorAll('.homepage-headline').forEach(function (headline) {
+        headline.classList.add('visible');
     });
 }
 
