@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preload" as="image" href="/assets/images/brand/service-van-cut-600.avif" type="image/avif" media="(max-width: 899px)" fetchpriority="high">
-    <link rel="preload" as="image" href="/assets/images/brand/service-van-cut-960.webp" type="image/webp" media="(min-width: 900px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/images/brand/mascot-left.webp" type="image/webp" fetchpriority="high">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fredoka-700.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/lilita-one-latin.woff2" crossorigin data-cc-fonts>
-    <link rel="preload" href="/dist/styles.css?v=202612032230" as="style">
-    <link id="site-css" rel="stylesheet" href="/dist/styles.css?v=202612032230">
+    <link rel="preload" href="/dist/styles.css?v=202612072100" as="style">
+    <link id="site-css" rel="stylesheet" href="/dist/styles.css?v=202612072100">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -21,6 +21,15 @@
             document.head.appendChild(s);
         });
     </script>
+    <!-- MailerLite Universal -->
+    <script>
+        (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+        .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+        n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+        (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+        ml('account', '1915662');
+    </script>
+    <!-- End MailerLite Universal -->
     <!-- Header and footer logo: assets/images/brand/wordmark.webp -->
     <style>
         :root { --top-bar-height: 38px; --header-height: 100px; --total-header-height: calc(var(--header-height) + var(--top-bar-height)); }
@@ -30,7 +39,7 @@
         html, body { background: #ffffff; color: #141414; width: 100%; max-width: 100%; overflow-x: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; }
         .skip-to-content { position: absolute; top: -100px; left: 0; }
         .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-        .top-contact-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 1001; height: var(--top-bar-height); display: flex; align-items: center; background: #c6ff00; color: #1f1a2e; width: 100%; font-size: 0.85rem; font-weight: 800; }
+        .top-contact-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 1001; height: var(--top-bar-height); display: flex; align-items: center; background: #c3d833; color: #1f1a2e; width: 100%; font-size: 0.85rem; font-weight: 800; }
         .top-contact-bar .container { display: flex; align-items: center; justify-content: space-between; max-width: 100%; margin: 0; padding: 0 1rem 0 1.5rem; }
         .top-bar-phone { color: #000; font-weight: 900; font-size: 1.1rem; letter-spacing: 0.5px; text-decoration: none; display: inline-flex; align-items: center; }
         .top-bar-divider, .top-bar-location { display: none; }
@@ -49,19 +58,19 @@
         .hero-new-grid { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; text-align: left; width: 100%; min-height: 0; }
         .hero-new-left { display: flex; flex-direction: column; align-items: flex-start; text-align: left; width: 100%; max-width: 800px; }
         .hero-new-headline { font-family: "Lilita One", Nunito, sans-serif; font-size: 4rem; font-weight: 400; line-height: 1.05; color: #141414; margin: 0.35rem 0 0.4rem; letter-spacing: 0.01em; text-shadow: none; }
-        .cc-rating { display: inline-flex; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; background: #c6ff00; color: #1f1a2e; font-weight: 800; text-decoration: none; }
+        .cc-rating { display: inline-flex; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; background: #c3d833; color: #1f1a2e; font-weight: 800; text-decoration: none; }
         .cc-hero-visual { display: flex; justify-content: center; }
         .cc-hero-visual .lp-van-cut { display: block; width: min(100%, 460px); height: auto; }
         .hero-new-headline strong { color: #1f1a2e; display: block; font-size: 1.1em; }
         .hero-new-body { color: #333333; font-size: 1.05rem; line-height: 1.5; margin: 0; max-width: 36rem; text-shadow: none; }
         p { color: #1f1a2e; }
         .hero-new-body p { margin: 0; }
-        .hero-new-body p strong { color: #FF2D6D; font-weight: 700; }
+        .hero-new-body p strong { color: #ed326e; font-weight: 700; }
         .hero-new-cta { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; margin-top: 0.9rem; }
         .cta-buttons { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: flex-start; }
         .cta-primary, .cta-secondary { display: inline-block; text-decoration: none; text-align: center; border-radius: 999px; border: 0; }
-        .cta-primary { background: #c6ff00; color: #1f1a2e; border: 0; padding: 0.85rem 1.5rem; font-size: 19px; font-weight: 800; letter-spacing: 0.02em; box-shadow: none; }
-        .cta-secondary { background: transparent; color: #1f1a2e; border: 2px solid #c6ff00; padding: 1.1rem 2.5rem; font-size: 1.1rem; font-weight: 600; }
+        .cta-primary { background: #c3d833; color: #1f1a2e; border: 0; padding: 0.85rem 1.5rem; font-size: 19px; font-weight: 800; letter-spacing: 0.02em; box-shadow: none; }
+        .cta-secondary { background: transparent; color: #1f1a2e; border: 2px solid #c3d833; padding: 1.1rem 2.5rem; font-size: 1.1rem; font-weight: 600; }
         .hero-trust-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
         .hero-trust-strip span { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; font-size: 0.75rem; font-weight: 600; color: #fff; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 50px; text-transform: uppercase; letter-spacing: 0.5px; }
         @media (max-width: 768px) {
@@ -78,7 +87,7 @@
             .logo-image { height: 70px; max-height: 70px; max-width: 116px; }
             .menu-toggle { display: flex; flex-direction: column; gap: 4px; background: none; border: 0; padding: 0.5rem; }
             .nav-actions { margin-left: auto; }
-            .menu-toggle span { display: block; width: 25px; height: 3px; background: #FF2D6D; border-radius: 2px; }
+            .menu-toggle span { display: block; width: 25px; height: 3px; background: #ed326e; border-radius: 2px; }
             .nav-menu.active { display: flex; position: fixed; top: var(--total-header-height); left: 0; right: 0; z-index: 9999; flex-direction: column; gap: 0; width: 100%; background: #ffffff; padding: 0.75rem 0 1rem; }
             .hero-new { padding: calc(var(--total-header-height) + 0.15rem) 0 1rem; }
             .hero-new-headline { font-size: 2rem; font-weight: 400; line-height: 1.15; margin: 0.35rem 0 0.4rem; letter-spacing: 0.01em; text-shadow: none; }
@@ -411,7 +420,7 @@
     }
     </script>
 </head>
-<body class="hero-transparent-header site-brand cc-collapse">
+<body class="hero-transparent-header site-brand cc-collapse home-park">
     <a href="#main-content" class="skip-to-content">Skip to main content</a>
     <header class="header">
         <nav class="nav container">
@@ -461,13 +470,22 @@
 
     <main id="main-content">
         <!-- HERO SECTION -->
-        <section id="home" class="hero-new" style="position: relative; overflow: hidden;">
-            <div class="container hero-new-grid" style="position: relative; z-index: 1;">
+        <section id="home" class="hero-new park-hero" style="position: relative; overflow: hidden;">
+            <img class="park-hat" src="/assets/images/brand/jester-hat.webp" width="480" height="302" alt="" decoding="async">
+            <div class="container hero-new-grid park-hero-grid" style="position: relative; z-index: 1;">
                 <div class="hero-new-left">
+                    <p class="park-badges">
+                        <span class="park-badge park-badge-pink">Woman-Owned</span>
+                        <span class="park-badge park-badge-lime">Family-Owned &amp; Operated</span>
+                    </p>
                     <p class="lp-rating-row"><a class="cc-rating" data-google-rating data-google-review-count href="/reviews"><span class="cc-stars" aria-hidden="true">★</span> 4.9 · 22 Google reviews</a></p>
                     <h1 class="hero-new-headline">Comfort This Good is Crazy!</h1>
                     <div class="hero-new-body">
-                        <p>Photo-documented HVAC in Katy and Fulshear.</p>
+                        <p>Photo-documented heating and cooling in Katy, Fulshear, and West Houston. You see the problem, and the price, before any work starts.</p>
+                    </div>
+                    <div class="hero-new-cta cta-buttons park-hero-actions">
+                        <a class="park-call" href="tel:832-403-7466">Call 832-403-7466</a>
+                        <a class="park-book" href="https://book.housecallpro.com/book/CrazyComfort/f81d5ca01b9c4621a3a4f261954ac6ac?v2=true" data-track="book-online" data-book-label="Homepage hero" target="_blank" rel="noopener noreferrer">Book Online</a>
                     </div>
                     <ul class="cc-trust">
                         <li>Licensed &amp; insured</li>
@@ -476,34 +494,39 @@
                         <li>TACLA00048090C</li>
                     </ul>
                 </div>
-                <div class="cc-hero-visual">
-                    <picture>
-                        <source media="(max-width: 899px)" type="image/avif" srcset="/assets/images/brand/service-van-cut-600.avif">
-                        <source media="(max-width: 899px)" type="image/webp" srcset="/assets/images/brand/service-van-cut-600.webp">
-                        <source type="image/webp" srcset="/assets/images/brand/service-van-cut-960.webp">
-                        <img class="lp-van-cut" src="/assets/images/brand/service-van-cut-600.webp" width="1129" height="466" alt="Crazy Comfort Heating &amp; Cooling service van" fetchpriority="high">
-                    </picture>
+                <div class="cc-hero-visual park-hero-mascot">
+                    <img src="/assets/images/brand/mascot-left.webp" width="538" height="844" alt="Crazy Comfort mascot, a jester on a unicycle holding a wrench" fetchpriority="high" decoding="async">
                 </div>
             </div>
         </section>
 
-        <section class="cc-heat-offer" aria-labelledby="heat-offer-heading">
-            <div class="cc-heat-offer-card">
-                <p class="cc-heat-offer-kicker">Winter special</p>
-                <h2 id="heat-offer-heading" class="cc-heat-offer-title"><span class="cc-heat-offer-price">$59</span> Heating Safety Check</h2>
-                <p class="cc-heat-offer-lead">Full heating safety inspection and performance check — upfront pricing before any repair starts.</p>
-                <a class="cta-primary cc-heat-offer-cta" href="/heating-check/">Book $59 Heating Check →</a>
-            </div>
-        </section>
-
-        <section class="cc-coupon" aria-labelledby="first-repair-coupon">
-            <div class="cc-coupon-card">
-                <p class="cc-coupon-kicker">New customers</p>
-                <div class="cc-coupon-copy">
-                    <h2 id="first-repair-coupon">$50 Off Your First Repair</h2>
-                    <p>New customers only, on the first repair. The $89 diagnostic is already credited toward an approved repair, and this $50 comes off the repair itself. Mention it when you call <a href="tel:832-403-7466">832-403-7466</a> or book. Cannot be combined with the $59 Heating Safety Check.</p>
+        <section class="park-tickets" aria-labelledby="park-tickets-heading">
+            <div class="container">
+                <p class="park-kicker">Current offers</p>
+                <h2 id="park-tickets-heading" class="park-display">Grab a ticket</h2>
+                <div class="park-ticket-row">
+                    <article class="park-ticket park-ticket-blue">
+                        <p class="park-ticket-kicker">Diagnostic</p>
+                        <p class="park-ticket-price">$89</p>
+                        <h3>$0 with an approved repair</h3>
+                        <p>The diagnostic is $89 on its own, and that $89 is credited 100% toward an approved repair. You see the price before any work starts.</p>
+                        <a class="park-call" href="tel:832-403-7466">Call 832-403-7466</a>
+                    </article>
+                    <article class="park-ticket park-ticket-lime" id="first-repair-coupon">
+                        <p class="park-ticket-kicker">New customers</p>
+                        <p class="park-ticket-price">$50</p>
+                        <h3>Off your first repair</h3>
+                        <p>New customers only, on the first repair. The $89 diagnostic is already credited toward an approved repair, and this $50 comes off the repair itself. Not combined with the $59 Heating Safety Check.</p>
+                        <a class="park-book" href="/specials/">Coupon details</a>
+                    </article>
+                    <article class="park-ticket park-ticket-pink">
+                        <p class="park-ticket-kicker">Winter special</p>
+                        <p id="heat-offer-heading" class="park-ticket-price">$59</p>
+                        <h3>Heating Safety Check</h3>
+                        <p>Full heating safety inspection and performance check. Upfront pricing before any repair starts.</p>
+                        <a class="park-call" href="/heating-check/">Book $59 Heating Check</a>
+                    </article>
                 </div>
-                <a class="cc-coupon-details" href="/specials/">Coupon details</a>
             </div>
         </section>
 
@@ -788,20 +811,29 @@
             </div>
         </section>
 
+        <section class="park-signup" aria-labelledby="park-signup-title">
+            <div class="container" style="text-align: center;">
+                <p class="park-kicker">Email list</p>
+                <h2 id="park-signup-title" class="park-display">Seasonal notes from Crazy Comfort</h2>
+                <p style="max-width: 36rem; margin: 0.4rem auto 0; color: #282c38;">Reminders for Katy, Fulshear, and West Houston. Join the list, or skip it. Service does not depend on signing up.</p>
+                <div class="footer-signup"><div class="ml-embedded" data-form="ulJMpd"></div></div>
+            </div>
+        </section>
+
         <!-- CTA / CONTACT -->
-        <section style="background: linear-gradient(180deg, #0a0a0a 0%, #151515 50%, #0a0a0a 100%); padding: 3.5rem 0 4rem; position: relative; overflow: hidden;">
+        <section class="park-contact" id="request" style="padding: 3.5rem 0 4rem; position: relative; overflow: hidden;">
             <!-- Background accent -->
-            <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 800px; height: 2px; background: linear-gradient(90deg, transparent 0%, #c6ff00 50%, transparent 100%);"></div>
+            <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 800px; height: 2px; background: linear-gradient(90deg, transparent 0%, #c3d833 50%, transparent 100%);"></div>
             
             <div class="container">
                 <!-- Section Header -->
                 <div style="text-align: center; margin-bottom: 2rem;">
-                    <span style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(198, 255, 0, 0.1); border: 1px solid rgba(198, 255, 0, 0.3); color: #c6ff00; font-size: 0.85rem; font-weight: 700; padding: 0.6rem 1.25rem; border-radius: 50px; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 1px;">
+                    <span style="display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(198, 255, 0, 0.1); border: 1px solid rgba(198, 255, 0, 0.3); color: #352c56; font-size: 0.95rem; font-weight: 700; padding: 0.6rem 1.25rem; border-radius: 50px; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 1px; border-color: #352c56;">
                         <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
                         Get In Touch
                     </span>
-                    <h2 style="color: #ffffff; font-size: clamp(1.85rem, 7vw, 2.6rem); font-weight: 800; margin: 0 0 0.75rem; line-height: 1.15;">Ready for <span style="color: #c6ff00;">Transparent</span> HVAC Service?</h2>
-                    <p style="color: rgba(255,255,255,0.7); font-size: 1.15rem; max-width: 640px; margin: 0 auto; line-height: 1.5;">Tell us what you need. Our team will reach out to discuss the next steps.</p>
+                    <h2 style="color: #352c56; font-size: clamp(1.85rem, 7vw, 2.6rem); font-weight: 800; margin: 0 0 0.75rem; line-height: 1.15;">Ready for <span style="color: #ed326e;">Transparent</span> HVAC Service?</h2>
+                    <p style="color: #282c38; font-size: 1.15rem; max-width: 640px; margin: 0 auto; line-height: 1.5;">Tell us what you need. Our team will reach out to discuss the next steps.</p>
                 </div>
                 
                 <div id="request-service" class="request-layout" style="scroll-margin-top: calc(var(--total-header-height) + 1rem);">
@@ -878,7 +910,7 @@
                     <p style="font-size: 1.35rem; font-weight: 800; color: #f5f5f5; margin: 0; line-height: 1.3;">nearly 30 years of combined experience</p>
                 </div>
                 <div style="text-align: center;">
-                    <p style="font-size: 2.25rem; font-weight: 800; color: #c6ff00; margin: 0; line-height: 1;">8+</p>
+                    <p style="font-size: 2.25rem; font-weight: 800; color: #c3d833; margin: 0; line-height: 1;">8+</p>
                     <p style="font-size: 0.85rem; color: rgba(255,255,255,0.8); margin: 0.25rem 0 0; text-transform: uppercase; letter-spacing: 0.5px;">Communities Served</p>
                 </div>
                 <div style="text-align: center;">
@@ -886,20 +918,20 @@
                     <p style="font-size: 0.85rem; color: #141414; margin: 0.25rem 0 0; text-transform: uppercase; letter-spacing: 0.5px;"><a href="/reviews" data-google-review-count>22 Google reviews</a></p>
                 </div>
                 <div style="text-align: center;">
-                    <p style="font-size: 2.25rem; font-weight: 800; color: #c6ff00; margin: 0; line-height: 1;">100%</p>
+                    <p style="font-size: 2.25rem; font-weight: 800; color: #c3d833; margin: 0; line-height: 1;">100%</p>
                     <p style="font-size: 0.85rem; color: rgba(255,255,255,0.8); margin: 0.25rem 0 0; text-transform: uppercase; letter-spacing: 0.5px;">Photo Documented</p>
                 </div>
             </div>
             <div class="footer-content">
                 <div class="footer-section">
-                    <picture><source srcset="/assets/images/brand/wordmark.webp" type="image/webp"><img src="/assets/images/brand/wordmark.png" alt="Crazy Comfort Heating &amp; Cooling" class="footer-brand-logo" width="933" height="660" decoding="async" loading="lazy"></picture>
+                    <picture><source srcset="/assets/images/brand/lockup.webp" type="image/webp"><img src="/assets/images/brand/lockup.png" alt="Crazy Comfort Heating &amp; Cooling" class="footer-brand-logo" width="1462" height="848" decoding="async" loading="lazy"></picture>
                     <h3>Crazy Comfort</h3>
-                    <p>Woman-owned HVAC company providing transparent, documented service in Katy, Fulshear, and West Houston. Every visit documented with <span style="color: #c6ff00; font-weight: 600;">real-time, timestamped photos</span>.</p>
+                    <p>Woman-owned HVAC company providing transparent, documented service in Katy, Fulshear, and West Houston. Every visit documented with <span style="color: #c3d833; font-weight: 600;">real-time, timestamped photos</span>.</p>
                     <div class="social-links" style="margin-top: 1.5rem;">
-                        <a href="https://www.facebook.com/profile.php?id=61569695542993" target="_blank" rel="noopener" aria-label="Facebook" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #c6ff00; border-radius: 50%; color: #0a0a0a; text-decoration: none; transition: all 0.3s ease;">
+                        <a href="https://www.facebook.com/profile.php?id=61569695542993" target="_blank" rel="noopener" aria-label="Facebook" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #c3d833; border-radius: 50%; color: #0a0a0a; text-decoration: none; transition: all 0.3s ease;">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                         </a>
-                        <a href="https://www.instagram.com/crazycomforthvac/" target="_blank" rel="noopener" aria-label="Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #c6ff00; border-radius: 50%; color: #0a0a0a; text-decoration: none; transition: all 0.3s ease; margin-left: 0.5rem;">
+                        <a href="https://www.instagram.com/crazycomforthvac/" target="_blank" rel="noopener" aria-label="Instagram" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #c3d833; border-radius: 50%; color: #0a0a0a; text-decoration: none; transition: all 0.3s ease; margin-left: 0.5rem;">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                         </a>
                     </div>
@@ -916,7 +948,7 @@
                         <li><a href="/specials/">Specials</a></li>
                         <li><a href="/careers">Careers</a></li>
                         <li><a href="/shop">Shop</a></li>
-                        <li><a href="/comfort-to-all" style="color: #c6ff00;">Comfort To All ❤️</a></li>
+                        <li><a href="/comfort-to-all" style="color: #c3d833;">Comfort To All ❤️</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
@@ -969,7 +1001,7 @@
             <div class="footer-bottom">
                 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; padding: 1.25rem; background: rgba(255,255,255,0.05); border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
                     <div style="display: flex; align-items: center; gap: 0.75rem;">
-                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #c6ff00 0%, #a8d900 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #c3d833 0%, #c3d833 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
                         </div>
                         <div>
@@ -978,25 +1010,25 @@
                         </div>
                     </div>
                     <div style="text-align: center;">
-                        <p style="color: #c6ff00; font-weight: 800; font-size: 1.1rem; margin: 0; letter-spacing: 0.5px;">TACLA00048090C</p>
+                        <p style="color: #c3d833; font-weight: 800; font-size: 1.1rem; margin: 0; letter-spacing: 0.5px;">TACLA00048090C</p>
                         <a href="https://www.tdlr.texas.gov/LicenseSearch/" target="_blank" rel="noopener" style="color: rgba(255,255,255,0.6); font-size: 0.75rem; text-decoration: underline;">Verify on TDLR →</a>
                     </div>
                     <div style="display: flex; align-items: center; gap: 0.75rem;">
-                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #FF2D6D 0%, #e0245e 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #ed326e 0%, #e0245e 100%); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><path d="M20 8v6"></path><path d="M23 11h-6"></path></svg>
                         </div>
                         <div>
                             <p style="color: #ffffff; font-weight: 700; font-size: 0.95rem; margin: 0;">Woman-Owned</p>
-                            <p style="color: rgba(255,255,255,0.7); font-size: 0.8rem; margin: 0;">Family Operated</p>
+                            <p style="color: rgba(255,255,255,0.7); font-size: 0.8rem; margin: 0;">Family-Owned & Operated</p>
                         </div>
                     </div>
                 </div>
                 <p>&copy; 2026 Crazy Comfort. All rights reserved. | <a href="/privacy-policy" style="color: rgba(255,255,255,0.7);">Privacy Policy</a> | <a href="/terms-conditions" style="color: rgba(255,255,255,0.7);">Terms & Conditions</a></p>
-                <p style="margin-top: 0.5rem; font-size: 0.85rem;">Serving <span style="color: #c6ff00;">Katy</span>, <span style="color: #c6ff00;">Fulshear</span>, <span style="color: #c6ff00;">Richmond</span>, <span style="color: #c6ff00;">Sugar Land</span>, <span style="color: #c6ff00;">Cinco Ranch</span>, and surrounding West Houston communities.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem;">Serving <span style="color: #c3d833;">Katy</span>, <span style="color: #c3d833;">Fulshear</span>, <span style="color: #c3d833;">Richmond</span>, <span style="color: #c3d833;">Sugar Land</span>, <span style="color: #c3d833;">Cinco Ranch</span>, and surrounding West Houston communities.</p>
             </div>
         </div>
     </footer>
 
-    <script src="/dist/main.js?v=202612032230" defer></script>
+    <script src="/dist/main.js?v=202612072100" defer></script>
 </body>
 </html>

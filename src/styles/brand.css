@@ -8,11 +8,11 @@
    Tokens below are the source of truth for the light theme. */
 
 :root {
-    --cc-lime: #c6ff00;
-    --cc-lime-deep: #a8d900;
-    --cc-pink: #FF2D6D;
+    --cc-lime: #c3d833;
+    --cc-lime-deep: #c3d833;
+    --cc-pink: #ed326e;
     /* Same hue as the van wrap. A deeper pink was rejected because it read as red. */
-    --cc-pink-solid: #FF2D6D;
+    --cc-pink-solid: #ed326e;
     --cc-ink: #141414;
     --cc-ink-soft: #333333;
     --cc-muted: #5c5c5c;
@@ -337,8 +337,8 @@ body.site-brand [style*="color: #fff"],
 body.site-brand [style*="color:#fff"],
 body.site-brand [style*="color: #b0b0b0"],
 body.site-brand [style*="color:#b0b0b0"],
-body.site-brand [style*="color: #c6ff00"],
-body.site-brand [style*="color:#c6ff00"],
+body.site-brand [style*="color: #c3d833"],
+body.site-brand [style*="color:#c3d833"],
 body.site-brand [style*="color: rgba(255,255,255"],
 body.site-brand [style*="color: rgba(255, 255, 255"] {
     color: var(--cc-ink) !important;
@@ -380,7 +380,7 @@ body.site-brand .contact-form {
     width: 1.25rem;
     height: 1.25rem;
     margin-top: 0.15rem;
-    accent-color: #FF2D6D;
+    accent-color: #ed326e;
 }
 
 body.site-brand .request-card-head {
@@ -551,7 +551,7 @@ body.site-brand .hero-new::after {
     right: 0;
     bottom: 0;
     height: 16px;
-    background: #FF2D6D;
+    background: #ed326e;
     clip-path: polygon(0 62%, 100% 0, 100% 42%, 0 100%);
     pointer-events: none;
     z-index: 2;
@@ -571,14 +571,14 @@ body.site-brand .heating-check-promo-card {
 
 body.site-brand .heating-check-promo-price,
 .hc-hero .hc-price {
-    background: #FF2D6D !important;
+    background: #ed326e !important;
     color: #ffffff !important;
     font-weight: 800 !important;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 body.site-brand .heating-check-promo-kicker span {
-    background: #FF2D6D !important;
+    background: #ed326e !important;
     color: #ffffff !important;
     font-size: 15px !important;
     font-weight: 800 !important;
@@ -591,7 +591,7 @@ body.site-brand .hero-new .cta-primary,
 body.site-brand .hero-new .cta-primary:hover,
 body.site-brand .nav-book,
 body.site-brand .nav-book:hover {
-    background: #c6ff00 !important;
+    background: #c3d833 !important;
     color: #1f1a2e !important;
     border: 0 !important;
     border-radius: 999px !important;
@@ -600,7 +600,7 @@ body.site-brand .nav-book:hover {
 
 body.site-brand .hero-new .cta-secondary,
 body.site-brand .hero-new .cta-secondary:hover {
-    background: #FF2D6D !important;
+    background: #ed326e !important;
     color: #ffffff !important;
     border: 0 !important;
     border-radius: 999px !important;
@@ -654,7 +654,7 @@ body.site-brand .hero-new .cc-rating:hover {
     padding: 0.4rem 0.85rem !important;
     border: 0 !important;
     border-radius: 999px !important;
-    background: #c6ff00 !important;
+    background: #c3d833 !important;
     color: #1f1a2e !important;
     font-size: 0.95rem !important;
     font-weight: 800 !important;
@@ -982,7 +982,7 @@ body.hc-page .hc-main {
     margin-left: 0.5rem;
     padding: 0.65rem 1.1rem;
     border-radius: 999px;
-    background: #FF2D6D !important;
+    background: #ed326e !important;
     color: #ffffff !important;
     font-weight: 800 !important;
     font-size: 19px !important;
@@ -997,7 +997,7 @@ body.hc-page .hc-main {
     min-height: 44px;
     padding: 0.65rem 1.1rem;
     border-radius: 999px;
-    background: #c6ff00 !important;
+    background: #c3d833 !important;
     color: #0a0a0a !important;
     font-weight: 800;
     text-decoration: none;
@@ -1038,9 +1038,9 @@ body.site-brand .heating-check-promo-title {
 }
 
 body.site-brand .heating-check-promo .cta-primary {
-    background: #c6ff00 !important;
+    background: #c3d833 !important;
     color: #0a0a0a !important;
-    border: 2px solid #c6ff00 !important;
+    border: 2px solid #c3d833 !important;
 }
 
 .sr-only {
@@ -1389,7 +1389,7 @@ body.site-brand .services .service-icon {
     height: 42px;
     margin-bottom: 0.6rem !important;
     border-radius: 50%;
-    background: #c6ff00;
+    background: #c3d833;
     color: #1f1a2e;
     display: flex;
     align-items: center;
@@ -1496,7 +1496,7 @@ body.site-brand .services .learn-more {
     color: #1f1a2e !important;
     font-weight: 800 !important;
     text-decoration: none !important;
-    background-image: linear-gradient(#FF2D6D, #FF2D6D);
+    background-image: linear-gradient(#ed326e, #ed326e);
     background-size: 100% 2px;
     background-repeat: no-repeat;
     background-position: 0 100%;
@@ -1510,15 +1510,15 @@ body.site-brand .crazy-cards-section .cta-secondary:hover {
 }
 
 body.site-brand .cc-arrow {
-    color: #FF2D6D !important;
-    -webkit-text-fill-color: #FF2D6D !important;
+    color: #ed326e !important;
+    -webkit-text-fill-color: #ed326e !important;
     background: none !important;
 }
 
 body.site-brand .cc-highlight {
     color: #1f1a2e !important;
     -webkit-text-fill-color: #1f1a2e !important;
-    background: #c6ff00 !important;
+    background: #c3d833 !important;
     border-radius: 4px;
     padding: 0 0.15em;
 }
@@ -1543,7 +1543,7 @@ body.site-brand .crazy-card h3 strong {
 
 body.site-brand .crazy-card h3 strong {
     display: inline;
-    background: #c6ff00 !important;
+    background: #c3d833 !important;
     border-radius: 4px;
     padding: 0 0.15em;
 }
@@ -1554,7 +1554,7 @@ body.site-brand a.cc-text-link:hover {
     -webkit-text-fill-color: #1f1a2e !important;
     font-weight: 700 !important;
     text-decoration: underline !important;
-    text-decoration-color: #FF2D6D !important;
+    text-decoration-color: #ed326e !important;
     text-underline-offset: 3px;
 }
 
@@ -1642,7 +1642,7 @@ body.site-brand .cc-book-prompt div {
 
 body.site-brand .process-step {
     color: #1f1a2e !important;
-    background: #c6ff00 !important;
+    background: #c3d833 !important;
 }
 
 body.site-brand .stat-number,
@@ -1713,7 +1713,7 @@ body.site-brand .request-field-label {
 body.site-brand .cta-secondary,
 body.site-brand .cta-secondary:hover {
     color: #1f1a2e !important;
-    background: #c6ff00 !important;
+    background: #c3d833 !important;
     border: 0 !important;
 }
 
@@ -1723,19 +1723,19 @@ body.site-brand .heating-check-promo .cta-secondary,
 body.site-brand .heating-check-promo .cta-secondary:hover,
 body.site-brand .book-bar-call,
 body.site-brand .book-bar-call:hover {
-    background: #FF2D6D !important;
+    background: #ed326e !important;
     color: #ffffff !important;
     border: 0 !important;
 }
 
 body.site-brand .error-btn {
     color: #1f1a2e !important;
-    background: #c6ff00 !important;
+    background: #c3d833 !important;
 }
 
 body.site-brand .error-book,
 body.site-brand .error-book:hover {
-    background: #FF2D6D !important;
+    background: #ed326e !important;
     color: #ffffff !important;
     font-weight: 800 !important;
     font-size: 19px !important;
@@ -1744,7 +1744,7 @@ body.site-brand .error-book:hover {
 body.site-brand .testimonials .cta-secondary,
 body.site-brand .testimonials .cta-secondary:hover {
     color: #1f1a2e !important;
-    background: #c6ff00 !important;
+    background: #c3d833 !important;
     border: 0 !important;
 }
 
@@ -1817,7 +1817,7 @@ body.site-brand .blog-card span {
 body.site-brand .blog-card span[style*="uppercase"],
 body.site-brand article header span[style*="border-radius: 6px"] {
     display: inline-block;
-    background: #c6ff00 !important;
+    background: #c3d833 !important;
     color: #1f1a2e !important;
     -webkit-text-fill-color: #1f1a2e !important;
     font-size: 13px !important;
@@ -1886,7 +1886,7 @@ body.site-brand .blog-content a,
 body.site-brand .blog-content a:hover {
     color: #1f1a2e !important;
     text-decoration: underline !important;
-    text-decoration-color: #FF2D6D !important;
+    text-decoration-color: #ed326e !important;
     text-underline-offset: 3px;
 }
 
@@ -1921,7 +1921,7 @@ body.site-brand a[href="/blog/"],
 body.site-brand a[href="/blog"]:hover {
     color: #1f1a2e !important;
     text-decoration: underline !important;
-    text-decoration-color: #FF2D6D !important;
+    text-decoration-color: #ed326e !important;
     text-underline-offset: 3px;
     background: transparent !important;
     border: 0 !important;
@@ -1956,7 +1956,7 @@ body.site-brand .footer a:hover {
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     text-decoration: underline;
-    text-decoration-color: #FF2D6D;
+    text-decoration-color: #ed326e;
     text-underline-offset: 3px;
 }
 
@@ -2035,7 +2035,7 @@ body.lp-light .logo-image,
 
 .cc-price-badge {
     display: inline-block;
-    background: #FF2D6D;
+    background: #ed326e;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     font-weight: 800;
@@ -2139,7 +2139,7 @@ body.site-brand .footer a {
 }
 
 body.site-brand span[style*="Woman-Owned"] {
-    background: #c6ff00 !important;
+    background: #c3d833 !important;
     color: #1f1a2e !important;
     -webkit-text-fill-color: #1f1a2e !important;
     border-color: #1f1a2e !important;
@@ -2284,7 +2284,7 @@ body.site-brand .heating-check-promo-actions {
 /* Pink chips: large bold white text on brand pink. */
 body.site-brand .cc-owned {
     display: inline-block;
-    background: #FF2D6D !important;
+    background: #ed326e !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     font-size: 19px !important;
@@ -2309,7 +2309,7 @@ body.site-brand .cc-owned {
 .top-bar-badge.woman-owned,
 body.site-brand .woman-owned-badge {
     display: inline-block;
-    background: #FF2D6D !important;
+    background: #ed326e !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     font-size: 19px !important;
@@ -2323,7 +2323,7 @@ body.site-brand .woman-owned-badge {
 body.site-brand [style*="color: #e0e0e0"],
 body.site-brand [style*="color:#e0e0e0"],
 body.site-brand [style*="color: #888888"],
-body.site-brand [style*="color: #FF2D6D"] {
+body.site-brand [style*="color: #ed326e"] {
     color: #1f1a2e !important;
     -webkit-text-fill-color: #1f1a2e !important;
 }
@@ -2371,7 +2371,7 @@ body.site-brand .book-bar-call {
 }
 
 .shop-title span {
-    background: #c6ff00;
+    background: #c3d833;
     color: #1f1a2e !important;
     -webkit-text-fill-color: #1f1a2e !important;
     padding: 0 0.08em;
@@ -2390,9 +2390,9 @@ body.site-brand main [style*="#0d1f2d"] :where(h1, h2, p, a, span) {
     -webkit-text-fill-color: #1f1a2e !important;
 }
 
-body.site-brand main [style*="linear-gradient(135deg, #1a3a52"] span[style*="#c6ff00"],
-body.site-brand main [style*="#0d1f2d"] span[style*="#c6ff00"] {
-    background: #c6ff00 !important;
+body.site-brand main [style*="linear-gradient(135deg, #1a3a52"] span[style*="#c3d833"],
+body.site-brand main [style*="#0d1f2d"] span[style*="#c3d833"] {
+    background: #c3d833 !important;
     color: #1f1a2e !important;
     -webkit-text-fill-color: #1f1a2e !important;
 }
@@ -2414,7 +2414,7 @@ body.site-brand .heating-check-promo-lead {
 
 body.site-brand .heating-check-promo-price,
 body.site-brand .hc-price {
-    background: #FF2D6D !important;
+    background: #ed326e !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     font-size: 19px !important;
@@ -2434,9 +2434,9 @@ body.site-brand main [style*="#1a3a52"] :where(h1, h2, h3, p, span, a, button, l
     -webkit-text-fill-color: #f5f5f5 !important;
 }
 
-body.site-brand main [style*="#0d1f2d"] span[style*="#c6ff00"],
-body.site-brand main [style*="#1a3a52"] span[style*="#c6ff00"] {
-    background: #c6ff00 !important;
+body.site-brand main [style*="#0d1f2d"] span[style*="#c3d833"],
+body.site-brand main [style*="#1a3a52"] span[style*="#c3d833"] {
+    background: #c3d833 !important;
     color: #1f1a2e !important;
     -webkit-text-fill-color: #1f1a2e !important;
 }
@@ -2666,7 +2666,7 @@ body.site-brand a.nav-request,
 body.site-brand a.nav-request:hover,
 body.site-brand button.cc-request-submit,
 body.site-brand button.cc-request-submit:hover {
-    background: #FF2D6D !important;
+    background: #ed326e !important;
     border: 0 !important;
     border-radius: 999px !important;
     color: #ffffff !important;
@@ -3289,7 +3289,7 @@ body.site-brand .cc-heat-inline {
     width: 1.85rem;
     height: 1.85rem;
     border-radius: 50%;
-    background: #c6ff00;
+    background: #c3d833;
     color: #141414;
     font-weight: 800;
     display: flex;
@@ -3334,7 +3334,7 @@ body.site-brand .cc-heat-inline {
     display: inline-block;
     margin: 0 0 0.4rem !important;
     padding: 0.12rem 0.5rem;
-    border: 1px solid #FF2D6D;
+    border: 1px solid #ed326e;
     border-radius: 999px;
     color: #141414 !important;
     -webkit-text-fill-color: #141414 !important;
@@ -3587,7 +3587,7 @@ body.site-brand .cc-heat-offer-lead {
 }
 
 body.site-brand .cc-heat-offer-kicker {
-    background: #b7f300 !important;
+    background: #c3d833 !important;
     color: #121318 !important;
     -webkit-text-fill-color: #121318 !important;
 }
@@ -3603,7 +3603,7 @@ body.site-brand .cc-heat-offer-lead {
 
 body.site-brand a.cc-heat-offer-cta,
 body.site-brand a.cc-heat-offer-cta:hover {
-    background: #b7f300 !important;
+    background: #c3d833 !important;
     color: #121318 !important;
     -webkit-text-fill-color: #121318 !important;
 }
@@ -3633,7 +3633,7 @@ body.site-brand .cc-coupon-kicker {
     background: #ffffff !important;
     color: #141414 !important;
     -webkit-text-fill-color: #141414 !important;
-    border: 1px solid #FF2D6D;
+    border: 1px solid #ed326e;
     border-radius: 999px;
     font-family: Nunito, "Segoe UI", sans-serif !important;
     font-size: 0.72rem !important;
@@ -3747,7 +3747,7 @@ body.site-brand .specials-kicker {
 body.site-brand .specials-coupon .specials-kicker {
     display: inline-block;
     padding: 0.12rem 0.5rem;
-    border: 1px solid #FF2D6D;
+    border: 1px solid #ed326e;
     border-radius: 999px;
     color: #141414 !important;
     -webkit-text-fill-color: #141414 !important;
@@ -3816,7 +3816,7 @@ body.site-brand:not(.lp-light) main > .homepage-section.specials-page:first-of-t
     justify-content: center;
     min-height: 46px;
     padding: 0.7rem 1.15rem;
-    background: #b7f300;
+    background: #c3d833;
     color: #121318 !important;
     -webkit-text-fill-color: #121318 !important;
     border-radius: 999px;
@@ -3882,7 +3882,7 @@ body.site-brand a.svc-tile .svc-art svg {
 body.site-brand a.svc-tile .svc-cta,
 body.site-brand a.svc-mini .svc-cta {
     border-bottom: 0 !important;
-    background: #b7f300 !important;
+    background: #c3d833 !important;
     color: #121318 !important;
     -webkit-text-fill-color: #121318 !important;
     border-radius: 999px;
@@ -3920,7 +3920,7 @@ body.site-brand .hc-scope-grid li {
     color: #141414 !important;
     -webkit-text-fill-color: #141414 !important;
     border: 1px solid #e6e6e6;
-    border-left: 7px solid var(--scope, #b7f300);
+    border-left: 7px solid var(--scope, #c3d833);
     box-shadow: 0 8px 18px rgba(20, 20, 20, 0.05);
 }
 

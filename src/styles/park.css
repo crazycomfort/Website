@@ -1,0 +1,837 @@
+/* Crazy Comfort theme-park layer. Loaded after brand.css.
+   Tokens are the CrazyComfort_Styleguide chips (Pantone in comments).
+   #352c56 and #282c38 are text, outlines, and small accents only. */
+
+@font-face {
+    font-family: "Fredoka";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("/assets/fonts/fredoka-600.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+@font-face {
+    font-family: "Fredoka";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("/assets/fonts/fredoka-700.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+@font-face {
+    font-family: "Outfit";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/assets/fonts/outfit-400.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+@font-face {
+    font-family: "Outfit";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("/assets/fonts/outfit-600.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+@font-face {
+    font-family: "Outfit";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("/assets/fonts/outfit-700.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+:root {
+    --cc-lime: #c3d833;          /* Pantone 6423 C */
+    --cc-red: #ed353b;           /* Pantone 151 C */
+    --cc-yellow: #f1e92a;        /* Pantone 387 C */
+    --cc-pink: #ed326e;          /* Pantone 191 C */
+    --cc-blue-gray: #cdd5e6;     /* Pantone 650 C */
+    --cc-peach: #fdcf9c;         /* Pantone 7507 C */
+    --cc-indigo: #352c56;        /* Pantone 663 C — text, outlines, small accents */
+    --cc-white: #ffffff;         /* Pantone White */
+    --cc-yellow-light: #f5ee70;  /* Pantone 393 C */
+    --cc-blue: #008ec4;          /* Pantone 313 C */
+    --cc-ink: #282c38;           /* Pantone 533 C — text, outlines, small accents */
+    --cc-lime-deep: #c3d833;
+    --cc-pink-solid: #ed326e;
+    --cc-sun: color-mix(in srgb, #f5ee70 34%, #ffffff);
+    --cc-peach-wash: color-mix(in srgb, #fdcf9c 42%, #ffffff);
+    --cc-ice: color-mix(in srgb, #cdd5e6 72%, #ffffff);
+    --cc-lime-wash: color-mix(in srgb, #c3d833 22%, #ffffff);
+    --cc-pink-wash: color-mix(in srgb, #ed326e 12%, #ffffff);
+    --bg-body: #ffffff;
+    --bg-section: #ffffff;
+    --bg-section-alt: var(--cc-ice);
+    --bg-card: #ffffff;
+    --bg-white: #ffffff;
+    --bg-light: var(--cc-ice);
+    --text-primary: #282c38;
+    --text-secondary: #352c56;
+    --text-muted: #352c56;
+    --text-dark: #282c38;
+    --text-light: #352c56;
+    --border-color: #cdd5e6;
+    --primary-color: #c3d833;
+    --secondary-color: #ed326e;
+    --park-display: "Fredoka", "Lilita One", Nunito, sans-serif;
+    --park-body: "Outfit", Nunito, "Segoe UI", sans-serif;
+}
+
+body.site-brand {
+    background: #ffffff !important;
+    color: #282c38 !important;
+    font-family: var(--park-body) !important;
+}
+
+body.site-brand h1,
+body.site-brand h2,
+body.site-brand h3,
+body.site-brand .section-title,
+body.site-brand .homepage-headline,
+body.site-brand .hero-new-headline,
+body.site-brand .cc-book-prompt h2,
+body.site-brand .park-display {
+    font-family: var(--park-display) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+    color: #352c56 !important;
+    text-shadow: none !important;
+}
+
+body.site-brand p,
+body.site-brand li,
+body.site-brand label,
+body.site-brand .homepage-body,
+body.site-brand .hero-new-body,
+body.site-brand .hero-new-body p {
+    font-family: var(--park-body) !important;
+    color: #282c38 !important;
+}
+
+body.site-brand strong,
+body.site-brand b {
+    background: none !important;
+    color: #352c56 !important;
+    padding: 0 !important;
+    font-weight: 700;
+}
+
+body.site-brand .accent,
+body.site-brand .cc-highlight {
+    background: #c3d833 !important;
+    color: #282c38 !important;
+    border-radius: 6px;
+    padding: 0 0.18em !important;
+}
+
+/* Header, top bar, bunting */
+body.site-brand .top-contact-bar,
+body.site-brand .top-bar-phone,
+body.site-brand .top-bar-phone:hover {
+    background: #c3d833 !important;
+    color: #282c38 !important;
+}
+
+body.site-brand .header,
+body.site-brand .header.is-scrolled {
+    background: #ffffff !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+}
+
+body.site-brand .header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -12px;
+    height: 12px;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='12' viewBox='0 0 72 12'><path fill='%23c3d833' d='M0 0h12L6 12z'/><path fill='%23ed326e' d='M12 0h12l-6 12z'/><path fill='%23f1e92a' d='M24 0h12l-6 12z'/><path fill='%23008ec4' d='M36 0h12l-6 12z'/><path fill='%23ed353b' d='M48 0h12l-6 12z'/><path fill='%23c3d833' d='M60 0h12l-6 12z'/></svg>");
+    background-repeat: repeat-x;
+    background-size: 72px 12px;
+    z-index: 2;
+}
+
+body.site-brand .logo-image,
+body.lp-light .logo-image,
+.hc-logo img {
+    height: 86px !important;
+    max-height: 86px !important;
+    width: auto !important;
+    max-width: 168px !important;
+    aspect-ratio: 1220 / 880 !important;
+    object-fit: contain !important;
+}
+
+.footer-brand-logo {
+    height: 120px !important;
+    max-height: 120px !important;
+    width: auto !important;
+    max-width: 260px !important;
+    aspect-ratio: auto !important;
+}
+
+body.site-brand .nav-menu a,
+body.site-brand .dropdown-menu a {
+    color: #282c38 !important;
+    font-family: var(--park-body) !important;
+}
+
+body.site-brand .dropdown-menu {
+    background: #ffffff !important;
+    border: 2px solid #352c56 !important;
+    border-radius: 14px !important;
+}
+
+body.site-brand .nav-book,
+body.site-brand .nav-book:hover,
+body.site-brand .book-bar-book,
+body.site-brand .park-book,
+body.site-brand a.park-book,
+body.site-brand a.park-book:hover {
+    background: #c3d833 !important;
+    border: 2px solid #352c56 !important;
+    color: #282c38 !important;
+    -webkit-text-fill-color: #282c38 !important;
+    font-family: var(--park-display) !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    text-shadow: none !important;
+}
+
+body.site-brand .nav-request,
+body.site-brand .nav-request:hover,
+body.site-brand .page-contact-call,
+body.site-brand .page-contact-call:hover,
+body.site-brand .book-bar-call,
+body.site-brand .book-bar-call:hover,
+body.site-brand .park-call,
+body.site-brand a.park-call,
+body.site-brand a.park-call:hover,
+body.site-brand .cc-book-prompt .cc-cta-call,
+body.site-brand .cc-book-prompt .cc-cta-call:hover {
+    background: #ed326e !important;
+    border: 2px solid #352c56 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-family: var(--park-display) !important;
+    font-weight: 700 !important;
+    font-size: 19px !important;
+    line-height: 1.2 !important;
+    border-radius: 999px !important;
+    text-shadow: none !important;
+    text-decoration: none !important;
+}
+
+body.site-brand .page-contact-book,
+body.site-brand .page-contact-book:hover,
+body.site-brand .request-submit,
+body.site-brand .request-submit:hover,
+body.site-brand .hc-book,
+body.site-brand .hc-submit,
+body.site-brand .cta-primary,
+body.site-brand .cta-primary:hover,
+body.site-brand .cc-book-prompt a:not(.cc-cta-call) {
+    background: #c3d833 !important;
+    border: 2px solid #352c56 !important;
+    color: #282c38 !important;
+    -webkit-text-fill-color: #282c38 !important;
+    font-family: var(--park-display) !important;
+    font-weight: 700 !important;
+    font-size: 19px !important;
+    border-radius: 999px !important;
+    text-shadow: none !important;
+}
+
+body.site-brand .cta-secondary,
+body.site-brand .cta-secondary:hover {
+    background: #ffffff !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
+    border: 2px solid #352c56 !important;
+    border-radius: 999px !important;
+    font-family: var(--park-display) !important;
+    font-weight: 700 !important;
+}
+
+body.site-brand .menu-toggle span {
+    background: #352c56 !important;
+}
+
+body.site-brand .cc-rating,
+body.site-brand .cc-rating:hover {
+    background: #f5ee70 !important;
+    color: #282c38 !important;
+    -webkit-text-fill-color: #282c38 !important;
+    border: 2px solid #352c56 !important;
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+}
+
+body.site-brand .cc-stars,
+body.site-brand .cc-rating .cc-stars {
+    color: #ed353b !important;
+    -webkit-text-fill-color: #ed353b !important;
+}
+
+/* Hero */
+body.home-park .park-hero {
+    background: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 72%) !important;
+    padding-top: calc(var(--total-header-height) + 1.35rem) !important;
+    padding-bottom: 1.5rem !important;
+    overflow: hidden;
+}
+
+body.home-park .park-hero-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr);
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+}
+
+body.home-park .park-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0 0 0.65rem;
+}
+
+.park-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    border: 2px solid #352c56;
+    font-family: var(--park-display);
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #282c38;
+    line-height: 1.2;
+}
+
+.park-badge-pink {
+    background: color-mix(in srgb, #ed326e 16%, #ffffff);
+    color: #282c38;
+    border-color: #ed326e;
+}
+.park-badge-lime { background: #c3d833; color: #282c38; }
+
+body.home-park .hero-new-headline {
+    max-width: 12em;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+    font-size: clamp(2.4rem, 5vw, 4.3rem) !important;
+    line-height: 0.98 !important;
+    color: #352c56 !important;
+}
+
+body.home-park .hero-new-body,
+body.home-park .hero-new-body p {
+    max-width: 36rem !important;
+    font-size: 1.12rem !important;
+    color: #282c38 !important;
+}
+
+body.home-park .park-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1rem;
+}
+
+body.home-park .park-hero-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0.75rem 1.25rem;
+    text-decoration: none;
+}
+
+.park-hero-mascot {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.park-hero-mascot img {
+    width: min(100%, 420px);
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 0 color-mix(in srgb, #cdd5e6 80%, #ffffff));
+}
+
+.park-hat {
+    position: absolute;
+    top: 8px;
+    right: 8%;
+    width: 92px;
+    height: auto;
+    opacity: 0.95;
+    pointer-events: none;
+}
+
+/* Ticket offers */
+.park-tickets {
+    background: var(--cc-ice) !important;
+    padding: 2.2rem 0 2.6rem;
+    position: relative;
+}
+
+.park-tickets::before,
+.park-wave {
+    content: "";
+    display: block;
+    height: 28px;
+    margin-top: -2px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 28' preserveAspectRatio='none'><path fill='%23ffffff' d='M0 14c80 14 160-14 240 0s160 14 240 0 160-14 240 0 160 14 240 0 160-14 240 0 160 14 240 0v14H0z'/></svg>") center / 100% 28px no-repeat;
+}
+
+.park-tickets::before {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -27px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 28' preserveAspectRatio='none'><path fill='%23e7eef8' d='M0 14c80 14 160-14 240 0s160 14 240 0 160-14 240 0 160 14 240 0 160-14 240 0 160 14 240 0v14H0z'/></svg>");
+}
+
+.park-kicker {
+    margin: 0 0 0.35rem;
+    font-family: var(--park-display);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #352c56 !important;
+    font-size: 0.95rem;
+}
+
+.park-ticket-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.park-ticket {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-height: 100%;
+    padding: 1.15rem 1.15rem 1.2rem;
+    background: #ffffff;
+    border: 2px solid #352c56;
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 #cdd5e6;
+    background-image:
+        radial-gradient(circle at 0 28px, transparent 10px, #ffffff 11px),
+        radial-gradient(circle at 100% 28px, transparent 10px, #ffffff 11px);
+}
+
+.park-ticket::before {
+    content: "";
+    display: block;
+    height: 10px;
+    margin: -1.15rem -1.15rem 0.85rem;
+    border-radius: 16px 16px 0 0;
+    border-bottom: 2px dashed #352c56;
+}
+
+.park-ticket-blue::before { background: #008ec4; }
+.park-ticket-lime::before { background: #c3d833; }
+.park-ticket-pink::before { background: #ed326e; }
+
+.park-ticket-kicker {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #352c56 !important;
+}
+
+.park-ticket .park-ticket-price {
+    margin: 0 !important;
+    font-family: var(--park-display) !important;
+    font-size: clamp(2.4rem, 4vw, 3.3rem) !important;
+    font-weight: 700 !important;
+    line-height: 0.95 !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
+}
+
+.park-ticket h3 {
+    margin: 0;
+    font-size: 1.25rem !important;
+    color: #282c38 !important;
+}
+
+.park-ticket p {
+    margin: 0;
+    color: #282c38 !important;
+    font-size: 0.98rem !important;
+    line-height: 1.45 !important;
+}
+
+.park-ticket a {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* Sections, cards, services */
+body.site-brand .homepage-section,
+body.site-brand .services,
+body.site-brand .testimonials,
+body.site-brand main > section {
+    background: #ffffff !important;
+    color: #282c38 !important;
+}
+
+body.site-brand .homepage-section:nth-child(even),
+body.site-brand .services {
+    background: var(--cc-ice) !important;
+}
+
+body.site-brand .service-card,
+body.site-brand .crazy-card,
+body.site-brand .testimonial-card,
+body.site-brand .fs-issue,
+body.site-brand .fs-choice,
+body.site-brand .services-note,
+body.site-brand details,
+body.site-brand .faq-item,
+body.site-brand .request-card {
+    background: #ffffff !important;
+    color: #282c38 !important;
+    border: 2px solid #352c56 !important;
+    border-radius: 16px !important;
+    box-shadow: 4px 4px 0 var(--cc-peach-wash) !important;
+}
+
+body.site-brand a.svc-tile,
+body.site-brand a.svc-mini {
+    background: #ffffff !important;
+    border: 2px solid #352c56 !important;
+    border-radius: 18px !important;
+    box-shadow: 5px 5px 0 #cdd5e6 !important;
+}
+
+body.site-brand a.svc-tile .svc-cta,
+body.site-brand a.svc-mini .svc-cta {
+    background: #c3d833 !important;
+    color: #282c38 !important;
+    -webkit-text-fill-color: #282c38 !important;
+    border-radius: 999px !important;
+}
+
+body.site-brand a.svc-tile:hover,
+body.site-brand a.svc-mini:hover,
+body.site-brand a.svc-tile:focus-visible,
+body.site-brand a.svc-mini:focus-visible,
+body.site-brand a.svc-tile.is-lit,
+body.site-brand a.svc-mini.is-lit {
+    background: var(--cc-sun) !important;
+    border-color: #ed326e !important;
+    box-shadow: 5px 5px 0 #fdcf9c !important;
+    transform: translateY(-3px);
+}
+
+body.site-brand a.svc-tile:hover .svc-cta,
+body.site-brand a.svc-mini:hover .svc-cta,
+body.site-brand a.svc-tile.is-lit .svc-cta,
+body.site-brand a.svc-mini.is-lit .svc-cta {
+    background: #352c56 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+body.site-brand .svc-ac { --svc: #008ec4; }
+body.site-brand .svc-heat { --svc: #ed353b; }
+body.site-brand .svc-maint { --svc: #c3d833; }
+body.site-brand .svc-replace,
+body.site-brand .svc-com { --svc: #ed326e; }
+body.site-brand .svc-iaq { --svc: #008ec4; }
+
+body.site-brand a.cc-text-link,
+body.site-brand main a:not(.cta-primary):not(.cta-secondary):not(.nav-book):not(.nav-request):not(.page-contact-call):not(.page-contact-book):not(.park-call):not(.park-book):not(.cc-rating):not(.top-bar-phone) {
+    color: #352c56 !important;
+    text-decoration-color: #ed326e;
+    text-underline-offset: 0.15em;
+}
+
+/* Lighten leftover dark fills. Inline styles do not use !important. */
+body.site-brand [style*="background: #1a1a1a"],
+body.site-brand [style*="background:#1a1a1a"],
+body.site-brand [style*="background: #0a0a0a"],
+body.site-brand [style*="background:#0a0a0a"],
+body.site-brand [style*="background: #111"],
+body.site-brand [style*="background:#111"],
+body.site-brand [style*="background: #151515"],
+body.site-brand [style*="background: #2a2a2a"],
+body.site-brand [style*="background:#2a2a2a"],
+body.site-brand [style*="background: #2d2d2d"],
+body.site-brand [style*="#0a0a0a 0%"],
+body.site-brand [style*="#151515"],
+body.site-brand [style*="linear-gradient(135deg, #1a1a1a"],
+body.site-brand [style*="linear-gradient(135deg, #0a0a0a"],
+body.site-brand [style*="linear-gradient(180deg, #0a0a0a"],
+body.site-brand [style*="linear-gradient(180deg, #1a1a1a"] {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #282c38 !important;
+}
+
+body.site-brand .product-image[style*="#1a1a1a"],
+body.site-brand .product-image[style*="#000"],
+body.site-brand [title="Black"] {
+    background: #282c38 !important;
+}
+
+body.site-brand .footer,
+body.site-brand .cc-book-prompt,
+body.site-brand .heating-check-promo {
+    background: var(--cc-peach-wash) !important;
+    color: #282c38 !important;
+    border-top: 4px dashed #352c56;
+}
+
+body.site-brand .footer p,
+body.site-brand .footer a,
+body.site-brand .footer li,
+body.site-brand .footer h3,
+body.site-brand .footer h4,
+body.site-brand .footer span,
+body.site-brand .cc-book-prompt h2,
+body.site-brand .cc-book-prompt p,
+body.site-brand .heating-check-promo,
+body.site-brand .heating-check-promo-title,
+body.site-brand .heating-check-promo-lead {
+    color: #282c38 !important;
+    -webkit-text-fill-color: #282c38 !important;
+}
+
+body.site-brand .footer [style*="color: #ffffff"],
+body.site-brand .footer [style*="color:#ffffff"],
+body.site-brand .footer [style*="color: #c3d833"],
+body.site-brand .footer [style*="rgba(255,255,255"],
+body.site-brand .footer [style*="rgba(255, 255, 255"] {
+    color: #282c38 !important;
+}
+
+body.site-brand .book-bar {
+    background: #ffffff !important;
+    border-top: 2px solid #352c56 !important;
+}
+
+.park-signup {
+    background: var(--cc-sun) !important;
+    padding: 2.4rem 0 2.2rem;
+}
+
+.park-signup .ml-embedded {
+    max-width: 640px;
+    margin: 1rem auto 0;
+    padding: 1rem;
+    background: #ffffff;
+    border: 2px solid #352c56;
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 #fdcf9c;
+}
+
+.park-contact {
+    background: linear-gradient(180deg, #ffffff 0%, var(--cc-pink-wash) 100%) !important;
+    padding: 3.2rem 0 3.6rem !important;
+}
+
+.park-contact h2,
+.park-contact p {
+    color: #282c38 !important;
+}
+
+/* Inner-page mascot sits in the empty side of the page hero, not over the copy. */
+body.site-brand:not(.home-park) main > .homepage-section:first-of-type {
+    position: relative;
+}
+
+@media (min-width: 1101px) {
+    body.site-brand:not(.home-park) main > .homepage-section:first-of-type h1,
+    body.site-brand:not(.home-park) main > .homepage-section:first-of-type .section-title {
+        padding-left: 8.5rem !important;
+        padding-right: 8.5rem !important;
+    }
+}
+
+body.site-brand:not(.home-park) main > .homepage-section:first-of-type::after {
+    content: "";
+    position: absolute;
+    left: auto !important;
+    right: 0.6rem !important;
+    top: calc(var(--total-header-height) + 5.2rem);
+    width: 82px;
+    height: 114px;
+    background: url("/assets/images/brand/mascot-left.webp") right bottom / contain no-repeat;
+    pointer-events: none;
+}
+
+body.site-brand main > .homepage-section:first-of-type {
+    background: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 78%) !important;
+}
+
+body.site-brand :focus-visible {
+    outline: 3px solid #008ec4;
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    body.home-park .park-hero-grid,
+    .park-ticket-row {
+        grid-template-columns: 1fr;
+    }
+
+    .park-hero-mascot img {
+        width: min(78%, 280px);
+        max-height: 320px;
+    }
+
+    .park-hat { display: none; }
+
+    body.site-brand .logo-image,
+    body.lp-light .logo-image {
+        height: 68px !important;
+        max-height: 68px !important;
+        max-width: 120px !important;
+    }
+
+    body.home-park .park-hero-actions,
+    body.home-park .park-hero-actions a {
+        width: 100%;
+    }
+}
+
+@media (max-width: 1100px) {
+    body.site-brand:not(.home-park) main > .homepage-section:first-of-type::after {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    body.site-brand:not(.home-park) main > .homepage-section:first-of-type::after {
+        display: none;
+    }
+
+    body.home-park .hero-new .cta-buttons > a.park-call {
+        display: inline-flex !important;
+        grid-column: 1 / -1 !important;
+        grid-row: 1 !important;
+        width: 100% !important;
+    }
+
+    body.home-park .hero-new .cta-buttons > a.park-book {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+    }
+
+    body.home-park .hero-new .cta-buttons > a.page-contact-request {
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+    }
+}
+
+@media (max-width: 768px) {
+
+    body.site-brand h1,
+    body.site-brand .hero-new-headline {
+        font-size: 2.15rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.site-brand a.svc-tile,
+    body.site-brand a.svc-mini {
+        transition: none !important;
+    }
+}
+
+/* Lime and yellow never sit on white as text. */
+body.site-brand [style*="color: #c3d833"],
+body.site-brand [style*="color:#c3d833"],
+body.site-brand [style*="color: #c3d833"],
+body.site-brand [style*="color:#c3d833"],
+body.site-brand [style*="color: #f1e92a"],
+body.site-brand [style*="color: #f5ee70"],
+body.site-brand [style*="color:#f5ee70"] {
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
+}
+
+/* Buttons win over the light-surface override above. */
+body.site-brand a.cta-primary,
+body.site-brand a.cta-primary:hover,
+body.site-brand a.nav-book,
+body.site-brand a.park-book,
+body.site-brand button.request-submit {
+    background: #c3d833 !important;
+    background-image: none !important;
+    color: #282c38 !important;
+    -webkit-text-fill-color: #282c38 !important;
+    border: 2px solid #352c56 !important;
+}
+
+/* MailerLite's embed ships a black card. Keep the form, put it on a light surface. */
+.ml-form-embedWrapper,
+.ml-form-embedWrapper.embedForm,
+.ml-form-embedBody,
+.ml-form-embedContent,
+.ml-form-successBody,
+.ml-form-embedPermissions {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #282c38 !important;
+}
+
+.ml-form-embedWrapper h1,
+.ml-form-embedWrapper h2,
+.ml-form-embedWrapper h3,
+.ml-form-embedWrapper h4,
+.ml-form-embedWrapper p,
+.ml-form-embedWrapper span,
+.ml-form-embedWrapper label,
+.ml-form-embedWrapper a {
+    color: #282c38 !important;
+}
+
+.ml-form-embedWrapper button.primary,
+.ml-form-embedWrapper .primary {
+    background: #c3d833 !important;
+    background-color: #c3d833 !important;
+    color: #282c38 !important;
+    border: 2px solid #352c56 !important;
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+}
+
+body.site-brand a.park-call,
+body.site-brand a.page-contact-call,
+body.site-brand a.book-bar-call,
+body.site-brand a.nav-request,
+body.site-brand a[href^="tel:"][style*="#1a1a1a"],
+body.site-brand a[href^="tel:"][style*="#0a0a0a"] {
+    background: #ed326e !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 2px solid #352c56 !important;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+}

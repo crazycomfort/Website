@@ -1,0 +1,12 @@
+Fredoka
+Copyright 2020 The Fredoka Project Authors (https://github.com/hafontia/Fredoka)
+Licensed under the SIL Open Font License, Version 1.1. See OFL.txt.
+
+Outfit
+Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+Licensed under the SIL Open Font License, Version 1.1. See OFL.txt.
+
+These two families stand in for the brand-guide faces, which are commercial
+and are not included in this site:
+- TOMCAT (Trim Studio) for display
+- Armonia Sans (VP Creative Shop) for text
