@@ -410,6 +410,19 @@ function initHeaderScroll() {
     setTimeout(updateHeader, 50);
 }
 
+function initTicketColor() {
+    var tickets = document.querySelectorAll('.park-ticket');
+    if (!tickets.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            var lit = entry.isIntersecting && entry.intersectionRatio >= 0.55;
+            entry.target.classList.toggle('is-lit', lit);
+        });
+    }, { root: null, rootMargin: '-28% 0px -28% 0px', threshold: [0.55, 0.75] });
+    Array.prototype.forEach.call(tickets, function (ticket) { observer.observe(ticket); });
+}
+
 function initServiceTileLight() {
     if (document.documentElement.dataset.svcLight) return;
     var tiles = Array.prototype.slice.call(document.querySelectorAll('.svc-tile, .svc-mini'));
@@ -461,6 +474,7 @@ initHeaderScroll();
 initServiceTileLight();
 document.addEventListener('DOMContentLoaded', initHeaderScroll);
 document.addEventListener('DOMContentLoaded', initServiceTileLight);
+document.addEventListener('DOMContentLoaded', initTicketColor);
 requestAnimationFrame(() => initHeaderScroll());
 
 // Mobile menu toggle - Declare these first
