@@ -284,41 +284,52 @@ body.site-brand .cc-rating .cc-stars {
     -webkit-text-fill-color: #ed353b !important;
 }
 
-/* Hero */
+/* Hero: one scene. Copy on the left, skyline as the ground, mascot riding on it. */
 body.home-park .park-hero {
     position: relative;
-    display: flex !important;
-    flex-direction: column !important;
+    z-index: 1;
+    display: block !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
-    background: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 78%) !important;
-    padding-top: calc(var(--total-header-height) + 0.45rem) !important;
-    padding-bottom: 0.35rem !important;
+    background: linear-gradient(180deg, #ffffff 0%, #fff6c8 46%, #f4f8e6 100%) !important;
+    background-image: linear-gradient(180deg, #ffffff 0%, #fff6c8 46%, #f4f8e6 100%) !important;
+    padding-top: var(--total-header-height) !important;
+    padding-bottom: 184px !important;
     overflow: hidden;
     min-height: 0 !important;
 }
 
-img.park-skyline {
-    position: relative;
-    z-index: 2;
-    display: block;
-    width: min(1040px, 100%);
-    height: auto;
-    margin: 0.35rem auto 0;
-    background: none;
+body.home-park .park-hero::before {
+    content: none !important;
+    display: none !important;
+}
+
+.park-skyline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    height: 184px;
+    overflow: hidden;
     pointer-events: none;
+}
+
+.park-skyline img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
 }
 
 body.home-park .park-hero-grid {
     position: relative;
     z-index: 2;
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 168px;
-    align-items: center;
+    display: block !important;
     width: min(1180px, 100%);
     margin: 0 auto;
-    padding: 0 1.25rem;
-    gap: 0.5rem 1.25rem;
+    padding: 8px 24px 0;
 }
 
 .park-sr {
@@ -336,8 +347,8 @@ body.home-park .park-hero-grid {
 body.home-park .park-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
-    margin: 0 0 0.35rem;
+    gap: 8px;
+    margin: 0 0 8px;
 }
 
 .park-badge {
@@ -362,17 +373,21 @@ body.home-park .park-badges {
 .park-badge-lime { background: #c3d833; color: #282c38; }
 
 body.home-park .hero-new-left {
-    grid-column: 1;
-    align-self: center;
     position: relative;
     z-index: 3;
-    padding-bottom: 0;
+    max-width: none;
+    width: 100%;
+    padding: 0 200px 0 0;
+}
+
+body.home-park .lp-rating-row {
+    margin: 0 0 16px !important;
 }
 
 body.home-park .hero-new-headline {
     position: relative;
-    max-width: 38rem;
-    margin: 0 0 0.8rem !important;
+    max-width: 40rem;
+    margin: 0 0 8px !important;
     padding: 0 !important;
     font-size: 0 !important;
     line-height: 0 !important;
@@ -380,22 +395,25 @@ body.home-park .hero-new-headline {
 
 .park-tagline {
     display: block;
-    width: min(100%, 460px);
+    width: min(100%, 560px);
     height: auto;
 }
 
 body.home-park .hero-new-body,
 body.home-park .hero-new-body p {
     max-width: 36rem !important;
-    font-size: 1.12rem !important;
+    margin: 0 0 8px !important;
+    font-size: 1.15rem !important;
+    line-height: 1.35 !important;
     color: #282c38 !important;
 }
 
-body.home-park .park-hero-actions {
+body.home-park .park-hero-actions,
+body.home-park .hero-new-cta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
-    margin-top: 0.65rem;
+    gap: 8px;
+    margin: 0 0 16px !important;
 }
 
 body.home-park .park-hero-actions a {
@@ -407,24 +425,29 @@ body.home-park .park-hero-actions a {
     text-decoration: none;
 }
 
+body.home-park .hero-new .cc-trust {
+    margin: 0 !important;
+    gap: 8px 16px;
+}
+
 .park-hero-mascot {
-    grid-column: 2;
-    position: relative;
-    z-index: 3;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
+    position: absolute;
+    right: max(20px, calc((100vw - 1200px) / 2));
+    bottom: 36px;
+    z-index: 5;
     margin: 0;
+    pointer-events: none;
 }
 
 .park-hero-mascot img {
     display: block;
     width: auto !important;
-    max-width: 150px !important;
-    height: 210px !important;
-    max-height: 210px !important;
+    max-width: none !important;
+    height: 300px !important;
+    max-height: none !important;
     aspect-ratio: 538 / 844 !important;
     object-fit: contain;
+    filter: drop-shadow(0 10px 14px rgba(40, 44, 56, 0.16));
 }
 
 .park-vans {
@@ -463,9 +486,11 @@ body.home-park .park-hero-actions a {
 
 /* Ticket offers */
 .park-tickets {
-    background: var(--cc-ice) !important;
-    padding: 0.7rem 0 1.2rem;
     position: relative;
+    z-index: 4;
+    margin-top: -64px;
+    background: linear-gradient(180deg, transparent 0 48px, var(--cc-ice) 48px) !important;
+    padding: 0 0 1.2rem;
 }
 
 .park-tickets::before,
@@ -500,8 +525,8 @@ body.home-park .park-hero-actions a {
     padding: 1.15rem 1.15rem 1.2rem;
     background: #ffffff;
     border: 2px solid #352c56;
-    border-radius: 18px;
-    box-shadow: 6px 6px 0 #cdd5e6;
+    border-radius: 16px;
+    box-shadow: 0 14px 28px rgba(40, 44, 56, 0.14);
 }
 
 .park-ticket::before {
@@ -852,9 +877,19 @@ body.site-brand:not(.home-park) main > .homepage-section:first-of-type::after {
     pointer-events: none;
 }
 
-body.home-park .park-hero {
-    background: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 68%) !important;
-    background-image: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 68%) !important;
+body.home-park .park-tickets .park-kicker {
+    margin: 0 0 2px;
+    font-size: 0.75rem;
+}
+
+body.home-park .park-tickets .park-display {
+    margin: 0;
+    font-size: 1.35rem !important;
+    line-height: 1.1;
+}
+
+body.home-park .park-ticket-row {
+    margin-top: 8px;
 }
 
 body.site-brand :focus-visible {
@@ -863,44 +898,54 @@ body.site-brand :focus-visible {
 }
 
 @media (max-width: 900px) {
-    body.home-park .park-hero-grid,
-    .park-ticket-row {
-        grid-template-columns: 1fr;
+    body.home-park .park-hero {
+        padding-bottom: 214px !important;
+    }
+
+    .park-skyline {
+        height: 140px;
+    }
+
+    .park-skyline img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom;
     }
 
     body.home-park .park-hero-grid {
-        grid-template-columns: 1fr !important;
-        padding: 0 1rem 0.25rem;
+        padding: 0 16px;
     }
 
-    body.home-park .hero-new-left,
-    body.home-park .park-hero-mascot {
-        grid-column: 1 !important;
-        grid-row: auto !important;
+    body.home-park .hero-new-left {
+        max-width: none;
+        padding: 0 0 8px;
     }
 
-    body.home-park .hero-new-left { order: 1 !important; }
+    .park-tagline {
+        width: min(100%, 340px);
+    }
 
-    body.home-park .park-hero-mascot {
-        order: 2 !important;
-        justify-content: flex-start;
-        margin: 0.2rem 0 0 !important;
+    .park-hero-mascot {
+        left: auto;
+        right: 12px;
+        bottom: 36px;
+        transform: none;
     }
 
     .park-hero-mascot img {
+        height: 172px !important;
         width: auto !important;
-        height: 108px !important;
-        max-height: 108px !important;
-        max-width: 78px !important;
+        max-width: none !important;
     }
 
-    img.park-skyline {
-        width: min(100%, 520px);
-        height: auto;
+    .park-tickets {
+        margin-top: -44px;
+        background: linear-gradient(180deg, transparent 0 36px, var(--cc-ice) 36px) !important;
     }
 
-    body.home-park .park-hero {
-        padding-bottom: 1.7rem !important;
+    .park-ticket-row {
+        grid-template-columns: 1fr;
     }
 
     body.site-brand .svc-row {
