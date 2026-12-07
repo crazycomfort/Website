@@ -1009,6 +1009,9 @@ if (ctaButton) {
 }
 
 function initProgressiveReveal() {
+    document.querySelectorAll('.park-hero, .park-tickets, .park-hero *, .park-tickets *').forEach(function (el) {
+        el.classList.remove('cc-reveal-target', 'is-in');
+    });
     if (!document.body || document.documentElement.dataset.revealReady) return;
     document.documentElement.dataset.revealReady = '1';
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1017,7 +1020,7 @@ function initProgressiveReveal() {
     var nodes = document.querySelectorAll('.service-card, .about-content, .gallery-item, .faq-item, .homepage-headline, .stat-item, .trust-card');
     var pending = [];
     nodes.forEach(function (el) {
-        if (el.closest(skip)) return;
+        if (el.closest(skip) || el.closest('.park-hero, .park-tickets')) return;
         var rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) return;
         el.classList.add('cc-reveal-target');
