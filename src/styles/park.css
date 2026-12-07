@@ -587,7 +587,8 @@ body.home-park .park-ticket > a.park-book {
     white-space: normal !important;
     line-height: 1.2 !important;
     overflow: visible !important;
-    font-size: 1.05rem !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
 }
 
 /* Sections, cards, services */
@@ -1076,6 +1077,8 @@ body.home-park .park-ticket > a.park-book {
     white-space: normal !important;
     line-height: 1.2 !important;
     text-align: center !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
 }
 
 body.site-brand main [style*="#0d1f2d"],
