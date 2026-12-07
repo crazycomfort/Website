@@ -154,18 +154,12 @@ body.site-brand .header.is-scrolled {
     overflow: visible !important;
 }
 
-body.site-brand .header::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -12px;
-    height: 12px;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='12' viewBox='0 0 72 12'><path fill='%23c3d833' d='M0 0h12L6 12z'/><path fill='%23ed326e' d='M12 0h12l-6 12z'/><path fill='%23f1e92a' d='M24 0h12l-6 12z'/><path fill='%23008ec4' d='M36 0h12l-6 12z'/><path fill='%23ed353b' d='M48 0h12l-6 12z'/><path fill='%23c3d833' d='M60 0h12l-6 12z'/></svg>");
-    background-repeat: repeat-x;
-    background-size: 72px 12px;
-    z-index: 2;
+body.site-brand .header::after,
+body.site-brand .hero-new::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    height: 0 !important;
 }
 
 body.site-brand .logo-image,
@@ -293,21 +287,26 @@ body.site-brand .cc-rating .cc-stars {
 /* Hero */
 body.home-park .park-hero {
     position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
     background: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 78%) !important;
     padding-top: calc(var(--total-header-height) + 0.45rem) !important;
-    padding-bottom: 2rem !important;
+    padding-bottom: 0.35rem !important;
     overflow: hidden;
+    min-height: 0 !important;
 }
 
-.park-skyline {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1;
-    height: 52px;
+img.park-skyline {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: min(1040px, 100%);
+    height: auto;
+    margin: 0.35rem auto 0;
+    background: none;
     pointer-events: none;
-    background: url("/assets/images/brand/skyline-original.webp") left bottom / auto 52px repeat-x;
 }
 
 body.home-park .park-hero-grid {
@@ -471,19 +470,8 @@ body.home-park .park-hero-actions a {
 
 .park-tickets::before,
 .park-wave {
-    content: "";
-    display: block;
-    height: 28px;
-    margin-top: -2px;
-    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 28' preserveAspectRatio='none'><path fill='%23ffffff' d='M0 14c80 14 160-14 240 0s160 14 240 0 160-14 240 0 160 14 240 0 160-14 240 0 160 14 240 0v14H0z'/></svg>") center / 100% 28px no-repeat;
-}
-
-.park-tickets::before {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -27px;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 28' preserveAspectRatio='none'><path fill='%23e7eef8' d='M0 14c80 14 160-14 240 0s160 14 240 0 160-14 240 0 160 14 240 0 160-14 240 0 160 14 240 0v14H0z'/></svg>");
+    content: none;
+    display: none;
 }
 
 .park-kicker {
@@ -514,9 +502,6 @@ body.home-park .park-hero-actions a {
     border: 2px solid #352c56;
     border-radius: 18px;
     box-shadow: 6px 6px 0 #cdd5e6;
-    background-image:
-        radial-gradient(circle at 0 28px, transparent 10px, #ffffff 11px),
-        radial-gradient(circle at 100% 28px, transparent 10px, #ffffff 11px);
 }
 
 .park-ticket::before {
@@ -738,17 +723,18 @@ body.site-brand .footer {
 body.site-brand .footer::before {
     content: "";
     display: block;
-    height: 84px;
-    margin: 0 0 1rem;
-    background: url("/assets/images/brand/skyline-original.webp") center bottom / auto 84px repeat-x;
+    height: 120px;
+    margin: 0 auto 1rem;
+    width: min(900px, 100%);
+    background: url("/assets/images/brand/skyline-original.png") center bottom / contain no-repeat;
     pointer-events: none;
 }
 
 body.site-brand:not(.home-park) main > .homepage-section:first-of-type {
-    background-image: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 78%), url("/assets/images/brand/skyline-original.webp") !important;
-    background-repeat: no-repeat, repeat-x !important;
+    background-image: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 78%), url("/assets/images/brand/skyline-original.png") !important;
+    background-repeat: no-repeat, no-repeat !important;
     background-position: center top, center bottom !important;
-    background-size: 100% 100%, auto 58px !important;
+    background-size: 100% 100%, min(720px, 92%) auto !important;
     padding-bottom: 4.75rem !important;
 }
 
@@ -908,7 +894,10 @@ body.site-brand :focus-visible {
         max-width: 78px !important;
     }
 
-    .park-skyline { height: 36px; background-size: auto 36px; }
+    img.park-skyline {
+        width: min(100%, 520px);
+        height: auto;
+    }
 
     body.home-park .park-hero {
         padding-bottom: 1.7rem !important;
@@ -923,9 +912,8 @@ body.site-brand :focus-visible {
     }
 
     body.site-brand .header::after {
-        height: 10px;
-        bottom: -10px;
-        background-size: 60px 10px;
+        display: none !important;
+        content: none !important;
     }
 
     body.site-brand .logo-image,
