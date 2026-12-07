@@ -134,7 +134,7 @@ body.site-brand .cc-highlight {
 /* Header, top bar, bunting */
 body.site-brand .top-contact-bar {
     background-color: #c3d833 !important;
-    background-image: url("/assets/images/brand/lime-swoosh.webp") !important;
+    background-image: url("/assets/images/brand/lime-swoosh.svg") !important;
     background-size: cover !important;
     background-position: center !important;
     color: #282c38 !important;
@@ -451,7 +451,6 @@ body.home-park .hero-new .cc-trust {
     max-height: none !important;
     aspect-ratio: 538 / 844 !important;
     object-fit: contain;
-    filter: drop-shadow(0 10px 14px rgba(40, 44, 56, 0.16));
 }
 
 .park-vans {
@@ -460,7 +459,7 @@ body.home-park .hero-new .cc-trust {
 }
 
 .park-vans-band {
-    background: #c3d833 url("/assets/images/brand/lime-swoosh.webp") center / cover no-repeat;
+    background: #c3d833 url("/assets/images/brand/lime-swoosh.svg") center / cover no-repeat;
     border: 2px solid #352c56;
     border-radius: 22px;
     padding: 1.2rem 1.2rem 0.4rem;
@@ -755,13 +754,13 @@ body.site-brand .footer::before {
     height: 120px;
     margin: 0 auto 1rem;
     width: min(900px, 100%);
-    background: url("/assets/images/brand/theme-park-skyline.png") center bottom / 448px auto no-repeat;
+    background: url("/assets/images/brand/skyline.svg") center bottom / 448px auto no-repeat;
     pointer-events: none;
 }
 
 body.site-brand:not(.home-park) main > .homepage-section:first-of-type {
     background-color: #ffffff !important;
-    background-image: url("/assets/images/brand/theme-park-skyline.png") !important;
+    background-image: url("/assets/images/brand/skyline.svg") !important;
     background-repeat: no-repeat !important;
     background-position: center bottom !important;
     background-size: min(448px, 100%) auto !important;
@@ -900,6 +899,62 @@ body.home-park .park-ticket-row {
 body.site-brand :focus-visible {
     outline: 3px solid #008ec4;
     outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+    body.home-park .park-hero {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(640px, 52%);
+        align-items: end;
+        column-gap: 8px;
+        padding-top: calc(var(--total-header-height) + 28px) !important;
+        padding-bottom: 0 !important;
+        padding-left: max(24px, calc((100vw - 1240px) / 2));
+        padding-right: 0;
+    }
+
+    body.home-park .park-hero-grid {
+        grid-column: 1;
+        grid-row: 1;
+        width: 100%;
+        align-self: center;
+        padding: 8px 16px 72px 0;
+        z-index: 3;
+    }
+
+    body.home-park .hero-new-left {
+        max-width: 640px;
+        padding-right: 0;
+    }
+
+    .park-skyline {
+        position: relative;
+        grid-column: 2;
+        grid-row: 1;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        display: block;
+        width: 100%;
+        align-self: end;
+        z-index: 1;
+    }
+
+    .park-skyline img {
+        width: 100%;
+        max-width: none;
+        height: auto;
+    }
+
+    .park-hero-mascot {
+        right: 20px;
+        bottom: 44px;
+        z-index: 20;
+    }
+
+    .park-hero-mascot img {
+        height: 310px !important;
+    }
 }
 
 @media (max-width: 900px) {
