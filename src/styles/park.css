@@ -290,8 +290,8 @@ body.home-park .park-hero {
     display: block !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
-    background: linear-gradient(180deg, #ffffff 0%, #fff6c8 46%, #f4f8e6 100%) !important;
-    background-image: linear-gradient(180deg, #ffffff 0%, #fff6c8 46%, #f4f8e6 100%) !important;
+    background: #ffffff !important;
+    background-image: none !important;
     padding-top: var(--total-header-height) !important;
     padding-bottom: 248px !important;
     overflow: visible !important;
@@ -310,6 +310,8 @@ body.home-park .park-hero::before {
     right: 0;
     bottom: 0;
     z-index: 1;
+    display: flex;
+    justify-content: center;
     height: auto;
     overflow: visible;
     pointer-events: none;
@@ -318,11 +320,11 @@ body.home-park .park-hero::before {
 
 .park-skyline img {
     display: block;
-    width: 100%;
+    width: min(448px, 100%);
+    max-width: 448px;
     height: auto;
     opacity: 1;
-    object-fit: fill;
-    object-position: center bottom;
+    object-fit: contain;
 }
 
 body.home-park .park-hero-grid {
@@ -434,8 +436,8 @@ body.home-park .hero-new .cc-trust {
 
 .park-hero-mascot {
     position: absolute;
-    right: max(16px, calc((100vw - 1240px) / 2));
-    bottom: 100px;
+    right: max(12px, calc((100% - 448px) / 2 - 28px));
+    bottom: 72px;
     z-index: 6;
     margin: 0;
     pointer-events: none;
@@ -490,8 +492,8 @@ body.home-park .hero-new .cc-trust {
 .park-tickets {
     position: relative;
     z-index: 4;
-    margin-top: -88px;
-    background: linear-gradient(180deg, transparent 88px, var(--cc-ice) 88px) !important;
+    margin-top: -52px;
+    background: linear-gradient(180deg, transparent 52px, var(--cc-ice) 52px) !important;
     padding: 0 0 1.2rem;
 }
 
@@ -630,7 +632,7 @@ body.site-brand .request-card {
     color: #282c38 !important;
     border: 2px solid #352c56 !important;
     border-radius: 16px !important;
-    box-shadow: 4px 4px 0 var(--cc-peach-wash) !important;
+    box-shadow: 4px 4px 0 #cdd5e6 !important;
 }
 
 body.site-brand a.svc-tile,
@@ -655,9 +657,9 @@ body.site-brand a.svc-tile:focus-visible,
 body.site-brand a.svc-mini:focus-visible,
 body.site-brand a.svc-tile.is-lit,
 body.site-brand a.svc-mini.is-lit {
-    background: var(--cc-sun) !important;
+    background: #f7f8fa !important;
     border-color: #ed326e !important;
-    box-shadow: 5px 5px 0 #fdcf9c !important;
+    box-shadow: 5px 5px 0 #cdd5e6 !important;
     transform: translateY(-3px);
 }
 
@@ -738,7 +740,7 @@ body.site-brand [title="Black"] {
 body.site-brand .footer,
 body.site-brand .cc-book-prompt,
 body.site-brand .heating-check-promo {
-    background: var(--cc-peach-wash) !important;
+    background: #ffffff !important;
     color: #282c38 !important;
     border-top: 0;
 }
@@ -753,15 +755,16 @@ body.site-brand .footer::before {
     height: 120px;
     margin: 0 auto 1rem;
     width: min(900px, 100%);
-    background: url("/assets/images/brand/skyline-original.png") center bottom / contain no-repeat;
+    background: url("/assets/images/brand/theme-park-skyline.png") center bottom / 448px auto no-repeat;
     pointer-events: none;
 }
 
 body.site-brand:not(.home-park) main > .homepage-section:first-of-type {
-    background-image: linear-gradient(180deg, var(--cc-sun) 0%, #ffffff 78%), url("/assets/images/brand/skyline-original.png") !important;
-    background-repeat: no-repeat, no-repeat !important;
-    background-position: center top, center bottom !important;
-    background-size: 100% 100%, min(720px, 92%) auto !important;
+    background-color: #ffffff !important;
+    background-image: url("/assets/images/brand/theme-park-skyline.png") !important;
+    background-repeat: no-repeat !important;
+    background-position: center bottom !important;
+    background-size: min(448px, 100%) auto !important;
     padding-bottom: 4.75rem !important;
 }
 
@@ -830,7 +833,7 @@ body.site-brand .book-bar {
 }
 
 .park-signup {
-    background: var(--cc-sun) !important;
+    background: #ffffff !important;
     padding: 2.4rem 0 2.2rem;
 }
 
@@ -841,7 +844,7 @@ body.site-brand .book-bar {
     background: #ffffff;
     border: 2px solid #352c56;
     border-radius: 18px;
-    box-shadow: 6px 6px 0 #fdcf9c;
+    box-shadow: 6px 6px 0 #cdd5e6;
 }
 
 .park-contact {
@@ -901,20 +904,20 @@ body.site-brand :focus-visible {
 
 @media (max-width: 900px) {
     body.home-park .park-hero {
-        padding-bottom: 210px !important;
+        padding-bottom: 200px !important;
     }
 
     .park-skyline {
-        height: 132px;
-        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
-        mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+        height: auto;
+        mask-image: none;
+        -webkit-mask-image: none;
     }
 
     .park-skyline img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center bottom;
+        width: min(448px, 100%);
+        max-width: 448px;
+        height: auto;
+        object-fit: contain;
     }
 
     body.home-park .park-hero-grid {
@@ -933,18 +936,18 @@ body.site-brand :focus-visible {
     .park-hero-mascot {
         left: auto;
         right: 8px;
-        bottom: 0;
+        bottom: 44px;
         transform: none;
     }
 
     .park-hero-mascot img {
-        height: 188px !important;
+        height: 156px !important;
         width: auto !important;
         max-width: none !important;
     }
 
     .park-tickets {
-        margin-top: 32px;
+        margin-top: -48px;
         background: var(--cc-ice) !important;
     }
 
@@ -1153,4 +1156,26 @@ body.site-brand .top-bar-badge:not(.cc-rating) {
     -webkit-text-fill-color: #ffffff !important;
     font-size: 19px !important;
     font-weight: 800 !important;
+}
+
+/* Peach and pale-yellow section washes are white. */
+body.site-brand .hero-new,
+body.lp-light .lp-hero.homepage-section,
+.hc-page .hc-hero,
+body.site-brand main .homepage-section:nth-of-type(3n+2),
+body.site-brand article > header,
+.shop-hero,
+.shop-hero::before,
+.shop-title,
+.shop-subtitle,
+.cc-photo-note,
+body.site-brand [style*="background: #fff5eb"],
+body.site-brand [style*="background:#fff5eb"],
+body.site-brand main [style*="linear-gradient(135deg, #1a3a52"],
+body.site-brand main [style*="#0d1f2d"] {
+    background-color: #ffffff !important;
+}
+
+body.site-brand:not(.home-park) main > .homepage-section:first-of-type {
+    background-color: #ffffff !important;
 }
