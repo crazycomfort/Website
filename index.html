@@ -6,8 +6,8 @@
     <link rel="preload" as="image" href="/assets/images/brand/mascot-left.webp" type="image/webp" fetchpriority="high">
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fredoka-700.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/lilita-one-latin.woff2" crossorigin data-cc-fonts>
-    <link rel="preload" href="/dist/styles.css?v=202612072310" as="style">
-    <link id="site-css" rel="stylesheet" href="/dist/styles.css?v=202612072310">
+    <link rel="preload" href="/dist/styles.css?v=202612080010" as="style">
+    <link id="site-css" rel="stylesheet" href="/dist/styles.css?v=202612080010">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -39,7 +39,7 @@
         html, body { background: #ffffff; color: #141414; width: 100%; max-width: 100%; overflow-x: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; }
         .skip-to-content { position: absolute; top: -100px; left: 0; }
         .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-        .top-contact-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 1001; height: var(--top-bar-height); display: flex; align-items: center; background: #c3d833; color: #1f1a2e; width: 100%; font-size: 0.85rem; font-weight: 800; }
+        .top-contact-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 1001; height: var(--top-bar-height); display: flex; align-items: center; background: #c6ff00; color: #352c56; width: 100%; font-size: 0.85rem; font-weight: 800; }
         .top-contact-bar .container { display: flex; align-items: center; justify-content: space-between; max-width: 100%; margin: 0; padding: 0 1rem 0 1.5rem; }
         .top-bar-phone { color: #000; font-weight: 900; font-size: 1.1rem; letter-spacing: 0.5px; text-decoration: none; display: inline-flex; align-items: center; }
         .top-bar-divider, .top-bar-location { display: none; }
@@ -58,7 +58,7 @@
         .hero-new-grid { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; text-align: left; width: 100%; min-height: 0; }
         .hero-new-left { display: flex; flex-direction: column; align-items: flex-start; text-align: left; width: 100%; max-width: 800px; }
         .hero-new-headline { font-family: "Lilita One", Nunito, sans-serif; font-size: 4rem; font-weight: 400; line-height: 1.05; color: #141414; margin: 0.35rem 0 0.4rem; letter-spacing: 0.01em; text-shadow: none; }
-        .cc-rating { display: inline-flex; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; background: #c3d833; color: #1f1a2e; font-weight: 800; text-decoration: none; }
+        .cc-rating { display: inline-flex; align-items: center; padding: 0.4rem 0.85rem; border-radius: 999px; background: #c6ff00; color: #352c56; font-weight: 800; text-decoration: none; }
         .cc-hero-visual { display: flex; justify-content: center; }
         .cc-hero-visual .lp-van-cut { display: block; width: min(100%, 460px); height: auto; }
         .hero-new-headline strong { color: #1f1a2e; display: block; font-size: 1.1em; }
@@ -69,7 +69,7 @@
         .hero-new-cta { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; margin-top: 0.9rem; }
         .cta-buttons { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: flex-start; }
         .cta-primary, .cta-secondary { display: inline-block; text-decoration: none; text-align: center; border-radius: 999px; border: 0; }
-        .cta-primary { background: #c3d833; color: #1f1a2e; border: 0; padding: 0.85rem 1.5rem; font-size: 19px; font-weight: 800; letter-spacing: 0.02em; box-shadow: none; }
+        .cta-primary { background: #c6ff00; color: #352c56; border: 0; padding: 0.85rem 1.5rem; font-size: 19px; font-weight: 800; letter-spacing: 0.02em; box-shadow: none; }
         .cta-secondary { background: transparent; color: #1f1a2e; border: 2px solid #c3d833; padding: 1.1rem 2.5rem; font-size: 1.1rem; font-weight: 600; }
         .hero-trust-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
         .hero-trust-strip span { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; font-size: 0.75rem; font-weight: 600; color: #fff; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 50px; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -511,26 +511,32 @@
                 <p class="park-kicker park-sr">Current offers</p>
                 <h2 id="park-tickets-heading" class="park-display park-sr">Grab a ticket</h2>
                 <div class="park-ticket-row">
+                    <div class="park-ticket-shell">
                     <article class="park-ticket park-ticket-blue">
-                        <p class="park-ticket-kicker">Diagnostic</p>
+                        <p class="park-ticket-kicker">Admit one · Diagnostic</p>
                         <p class="park-ticket-price">$0</p>
                         <h3>with an approved repair</h3>
                         <a class="park-call" href="tel:832-403-7466">Call 832-403-7466</a>
                     </article>
+                    </div>
+                    <div class="park-ticket-shell">
                     <article class="park-ticket park-ticket-lime" id="first-repair-coupon">
-                        <p class="park-ticket-kicker">New customers</p>
+                        <p class="park-ticket-kicker">Admit one · New customers</p>
                         <p class="park-ticket-price">$50</p>
                         <h3>Off your first repair</h3>
                         <p>New customers only. $50 off the first repair. Not combined with the $59 Heating Safety Check.</p>
                         <a class="park-book" href="/specials/">Coupon details</a>
                     </article>
+                    </div>
+                    <div class="park-ticket-shell">
                     <article class="park-ticket park-ticket-pink">
-                        <p class="park-ticket-kicker">Winter special</p>
+                        <p class="park-ticket-kicker">Admit one · Heating check</p>
                         <p id="heat-offer-heading" class="park-ticket-price">$59</p>
                         <h3>Heating Safety Check</h3>
                         <p>Full heating safety inspection and performance check. Upfront pricing before any repair starts.</p>
                         <a class="park-call" href="/heating-check/">Book $59 Heating Check</a>
                     </article>
+                    </div>
                 </div>
             </div>
         </section>

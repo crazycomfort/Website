@@ -48,7 +48,9 @@
 }
 
 :root {
-    --cc-lime: #c3d833;          /* Pantone 6423 C */
+    --cc-lime: #c3d833;          /* Pantone 6423 C — artwork only */
+    --cc-lime-ui: #c6ff00;       /* Web lime for buttons, badges, and bars */
+    --cc-lime-ui-hover: #b7f300;
     --cc-red: #ed353b;           /* Pantone 151 C */
     --cc-yellow: #f1e92a;        /* Pantone 387 C */
     --cc-pink: #ed326e;          /* Pantone 191 C */
@@ -125,25 +127,32 @@ body.site-brand b {
 
 body.site-brand .accent,
 body.site-brand .cc-highlight {
-    background: #c3d833 !important;
-    color: #282c38 !important;
+    background: var(--cc-lime-ui) !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
     border-radius: 6px;
     padding: 0 0.18em !important;
 }
 
 /* Header, top bar, bunting */
 body.site-brand .top-contact-bar {
-    background-color: #c3d833 !important;
-    background-image: url("/assets/images/brand/lime-swoosh.svg") !important;
-    background-size: cover !important;
-    background-position: center !important;
-    color: #282c38 !important;
+    background: var(--cc-lime-ui) !important;
+    background-image: none !important;
+    color: #352c56 !important;
+}
+
+body.site-brand .top-bar-phone,
+body.site-brand .top-bar-phone:hover,
+body.site-brand .top-contact-bar,
+body.site-brand .top-bar-divider {
+    background-image: none !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
 }
 
 body.site-brand .top-bar-phone,
 body.site-brand .top-bar-phone:hover {
     background: transparent !important;
-    color: #282c38 !important;
 }
 
 body.site-brand .header,
@@ -194,15 +203,13 @@ body.site-brand .dropdown-menu {
 }
 
 body.site-brand .nav-book,
-body.site-brand .nav-book:hover,
 body.site-brand .book-bar-book,
 body.site-brand .park-book,
-body.site-brand a.park-book,
-body.site-brand a.park-book:hover {
-    background: #c3d833 !important;
+body.site-brand a.park-book {
+    background: var(--cc-lime-ui) !important;
     border: 2px solid #352c56 !important;
-    color: #282c38 !important;
-    -webkit-text-fill-color: #282c38 !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
     font-family: var(--park-display) !important;
     font-weight: 700 !important;
     border-radius: 999px !important;
@@ -234,18 +241,15 @@ body.site-brand .cc-book-prompt .cc-cta-call:hover {
 }
 
 body.site-brand .page-contact-book,
-body.site-brand .page-contact-book:hover,
 body.site-brand .request-submit,
-body.site-brand .request-submit:hover,
 body.site-brand .hc-book,
 body.site-brand .hc-submit,
 body.site-brand .cta-primary,
-body.site-brand .cta-primary:hover,
 body.site-brand .cc-book-prompt a:not(.cc-cta-call) {
-    background: #c3d833 !important;
+    background: var(--cc-lime-ui) !important;
     border: 2px solid #352c56 !important;
-    color: #282c38 !important;
-    -webkit-text-fill-color: #282c38 !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
     font-family: var(--park-display) !important;
     font-weight: 700 !important;
     font-size: 19px !important;
@@ -270,9 +274,9 @@ body.site-brand .menu-toggle span {
 
 body.site-brand .cc-rating,
 body.site-brand .cc-rating:hover {
-    background: #f5ee70 !important;
-    color: #282c38 !important;
-    -webkit-text-fill-color: #282c38 !important;
+    background: var(--cc-lime-ui) !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
     border: 2px solid #352c56 !important;
     border-radius: 999px !important;
     font-weight: 700 !important;
@@ -378,7 +382,10 @@ body.home-park .park-badges {
     color: #282c38;
     border-color: #ed326e;
 }
-.park-badge-lime { background: #c3d833; color: #282c38; }
+.park-badge-lime {
+    background: var(--cc-lime-ui);
+    color: #352c56;
+}
 
 body.home-park .hero-new-left {
     position: relative;
@@ -463,7 +470,8 @@ body.home-park .hero-new .cc-trust {
 }
 
 .park-vans-band {
-    background: #c3d833 url("/assets/images/brand/lime-swoosh.svg") center / cover no-repeat;
+    background: var(--cc-lime-ui) !important;
+    background-image: none !important;
     border: 2px solid #352c56;
     border-radius: 22px;
     padding: 1.2rem 1.2rem 0.4rem;
@@ -474,8 +482,8 @@ body.home-park .hero-new .cc-trust {
 .park-vans-band h2,
 .park-vans-band p,
 .park-vans-band a {
-    color: #282c38 !important;
-    -webkit-text-fill-color: #282c38 !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
 }
 
 .park-van-row {
@@ -523,37 +531,70 @@ body.home-park .hero-new .cc-trust {
     margin-top: 1rem;
 }
 
+.park-ticket-shell {
+    display: flex;
+    height: 100%;
+    filter: drop-shadow(0 8px 14px rgba(40, 44, 56, 0.14));
+}
+
 .park-ticket {
+    --notch: 12px;
+    --tear: 78px;
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.3rem;
+    width: 100%;
     min-height: 100%;
-    padding: 1.15rem 1.15rem 1.2rem;
-    background: #ffffff;
+    padding: 0 1.05rem 96px;
+    background-color: #ffffff;
+    background-image:
+        radial-gradient(circle at 0 calc(100% - var(--tear)), transparent 12px, #352c56 12.6px 14.6px, transparent 15px),
+        radial-gradient(circle at 100% calc(100% - var(--tear)), transparent 12px, #352c56 12.6px 14.6px, transparent 15px);
+    background-size: 51% 100%, 51% 100%;
+    background-position: left center, right center;
+    background-repeat: no-repeat, no-repeat;
     border: 2px solid #352c56;
     border-radius: 16px;
-    box-shadow: 0 16px 32px rgba(40, 44, 56, 0.16);
+    box-shadow: none;
+    -webkit-mask-image:
+        radial-gradient(circle at 0 calc(100% - var(--tear)), transparent var(--notch), #000 calc(var(--notch) + 0.5px)),
+        radial-gradient(circle at 100% calc(100% - var(--tear)), transparent var(--notch), #000 calc(var(--notch) + 0.5px));
+    -webkit-mask-composite: source-in;
+    mask-image:
+        radial-gradient(circle at 0 calc(100% - var(--tear)), transparent var(--notch), #000 calc(var(--notch) + 0.5px)),
+        radial-gradient(circle at 100% calc(100% - var(--tear)), transparent var(--notch), #000 calc(var(--notch) + 0.5px));
+    mask-composite: intersect;
 }
 
 .park-ticket::before {
     content: "";
     display: block;
-    height: 10px;
-    margin: -1.15rem -1.15rem 0.85rem;
-    border-radius: 16px 16px 0 0;
-    border-bottom: 2px dashed #352c56;
+    height: 16px;
+    margin: 0 -1.05rem 0.7rem;
+    border-radius: 14px 14px 0 0;
+    border-bottom: 0;
+}
+
+.park-ticket::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: var(--tear);
+    border-top: 2px dotted rgba(53, 44, 86, 0.4);
+    pointer-events: none;
 }
 
 .park-ticket-blue::before { background: #008ec4; }
-.park-ticket-lime::before { background: #c3d833; }
+.park-ticket-lime::before { background: var(--cc-lime-ui); }
 .park-ticket-pink::before { background: #ed326e; }
 
 .park-ticket-kicker {
     margin: 0;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.11em;
     text-transform: uppercase;
     color: #352c56 !important;
 }
@@ -570,12 +611,12 @@ body.home-park .hero-new .cc-trust {
 .park-ticket h3 {
     margin: 0;
     font-size: 1.25rem !important;
-    color: #282c38 !important;
+    color: #352c56 !important;
 }
 
 .park-ticket p {
     margin: 0;
-    color: #282c38 !important;
+    color: #352c56 !important;
     font-size: 0.98rem !important;
     line-height: 1.45 !important;
 }
@@ -592,12 +633,16 @@ body.home-park .park-ticket > a.park-book {
     justify-content: center !important;
     align-self: stretch !important;
     box-sizing: border-box !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-height: 52px !important;
-    height: auto !important;
-    margin: 0.9rem 0 0 !important;
-    padding: 0.75rem 1rem !important;
+    position: absolute;
+    left: 1.05rem;
+    right: 1.05rem;
+    bottom: 14px;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+    padding: 0.4rem 0.8rem !important;
     border-radius: 999px !important;
     text-decoration: none !important;
     text-align: center !important;
@@ -648,9 +693,9 @@ body.site-brand a.svc-mini {
 
 body.site-brand a.svc-tile .svc-cta,
 body.site-brand a.svc-mini .svc-cta {
-    background: #c3d833 !important;
-    color: #282c38 !important;
-    -webkit-text-fill-color: #282c38 !important;
+    background: var(--cc-lime-ui) !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
     border-radius: 999px !important;
 }
 
@@ -677,7 +722,12 @@ body.site-brand a.svc-mini.is-lit .svc-cta {
 
 body.site-brand .svc-ac { --svc: #008ec4; }
 body.site-brand .svc-heat { --svc: #ed353b; }
-body.site-brand .svc-maint { --svc: #c3d833; }
+body.site-brand .svc-maint { --svc: var(--cc-lime-ui); }
+
+body.site-brand .svc-arrow {
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
+}
 body.site-brand .svc-replace,
 body.site-brand .svc-com { --svc: #ed326e; }
 body.site-brand .svc-iaq { --svc: #008ec4; }
@@ -792,7 +842,7 @@ body.site-brand a.svc-tile.is-lit .svc-art,
 body.site-brand a.svc-mini.is-lit .svc-art {
     color: #352c56 !important;
     -webkit-text-fill-color: #352c56 !important;
-    background: color-mix(in srgb, #c3d833 35%, #ffffff) !important;
+    background: color-mix(in srgb, var(--cc-lime-ui) 35%, #ffffff) !important;
 }
 
 body.site-brand a.svc-tile .svc-art::before,
@@ -906,6 +956,55 @@ body.site-brand :focus-visible {
 }
 
 @media (min-width: 1024px) {
+    body.site-brand,
+    body.lp-light {
+        --header-height: 132px;
+        --total-header-height: calc(132px + var(--top-bar-height));
+    }
+
+    body.site-brand .header,
+    body.lp-light .header {
+        height: var(--header-height) !important;
+    }
+
+    body.site-brand .header .nav,
+    body.lp-light .header .nav {
+        align-items: center !important;
+        height: 100% !important;
+        max-height: none !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    body.site-brand .header .logo,
+    body.site-brand .header .logo a,
+    body.lp-light .header .logo,
+    body.lp-light .header .logo a {
+        display: flex !important;
+        align-items: center !important;
+        height: auto !important;
+        max-height: none !important;
+    }
+
+    body.site-brand .header .logo-image,
+    body.lp-light .header .logo-image {
+        height: 124px !important;
+        max-height: 124px !important;
+        max-width: 200px !important;
+        transition: height 0.18s ease, max-height 0.18s ease;
+    }
+
+    body.site-brand .header.is-scrolled,
+    body.lp-light .header.is-scrolled {
+        height: 88px !important;
+    }
+
+    body.site-brand .header.is-scrolled .logo-image,
+    body.lp-light .header.is-scrolled .logo-image {
+        height: 80px !important;
+        max-height: 80px !important;
+    }
+
     body.home-park .park-hero {
         display: block !important;
         min-height: max(calc(var(--total-header-height) + 450px), calc(var(--total-header-height) + min(1280px, 60vw) * 0.5602 - 24px)) !important;
@@ -1045,11 +1144,11 @@ body.site-brand :focus-visible {
         content: none !important;
     }
 
-    body.site-brand .logo-image,
-    body.lp-light .logo-image {
+    body.site-brand .header .logo-image,
+    body.lp-light .header .logo-image {
         height: 68px !important;
         max-height: 68px !important;
-        max-width: 120px !important;
+        max-width: min(120px, calc(100vw - 12.5rem)) !important;
     }
 
     body.home-park .park-hero-actions,
@@ -1121,14 +1220,13 @@ body.site-brand [style*="color:#f5ee70"] {
 
 /* Buttons win over the light-surface override above. */
 body.site-brand a.cta-primary,
-body.site-brand a.cta-primary:hover,
 body.site-brand a.nav-book,
 body.site-brand a.park-book,
 body.site-brand button.request-submit {
-    background: #c3d833 !important;
+    background: var(--cc-lime-ui) !important;
     background-image: none !important;
-    color: #282c38 !important;
-    -webkit-text-fill-color: #282c38 !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
     border: 2px solid #352c56 !important;
 }
 
@@ -1157,9 +1255,10 @@ body.site-brand button.request-submit {
 
 .ml-form-embedWrapper button.primary,
 .ml-form-embedWrapper .primary {
-    background: #c3d833 !important;
-    background-color: #c3d833 !important;
-    color: #282c38 !important;
+    background: var(--cc-lime-ui) !important;
+    background-color: var(--cc-lime-ui) !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
     border: 2px solid #352c56 !important;
     border-radius: 999px !important;
     font-weight: 700 !important;
@@ -1184,11 +1283,11 @@ body.home-park .park-ticket > a.park-call,
 body.home-park .park-ticket > a.park-book {
     display: flex !important;
     box-sizing: border-box !important;
-    width: 100% !important;
-    min-height: 52px !important;
-    height: auto !important;
-    margin-top: 0.9rem !important;
-    padding: 0.75rem 1.1rem !important;
+    width: auto !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    margin-top: 0 !important;
+    padding: 0.4rem 0.8rem !important;
     border-radius: 999px !important;
     text-decoration: none !important;
     white-space: normal !important;
@@ -1213,9 +1312,9 @@ body.site-brand main [style*="#1a3a52"] :where(h1, h2, h3, p, span, a, button, l
 
 body.site-brand main [style*="#1a3a52"] a.page-contact-book,
 body.site-brand main [style*="#0d1f2d"] a.page-contact-book {
-    background: #c3d833 !important;
-    color: #282c38 !important;
-    -webkit-text-fill-color: #282c38 !important;
+    background: var(--cc-lime-ui) !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
 }
 
 body.site-brand main [style*="#1a3a52"] a.page-contact-call,
@@ -1255,4 +1354,55 @@ body.site-brand main [style*="#0d1f2d"] {
 
 body.site-brand:not(.home-park) main > .homepage-section:first-of-type {
     background-color: #ffffff !important;
+}
+
+body.site-brand .hero-new .cc-rating,
+body.site-brand .hero-new .cc-rating:hover,
+body.site-brand .top-contact-bar .cc-rating,
+body.site-brand .top-contact-bar .cc-rating:hover {
+    background: var(--cc-lime-ui) !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
+    border: 2px solid #352c56 !important;
+}
+
+body.site-brand :is(
+    .nav-book,
+    .book-bar-book,
+    .park-book,
+    .page-contact-book,
+    .cta-primary,
+    .request-submit,
+    .hc-book,
+    .hc-submit,
+    .park-badge-lime,
+    .cc-rating
+):hover {
+    background: var(--cc-lime-ui-hover) !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
+}
+
+body.site-brand a.svc-mini .svc-art {
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
+}
+
+body.site-brand [style*="background: #c3d833"],
+body.site-brand [style*="background:#c3d833"],
+body.site-brand [style*="background-color: #c3d833"],
+body.site-brand [style*="background-color:#c3d833"],
+body.site-brand [style*="linear-gradient(135deg, #c3d833"] {
+    background: var(--cc-lime-ui) !important;
+    background-image: none !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
+}
+
+body.site-brand [style*="border"][style*="#c3d833"] {
+    border-color: var(--cc-lime-ui) !important;
+}
+
+body.site-brand [style*="outline"][style*="#c3d833"] {
+    outline-color: var(--cc-lime-ui) !important;
 }
