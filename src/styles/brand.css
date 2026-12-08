@@ -2,9 +2,9 @@
    Header and footer use the van logo (WebP, PNG fallback):
    assets/images/brand/wordmark.webp
    assets/images/brand/wordmark.png
-   Favicon, app icons, and the social preview use the same mark:
-   assets/images/brand/favicon-logo.png
-   assets/images/brand/og-share.png
+   Favicon, app icons, and the social preview use the new logo:
+   assets/images/brand/favicon.svg
+   assets/images/brand/og-image.jpg
    Tokens below are the source of truth for the light theme. */
 
 :root {
