@@ -1826,3 +1826,186 @@ html.cc-revealed .cc-reveal-target {
         transition: none !important;
     }
 }
+
+/* Homepage subline: dark, readable, and large enough to scan under the headline. */
+body.home-park .hero-new .hero-new-body,
+body.home-park .hero-new .hero-new-body p {
+    max-width: none !important;
+    font-size: 1.28rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    color: #141414 !important;
+    -webkit-text-fill-color: #141414 !important;
+    hyphens: none !important;
+    overflow-wrap: normal !important;
+}
+
+/* First screen: tighten the hero and shorten the skyline band without
+   narrowing it. The image stays full width; only the top of the art is cropped. */
+@media (min-width: 1010px) {
+    body.home-park .park-badges {
+        margin-top: 6px !important;
+        margin-bottom: 2px !important;
+    }
+
+    body.home-park .hero-new-headline {
+        margin: 4px 0 4px !important;
+    }
+
+    body.home-park .hero-new-body,
+    body.home-park .hero-new-body p {
+        margin: 0 0 6px !important;
+    }
+
+    body.home-park .park-hero-actions,
+    body.home-park .hero-new-cta {
+        margin: 0 0 4px !important;
+    }
+
+    body.home-park .hero-new .cc-trust {
+        margin: 0 !important;
+    }
+
+    body.home-park .park-skyline-wrap {
+        margin-top: 0;
+    }
+
+    body.home-park img.park-skyline {
+        height: 13.6vw;
+        object-fit: cover;
+        object-position: center bottom;
+    }
+
+    body.home-park .park-tickets {
+        padding-top: 0.2rem !important;
+        padding-bottom: 0.7rem !important;
+    }
+
+    :is(body.home-park) .park-ticket-main {
+        padding-top: 0.55rem !important;
+        padding-bottom: 0.7rem !important;
+        gap: 0.12rem !important;
+    }
+}
+
+@media (min-width: 1010px) and (max-height: 800px) {
+    body.home-park img.park-skyline {
+        height: 12.4vw;
+    }
+}
+
+/* Social proof sits directly under the offer tickets. Light and compact. */
+body.site-brand main > section.park-proof {
+    background: #f4f7fb !important;
+    color: #141414 !important;
+    padding: 0.7rem 0 0.85rem !important;
+}
+
+.park-proof-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    margin: 0 0 0.55rem;
+}
+
+.park-proof-bar h2 {
+    margin: 0;
+    font-family: var(--park-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #141414 !important;
+    -webkit-text-fill-color: #141414 !important;
+}
+
+.park-proof-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.park-proof blockquote {
+    margin: 0;
+    height: 100%;
+    padding: 0.7rem 0.8rem 0.6rem;
+    background: #ffffff;
+    border: 1px solid #d5dbe6;
+    border-radius: 12px;
+}
+
+.park-proof blockquote p {
+    margin: 0;
+    color: #141414 !important;
+    -webkit-text-fill-color: #141414 !important;
+    font-size: 0.92rem;
+    line-height: 1.35;
+}
+
+.park-proof-name {
+    margin: 0.4rem 0 0 !important;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+}
+
+@media (max-width: 800px) {
+    .park-proof-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Phones keep the full skyline and a whole mascot. Tickets start below the band.
+   The shorter skyline is desktop only. The subline stays smaller than the headline. */
+@media (max-width: 768px) {
+    body.home-park .park-badges {
+        margin-top: 6px !important;
+        margin-bottom: 4px !important;
+    }
+
+    body.home-park .hero-new .hero-new-body,
+    body.home-park .hero-new .hero-new-body p {
+        margin-bottom: 6px !important;
+        font-size: 1.05rem !important;
+        font-weight: 500 !important;
+        line-height: 1.4 !important;
+        color: #141414 !important;
+        -webkit-text-fill-color: #141414 !important;
+    }
+
+    body.home-park .park-hero-actions,
+    body.home-park .hero-new .cc-trust {
+        margin-bottom: 6px !important;
+    }
+
+    body.home-park .park-skyline-wrap {
+        margin-top: 6px;
+    }
+
+    body.home-park img.park-skyline {
+        height: auto !important;
+        object-fit: fill !important;
+        object-position: center !important;
+    }
+
+    body.home-park .park-tickets {
+        margin-top: 0 !important;
+        padding-top: 0.85rem !important;
+        padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important;
+    }
+
+    body.home-park .park-ticket-main {
+        padding-top: 1.1rem !important;
+        gap: 0.2rem !important;
+    }
+
+    body.home-park .park-ticket .park-ticket-price,
+    body.home-park .park-ticket h3 {
+        scroll-margin-bottom: calc(5.75rem + env(safe-area-inset-bottom));
+    }
+}

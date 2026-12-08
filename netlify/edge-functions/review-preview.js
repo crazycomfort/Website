@@ -44,14 +44,14 @@ export default async (req) => {
   <meta property="og:title" content="How'd we do? | Crazy Comfort Heating &amp; Cooling">
   <meta property="og:description" content="Tell us about your visit. Crazy Comfort Heating &amp; Cooling serves Katy, Fulshear, and West Houston.">
   <meta property="og:url" content="https://crazycomfort.com/review">
-  <meta property="og:image" content="https://crazycomfort.com/assets/images/brand/og-share.png">
+  <meta property="og:image" content="https://crazycomfort.com/assets/images/brand/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Crazy Comfort Heating &amp; Cooling">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How'd we do? | Crazy Comfort Heating &amp; Cooling">
   <meta name="twitter:description" content="Tell us about your visit. Crazy Comfort Heating &amp; Cooling serves Katy, Fulshear, and West Houston.">
-  <meta name="twitter:image" content="https://crazycomfort.com/assets/images/brand/og-share.png">
+  <meta name="twitter:image" content="https://crazycomfort.com/assets/images/brand/og-image.jpg">
 </head>
 <body>
   <p><a href="${GOOGLE_REVIEW_URL}">Leave a review for Crazy Comfort Heating &amp; Cooling</a></p>
