@@ -313,7 +313,7 @@ body.home-park .park-hero::before {
 
 .park-skyline {
     --sky-w: 300px;
-    --sky-ratio: 2.0856;
+    --sky-ratio: 2.08605;
     --sky-h: calc(var(--sky-w) / var(--sky-ratio));
     --sky-ground: 0.80;
     --band: 120px;
@@ -973,13 +973,21 @@ body.site-brand .footer::before {
     height: 120px;
     margin: 0 auto 1rem;
     width: min(900px, 100%);
-    background: url("/assets/images/brand/skyline.svg") center bottom / 448px auto no-repeat;
+    background: url("/assets/images/brand/skyline-1600.png") center bottom / 448px auto no-repeat;
+    background-image: image-set(
+        url("/assets/images/brand/skyline-1600.webp") type("image/webp") 1x,
+        url("/assets/images/brand/skyline-3200.webp") type("image/webp") 2x
+    );
     pointer-events: none;
 }
 
 body.site-brand:not(.home-park) main > .homepage-section:first-of-type {
     background-color: #ffffff !important;
-    background-image: url("/assets/images/brand/skyline.svg") !important;
+    background-image: url("/assets/images/brand/skyline-1600.png") !important;
+    background-image: image-set(
+        url("/assets/images/brand/skyline-1600.webp") type("image/webp") 1x,
+        url("/assets/images/brand/skyline-3200.webp") type("image/webp") 2x
+    ) !important;
     background-repeat: no-repeat !important;
     background-position: center bottom !important;
     background-size: min(448px, 100%) auto !important;
