@@ -36,9 +36,11 @@ export default async (req) => {
   <title>How'd we do? | Crazy Comfort Heating &amp; Cooling</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Tell us about your visit. Crazy Comfort Heating &amp; Cooling serves Katy, Fulshear, and West Houston.">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/brand/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=20261208" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/images/brand/favicon-48.png?v=20261208">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32.png?v=20261208">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/brand/favicon-16.png?v=20261208">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/brand/apple-touch-icon.png?v=20261208">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Crazy Comfort Heating &amp; Cooling">
   <meta property="og:title" content="How'd we do? | Crazy Comfort Heating &amp; Cooling">
