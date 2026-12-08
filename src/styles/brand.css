@@ -787,9 +787,15 @@ body.site-brand main .homepage-section .cc-jester,
 body.site-brand .hero-new-headline,
 body.site-brand main > .homepage-section:first-of-type h1,
 .lp-hero .section-title,
-.hc-title,
-.cc-trust {
+.hc-title {
     padding-right: 92px !important;
+}
+
+body.site-brand:not(.home-park) .cc-trust {
+    padding-right: 0 !important;
+    justify-content: flex-start !important;
+    width: auto;
+    margin: 0.35rem 0 0.9rem !important;
 }
 
 body.site-brand .footer {
@@ -1946,9 +1952,11 @@ body.site-brand .service-card li {
 }
 
 body.site-brand .footer [style*="color: #141414"],
-body.site-brand .footer [style*="color:#141414"] {
-    color: #f5f5f5 !important;
-    -webkit-text-fill-color: #f5f5f5 !important;
+body.site-brand .footer [style*="color:#141414"],
+body.site-brand .footer [data-google-rating] {
+    color: #282c38 !important;
+    -webkit-text-fill-color: #282c38 !important;
+    opacity: 1 !important;
 }
 
 body.site-brand .footer a,
@@ -3697,7 +3705,7 @@ body.site-brand a.cc-coupon-details:hover {
     background: #ffffff !important;
 }
 
-.specials-page .container {
+.specials-page .specials-intro {
     max-width: 860px;
 }
 
