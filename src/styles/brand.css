@@ -1952,9 +1952,11 @@ body.site-brand .service-card li {
 }
 
 body.site-brand .footer [style*="color: #141414"],
-body.site-brand .footer [style*="color:#141414"] {
-    color: #f5f5f5 !important;
-    -webkit-text-fill-color: #f5f5f5 !important;
+body.site-brand .footer [style*="color:#141414"],
+body.site-brand .footer [data-google-rating] {
+    color: #282c38 !important;
+    -webkit-text-fill-color: #282c38 !important;
+    opacity: 1 !important;
 }
 
 body.site-brand .footer a,

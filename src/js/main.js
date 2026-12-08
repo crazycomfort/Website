@@ -176,14 +176,17 @@ function heroTrustRow(hero) {
 }
 
 function skylineBand() {
-    var img = '<img src="/assets/images/brand/skyline-1600.png" srcset="/assets/images/brand/skyline-1600.webp 1600w, /assets/images/brand/skyline-3200.webp 3200w" sizes="(min-width: 900px) 1080px, 340px" width="3200" height="1534" alt="" decoding="async">';
-    var band = document.createElement('div');
-    band.className = 'park-skyline';
-    band.setAttribute('aria-hidden', 'true');
-    band.innerHTML = '<div class="park-skyline-extend park-skyline-extend-left">' + img + '</div>'
-        + '<div class="park-skyline-core">' + img + '</div>'
-        + '<div class="park-skyline-extend park-skyline-extend-right">' + img + '</div>';
-    return band;
+    var img = document.createElement('img');
+    img.className = 'park-skyline';
+    img.alt = '';
+    img.width = 1600;
+    img.height = 347;
+    img.decoding = 'async';
+    img.src = '/assets/images/brand/skyline-trim-1600.png';
+    img.srcset = '/assets/images/brand/skyline-trim-1600.webp 1600w, /assets/images/brand/skyline-trim-3200.webp 3200w';
+    img.sizes = '100vw';
+    img.setAttribute('aria-hidden', 'true');
+    return img;
 }
 
 function initWrapChrome() {
