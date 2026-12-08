@@ -312,27 +312,71 @@ body.home-park .park-hero::before {
 }
 
 .park-skyline {
+    --sky-w: 300px;
+    --sky-ratio: 2.0856;
+    --sky-h: calc(var(--sky-w) / var(--sky-ratio));
+    --sky-ground: 0.80;
+    --band: 120px;
     position: relative;
     z-index: 1;
-    display: block;
+    display: flex;
+    align-items: stretch;
     width: 100%;
-    height: 104px;
-    margin: 0;
+    height: var(--band);
+    margin: 18px 0 0;
     overflow: hidden;
-    background: #ffffff !important;
+    background: #ffffff;
     pointer-events: none;
-    line-height: 0;
 }
 
+.park-skyline-core,
+.park-skyline-extend {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+}
+
+.park-skyline-core {
+    flex: 0 0 var(--sky-w);
+    width: var(--sky-w);
+    order: 2;
+}
+
+.park-skyline-extend {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.park-skyline-extend-left { order: 1; }
+.park-skyline-extend-right { order: 3; }
+
 .park-skyline img {
+    position: absolute;
     display: block;
-    width: 108%;
+    width: calc(var(--sky-w) * 1.08) !important;
     max-width: none !important;
-    height: 118%;
-    margin-left: -4%;
-    object-fit: cover;
-    object-position: center 58%;
-    opacity: 1;
+    height: calc(var(--sky-h) * 1.08) !important;
+    top: calc(var(--band) - (var(--sky-h) * 1.08 * var(--sky-ground)));
+    left: calc(var(--sky-w) * -0.04);
+    margin: 0;
+    object-fit: fill;
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+}
+
+.park-skyline-extend-left img,
+.park-skyline-extend-right img {
+    transform: scaleX(-1);
+}
+
+.park-skyline-extend-left img {
+    left: auto;
+    right: -28px;
+}
+
+.park-skyline-extend-right img {
+    left: -28px;
 }
 
 body.home-park .park-hero-grid {
@@ -341,7 +385,7 @@ body.home-park .park-hero-grid {
     display: block !important;
     width: min(680px, calc(100% - 32px));
     margin: 0 auto 0 max(16px, calc((100% - 1400px) / 2));
-    padding: 2px 0 6px;
+    padding: 2px 0 0;
 }
 
 .park-sr {
@@ -480,10 +524,19 @@ body.home-park .hero-new .cc-trust {
     -webkit-text-fill-color: #352c56 !important;
 }
 
+.park-van-home,
 .park-van-home img {
-    display: block;
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+    transform: none !important;
+}
+
+.park-van-home img {
+    display: block !important;
     width: min(1040px, 100%);
     height: auto;
+    max-height: none !important;
     margin: 0 auto;
     aspect-ratio: 1600 / 790;
     object-fit: contain;
@@ -1121,11 +1174,14 @@ body.site-brand :focus-visible {
 
 @media (min-width: 900px) {
     .park-skyline {
-        height: 140px;
+        --sky-w: 1000px;
+        --band: 208px;
+        height: var(--band);
+        margin-top: 18px;
     }
 
     .park-hero-mascot img {
-        height: 220px !important;
+        height: 248px !important;
     }
 
     body.home-park .park-hero-grid {
@@ -1138,9 +1194,42 @@ body.site-brand :focus-visible {
     }
 }
 
-@media (min-width: 1200px) {
-    .park-skyline {
-        height: 188px;
+/* A 665px-tall window still has to show the ticket prices. */
+@media (min-width: 900px) and (max-height: 720px) {
+    body.home-park {
+        --header-height: 104px;
+        --total-header-height: calc(104px + var(--top-bar-height));
+    }
+
+    body.home-park .header {
+        height: 104px !important;
+    }
+
+    body.home-park .header .logo-image {
+        height: 96px !important;
+        max-height: 96px !important;
+    }
+
+    body.home-park .park-skyline {
+        --band: 196px;
+        height: 196px;
+        margin-top: 16px;
+    }
+
+    body.home-park .park-badges,
+    body.home-park .lp-rating-row,
+    body.home-park .hero-new-body,
+    body.home-park .hero-new-body p,
+    body.home-park .park-hero-actions {
+        margin-bottom: 2px !important;
+    }
+
+    body.home-park .park-tickets {
+        padding-top: 0 !important;
+    }
+
+    body.home-park .park-ticket-main {
+        padding-top: 0.3rem;
     }
 }
 
@@ -1161,14 +1250,19 @@ body.site-brand :focus-visible {
 
     body.site-brand .header .nav,
     body.lp-light .header .nav {
-        gap: 0.55rem !important;
-        padding-left: 0.75rem !important;
-        padding-right: 0.75rem !important;
+        gap: 0.85rem !important;
+        padding-left: 0.85rem !important;
+        padding-right: 0.85rem !important;
     }
 
     body.site-brand .header .nav-menu,
     body.lp-light .header .nav-menu {
-        gap: 0.45rem !important;
+        gap: 0.95rem !important;
+    }
+
+    body.site-brand .header .nav-menu > li > a,
+    body.lp-light .header .nav-menu > li > a {
+        font-size: 0.92rem !important;
     }
 
     body.site-brand .header .nav-actions,
@@ -1183,7 +1277,10 @@ body.site-brand :focus-visible {
     }
 
     .park-skyline {
-        height: 104px;
+        --sky-w: min(320px, 78vw);
+        --band: 120px;
+        height: var(--band);
+        margin-top: 16px;
     }
 
     body.home-park .park-hero-grid {
