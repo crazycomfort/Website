@@ -223,8 +223,10 @@
             {"@type": "Place", "name": "West Houston"}
           ],
           "openingHoursSpecification": [
-            {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:00"}
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:00", "closes": "19:00"},
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "13:00"}
           ],
+          "contactPoint": {"@type": "ContactPoint", "telephone": "+1-832-403-7466", "contactType": "emergency", "hoursAvailable": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}, "description": "Emergency service. Call anytime, 24/7. Scheduled appointments are Monday through Friday, 7am to 7pm, and Saturday, 8am to 1pm. Sunday is closed for scheduled appointments."},
           "aggregateRating": {
             "@type": "AggregateRating",
             "ratingValue": "4.9",
@@ -367,7 +369,7 @@
               "name": "How much does AC repair cost in Katy TX?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "AC repair costs vary based on the issue. $0 Diagnostic With Approved Repair. The diagnostic is $89 on its own, and that $89 is credited 100% toward an approved repair. We provide upfront pricing before any work begins, and you'll see documented evidence of the problem before approving repairs. In Katy, that includes the calls we see in Cinco Ranch, Firethorne, and the rest of town."
+                "text": "AC repair costs vary based on the issue. $0 Diagnostic With Approved Repair. It is an $89 diagnostic, $0 with an approved repair. We provide upfront pricing before any work begins, and you'll see documented evidence of the problem before approving repairs. In Katy, that includes the calls we see in Cinco Ranch, Firethorne, and the rest of town."
               }
             },
             {
@@ -399,7 +401,7 @@
           "@type": "Offer",
           "@id": "https://crazycomfort.com/#offer-heating-safety-check",
           "name": "$59 Heating Safety Check",
-          "description": "Winter special: safety inspection, heating performance check, and system assessment. If the heat is already out, it is a $0 Diagnostic With Approved Repair. The diagnostic is $89 and is credited 100% toward an approved repair. Cannot be combined with the $50 Off Your First Repair coupon.",
+          "description": "Winter special: safety inspection, heating performance check, and system assessment. If the heat is already out, it is a $0 Diagnostic With Approved Repair. It is an $89 diagnostic, $0 with an approved repair. Cannot be combined with the $50 Off Your First Repair coupon.",
           "category": "HVAC Services",
           "price": "59.00",
           "priceCurrency": "USD",
@@ -849,7 +851,7 @@
                     <details style="background: var(--bg-white); border: 2px solid var(--border-color); border-radius: 12px; margin-bottom: 1rem; overflow: hidden;">
                         <summary style="padding: 1.25rem; cursor: pointer; font-weight: 600; color: var(--text-dark); font-size: 1.05rem;">How much does AC repair cost in Katy TX?</summary>
                         <div style="padding: 0 1.25rem 1.25rem; color: var(--text-muted); line-height: 1.7;">
-                            AC repair costs vary based on the issue. $0 Diagnostic With Approved Repair. The diagnostic is $89 on its own, and that $89 is credited 100% toward an approved repair. We provide upfront, flat-rate pricing before any work begins, and you'll see documented evidence of the problem before approving repairs. No surprises. <a href="/services/ac-repair-katy/" class="cc-text-link">Katy AC repair</a> covers the calls we see in Cinco Ranch, Firethorne, and the rest of town.
+                            AC repair costs vary based on the issue. $0 Diagnostic With Approved Repair. It is an $89 diagnostic, $0 with an approved repair. We provide upfront, flat-rate pricing before any work begins, and you'll see documented evidence of the problem before approving repairs. No surprises. <a href="/services/ac-repair-katy/" class="cc-text-link">Katy AC repair</a> covers the calls we see in Cinco Ranch, Firethorne, and the rest of town.
                         </div>
                     </details>
 
@@ -882,7 +884,7 @@
                 <div id="request-service" class="request-layout" style="scroll-margin-top: calc(var(--total-header-height) + 1rem);">
                     <aside class="request-strip" aria-label="Call or text Crazy Comfort">
                         <a class="request-strip-phone" href="tel:832-403-7466">832-403-7466</a>
-                        <p>Mon–Fri 8am–7pm · Sat 8am–1pm · Call for current availability</p>
+                        <p>Mon–Fri 7am–7pm<br>Sat 8am–1pm<br>Call anytime, 24/7</p>
                         <a href="mailto:ez@crazycomfort.com">ez@crazycomfort.com</a>
                         <p>Katy, Fulshear, and West Houston</p>
                     </aside>
@@ -1037,7 +1039,7 @@
                         </li>
                         <li>
                             <span style="color: var(--primary-color);">🕐</span>
-                            <span>Mon-Fri: 8am-4pm</span>
+                            <span>Mon–Fri 7am–7pm<br>Sat 8am–1pm<br>Call anytime, 24/7</span>
                         </li>
                     </ul>
                 </div>
