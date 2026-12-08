@@ -175,6 +175,17 @@ function heroTrustRow(hero) {
     return null;
 }
 
+function skylineBand() {
+    var img = '<img src="/assets/images/brand/skyline-1600.png" srcset="/assets/images/brand/skyline-1600.webp 1600w, /assets/images/brand/skyline-3200.webp 3200w" sizes="(min-width: 900px) 1080px, 340px" width="3200" height="1534" alt="" decoding="async">';
+    var band = document.createElement('div');
+    band.className = 'park-skyline';
+    band.setAttribute('aria-hidden', 'true');
+    band.innerHTML = '<div class="park-skyline-extend park-skyline-extend-left">' + img + '</div>'
+        + '<div class="park-skyline-core">' + img + '</div>'
+        + '<div class="park-skyline-extend park-skyline-extend-right">' + img + '</div>';
+    return band;
+}
+
 function initWrapChrome() {
     if (!document.body || !document.body.classList.contains('site-brand')) return;
     if (!document.querySelector('link[data-cc-fonts]')) {
@@ -203,15 +214,38 @@ function initWrapChrome() {
             local.replaceWith(trust);
         } else {
             var actions = hero.querySelector('.cta-buttons, .page-contact, .lp-actions');
+            var heading = hero.querySelector('h1, .section-title, .homepage-headline');
             if (actions && actions.parentNode) actions.parentNode.insertBefore(trust, actions.nextSibling);
-            else hero.appendChild(trust);
+            else if (heading && heading.parentNode) heading.parentNode.insertBefore(trust, heading.nextSibling);
+            else (hero.querySelector('.container') || hero).appendChild(trust);
         }
         trust.innerHTML = items.map(function (item) {
             return '<li>' + item.replace(/&/g, '&amp;') + '</li>';
         }).join('');
     }
+    if (!document.body.classList.contains('home-park')) {
+        var bandHost = document.querySelector('main > .homepage-section') || document.querySelector('main > section');
+        if (bandHost && !bandHost.querySelector('.park-skyline') && !document.querySelector('main > .park-skyline')) {
+            var band = skylineBand();
+            var display = window.getComputedStyle(bandHost).display;
+            if (display === 'flex' || display === 'inline-flex' || display === 'grid') {
+                bandHost.parentNode.insertBefore(band, bandHost);
+                bandHost.style.paddingTop = '2rem';
+            } else {
+                bandHost.insertBefore(band, bandHost.firstChild);
+                var pad = window.getComputedStyle(bandHost);
+                var padL = parseFloat(pad.paddingLeft) || 0;
+                var padR = parseFloat(pad.paddingRight) || 0;
+                if (padL || padR) {
+                    band.style.marginLeft = (-padL) + 'px';
+                    band.style.width = 'calc(100% + ' + (padL + padR) + 'px)';
+                }
+            }
+        }
+    }
     var footer = document.querySelector('footer');
     if (!footer) return;
+    if (!footer.querySelector('.park-skyline')) footer.insertBefore(skylineBand(), footer.firstChild);
     var footerSection = footer.querySelector('.footer-section');
     if (footerSection && !footer.querySelector('.footer-brand-logo')) {
         var picture = document.createElement('picture');

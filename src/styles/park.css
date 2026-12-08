@@ -776,8 +776,8 @@ body.home-park .hero-new .cc-trust {
 }
 
 .park-ticket-main > a,
-body.home-park .park-ticket > .park-ticket-main > a.park-call,
-body.home-park .park-ticket > .park-ticket-main > a.park-book {
+:is(body.home-park, .park-tickets) .park-ticket > .park-ticket-main > a.park-call,
+:is(body.home-park, .park-tickets) .park-ticket > .park-ticket-main > a.park-book {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -967,31 +967,50 @@ body.site-brand .footer {
     position: relative;
 }
 
+body.site-brand .footer,
+body.site-brand .footer p,
+body.site-brand .footer a,
+body.site-brand .footer li,
+body.site-brand .footer h3,
+body.site-brand .footer h4,
+body.site-brand .footer span {
+    color: #282c38 !important;
+}
+
 body.site-brand .footer::before {
-    content: "";
-    display: block;
-    height: 120px;
-    margin: 0 auto 1rem;
-    width: min(900px, 100%);
-    background: url("/assets/images/brand/skyline-1600.png") center bottom / 448px auto no-repeat;
-    background-image: image-set(
-        url("/assets/images/brand/skyline-1600.webp") type("image/webp") 1x,
-        url("/assets/images/brand/skyline-3200.webp") type("image/webp") 2x
-    );
-    pointer-events: none;
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    height: 0 !important;
 }
 
 body.site-brand:not(.home-park) main > .homepage-section:first-of-type {
     background-color: #ffffff !important;
-    background-image: url("/assets/images/brand/skyline-1600.png") !important;
-    background-image: image-set(
-        url("/assets/images/brand/skyline-1600.webp") type("image/webp") 1x,
-        url("/assets/images/brand/skyline-3200.webp") type("image/webp") 2x
-    ) !important;
-    background-repeat: no-repeat !important;
-    background-position: center bottom !important;
-    background-size: min(448px, 100%) auto !important;
-    padding-bottom: 4.75rem !important;
+    background-image: none !important;
+}
+
+body.site-brand:not(.home-park) main > .park-skyline,
+body.site-brand:not(.home-park) main > .homepage-section:first-of-type > .park-skyline,
+body.site-brand:not(.home-park) main > section:first-of-type > .park-skyline,
+body.site-brand .footer > .park-skyline {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 12px;
+}
+
+body.site-brand:not(.home-park) main > .park-skyline {
+    margin-top: var(--total-header-height);
+}
+
+body.site-brand:not(.home-park) main > .homepage-section:first-of-type .cc-trust {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    padding-right: 0 !important;
+}
+
+body.site-brand:not(.lp-light) main > .homepage-section.specials-page:first-of-type:not(.hero-new) .cc-trust {
+    justify-content: flex-start !important;
+    width: 100% !important;
 }
 
 .lp-van-cut,
@@ -1101,7 +1120,7 @@ body.site-brand:not(.home-park) main > .homepage-section:first-of-type::after {
     position: absolute;
     left: auto !important;
     right: 0.6rem !important;
-    top: calc(var(--total-header-height) + 5.2rem);
+    top: calc(var(--total-header-height) + 228px);
     width: 82px;
     height: 114px;
     background: url("/assets/images/brand/mascot-left.webp") right bottom / contain no-repeat;
@@ -1119,7 +1138,7 @@ body.home-park .park-tickets .park-display {
     line-height: 1.1;
 }
 
-body.home-park .park-ticket-row {
+:is(body.home-park, .park-tickets) .park-ticket-row {
     margin-top: 0;
 }
 
@@ -1236,7 +1255,7 @@ body.site-brand :focus-visible {
         padding-top: 0 !important;
     }
 
-    body.home-park .park-ticket-main {
+    :is(body.home-park, .park-tickets) .park-ticket-main {
         padding-top: 0.3rem;
     }
 }
@@ -1361,6 +1380,12 @@ body.site-brand :focus-visible {
     body.site-brand:not(.home-park) main > .homepage-section:first-of-type::after {
         display: none;
     }
+
+    body.site-brand main > .homepage-section:first-of-type h1,
+    body.site-brand main > .homepage-section:first-of-type .section-title {
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+    }
 }
 
 @media (max-width: 900px) {
@@ -1479,8 +1504,8 @@ body.site-brand a[href^="tel:"][style*="#0a0a0a"] {
     font-weight: 700 !important;
 }
 
-body.home-park .park-ticket > .park-ticket-main > a.park-call,
-body.home-park .park-ticket > .park-ticket-main > a.park-book {
+:is(body.home-park, .park-tickets) .park-ticket > .park-ticket-main > a.park-call,
+:is(body.home-park, .park-tickets) .park-ticket > .park-ticket-main > a.park-book {
     display: flex !important;
     box-sizing: border-box !important;
     position: static !important;
@@ -1636,35 +1661,35 @@ body.site-brand [style*="outline"][style*="#c3d833"] {
 .park-ticket-lime:is(:hover, :focus-within, .is-lit)::before { background: var(--cc-lime-ui); }
 .park-ticket-pink:is(:hover, :focus-within, .is-lit)::before { background: #ed326e; }
 
-body.home-park .park-ticket-blue:is(:hover, :focus-within, .is-lit) > .park-ticket-main > a {
+:is(body.home-park, .park-tickets) .park-ticket-blue:is(:hover, :focus-within, .is-lit) > .park-ticket-main > a {
     background: #008ec4 !important;
     border-color: #008ec4 !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
 }
 
-body.home-park .park-ticket-lime:is(:hover, :focus-within, .is-lit) > .park-ticket-main > a {
+:is(body.home-park, .park-tickets) .park-ticket-lime:is(:hover, :focus-within, .is-lit) > .park-ticket-main > a {
     background: var(--cc-lime-ui) !important;
     border-color: #352c56 !important;
     color: #352c56 !important;
     -webkit-text-fill-color: #352c56 !important;
 }
 
-body.home-park .park-ticket-pink:is(:hover, :focus-within, .is-lit) > .park-ticket-main > a {
+:is(body.home-park, .park-tickets) .park-ticket-pink:is(:hover, :focus-within, .is-lit) > .park-ticket-main > a {
     background: #ed326e !important;
     border-color: #ed326e !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
 }
 
-body.home-park .park-ticket-main p,
-body.home-park .park-ticket-main h3,
-body.home-park .park-ticket-kicker,
-body.home-park .park-ticket-price {
+:is(body.home-park, .park-tickets) .park-ticket-main p,
+:is(body.home-park, .park-tickets) .park-ticket-main h3,
+:is(body.home-park, .park-tickets) .park-ticket-kicker,
+:is(body.home-park, .park-tickets) .park-ticket-price {
     text-align: center !important;
 }
 
-body.home-park .park-ticket:not(:hover):not(:focus-within):not(.is-lit) > .park-ticket-main > a {
+:is(body.home-park, .park-tickets) .park-ticket:not(:hover):not(:focus-within):not(.is-lit) > .park-ticket-main > a {
     background: #ffffff !important;
     background-color: #ffffff !important;
     background-image: none !important;
