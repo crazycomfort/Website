@@ -33,10 +33,10 @@ body {
 
 :root {
     /* Brand Colors */
-    --primary-color: #c6ff00;
-    --primary-dark: #a8d900;
+    --primary-color: #c3d833;
+    --primary-dark: #c3d833;
     --primary-light: #d4ff4d;
-    --secondary-color: #FF2D6D;
+    --secondary-color: #ed326e;
     --secondary-dark: #e0245e;
     --secondary-light: #ff5c8a;
     
@@ -171,7 +171,7 @@ body {
 }
 
 .top-bar-badge {
-    background: #FF2D6D;
+    background: #ed326e;
     color: #ffffff;
     padding: 0.6rem 1.5rem;
     border-radius: 0;
@@ -354,7 +354,7 @@ body.hero-transparent-header .header:not(.is-scrolled) {
     }
     
     .dropdown-menu a:hover {
-        color: #FF2D6D !important;
+        color: #ed326e !important;
         background: rgba(254, 154, 69, 0.1) !important;
     }
     
@@ -542,7 +542,7 @@ body.hero-transparent-header .header:not(.is-scrolled) .logo-tagline {
     z-index: 9999;
     list-style: none;
     transform: translateX(-50%) translateY(-15px);
-    border: 2px solid #c6ff00;
+    border: 2px solid #c3d833;
 }
 
 .has-dropdown:hover .dropdown-menu,
@@ -561,7 +561,7 @@ body.hero-transparent-header .header:not(.is-scrolled) .logo-tagline {
     transform: translateX(-50%);
     border-left: 12px solid transparent;
     border-right: 12px solid transparent;
-    border-bottom: 12px solid #c6ff00;
+    border-bottom: 12px solid #c3d833;
 }
 
 .dropdown-menu::after {
@@ -614,7 +614,7 @@ body.hero-transparent-header .header:not(.is-scrolled) .logo-tagline {
 }
 
 .dropdown-menu a:hover {
-    background: linear-gradient(135deg, #c6ff00, #a8d900);
+    background: linear-gradient(135deg, #c3d833, #c3d833);
     color: #0a0a0a !important;
     transform: translateX(4px);
 }
@@ -679,7 +679,7 @@ body.hero-transparent-header .header:not(.is-scrolled) .logo-tagline {
 
 /* Comfort To All CTA in nav - Desktop */
 .nav-menu .nav-cta a {
-    color: #FF2D6D !important;
+    color: #ed326e !important;
     font-weight: 700;
 }
 
@@ -1181,7 +1181,7 @@ body.hero-transparent-header .header:not(.is-scrolled) .logo-tagline {
 }
 
 .page-contact-call {
-    background: #c6ff00;
+    background: #c3d833;
     color: #0a0a0a;
 }
 
@@ -1191,18 +1191,18 @@ body.hero-transparent-header .header:not(.is-scrolled) .logo-tagline {
 
 .page-contact-book {
     background: transparent;
-    color: #c6ff00;
+    color: #c3d833;
     border: 1.5px solid rgba(198, 255, 0, 0.75);
 }
 
 .page-contact-book:hover {
-    background: #c6ff00;
+    background: #c3d833;
     color: #0a0a0a;
 }
 
 .page-contact--on-light .page-contact-call {
     background: #0a0a0a;
-    color: #c6ff00;
+    color: #c3d833;
 }
 
 .page-contact--on-light .page-contact-call:hover {
@@ -1216,7 +1216,7 @@ body.hero-transparent-header .header:not(.is-scrolled) .logo-tagline {
 
 .page-contact--on-light .page-contact-book:hover {
     background: #0a0a0a;
-    color: #c6ff00;
+    color: #c3d833;
 }
 
 .cta-phone {
@@ -1523,7 +1523,7 @@ body.hero-transparent-header .header:not(.is-scrolled) .logo-tagline {
 
 .woman-owned-badge {
     display: inline-block;
-    background: linear-gradient(135deg, #FF2D6D 0%, #e0245e 100%);
+    background: linear-gradient(135deg, #ed326e 0%, #e0245e 100%);
     color: #ffffff;
     padding: 0.75rem 2rem;
     border-radius: 50px;
@@ -6415,7 +6415,7 @@ html:not([data-theme="dark"]) .install-showcase-item:hover {
     .header.is-scrolled .menu-toggle span,
     [data-theme="dark"] .menu-toggle span,
     [data-theme="dark"] .header .menu-toggle span {
-        background: #FF2D6D !important;
+        background: #ed326e !important;
     }
 
     .menu-toggle {
@@ -6510,7 +6510,7 @@ html:not([data-theme="dark"]) .install-showcase-item:hover {
         overflow-y: auto;
         width: 100%;
         list-style: none;
-        border-top: 3px solid #FF2D6D;
+        border-top: 3px solid #ed326e;
     }
     
     /* Soft edge on the mobile menu */
@@ -6558,7 +6558,7 @@ html:not([data-theme="dark"]) .install-showcase-item:hover {
         visibility: visible !important;
         opacity: 1 !important;
         margin-top: 0.5rem !important;
-        border-top: 3px solid #FF2D6D !important;
+        border-top: 3px solid #ed326e !important;
         border-bottom: none !important;
         background: rgba(254, 154, 69, 0.25) !important;
         width: 100% !important;
@@ -6570,7 +6570,7 @@ html:not([data-theme="dark"]) .install-showcase-item:hover {
         display: block !important;
         visibility: visible !important;
         opacity: 1 !important;
-        color: #FF2D6D !important;
+        color: #ed326e !important;
         font-size: 1.1rem !important;
         font-weight: 700 !important;
         padding: 0.85rem 1.5rem !important;
@@ -6610,7 +6610,7 @@ html:not([data-theme="dark"]) .install-showcase-item:hover {
     [data-theme="dark"] .nav-menu a:hover,
     [data-theme="dark"] .nav-menu a:active {
         background: rgba(198, 255, 0, 0.15) !important;
-        color: #c6ff00 !important;
+        color: #c3d833 !important;
     }
 
     /* Lock body scroll when menu is open */
@@ -6627,7 +6627,7 @@ html:not([data-theme="dark"]) .install-showcase-item:hover {
     
     /* Orange X when menu is open */
     body.menu-open .menu-toggle span {
-        background: #FF2D6D !important;
+        background: #ed326e !important;
     }
 
     .hero-title {
@@ -7047,7 +7047,7 @@ html:not([data-theme="dark"]) .install-showcase-item:hover {
     
     /* Ensure Comfort To All is visible in footer on mobile */
     .footer-links a[href="/comfort-to-all"] {
-        color: #FF2D6D !important;
+        color: #ed326e !important;
         font-weight: 700 !important;
         display: inline-block !important;
     }
@@ -7699,7 +7699,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .blog-card:hover h4 {
-    color: #c6ff00 !important;
+    color: #c3d833 !important;
 }
 
 .request-layout {
@@ -7729,7 +7729,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .request-strip-phone {
-    color: #c6ff00;
+    color: #c3d833;
     font-size: 1.35rem;
     font-weight: 800;
     letter-spacing: -0.03em;
@@ -7754,7 +7754,7 @@ input::placeholder, textarea::placeholder {
 
 .request-kicker {
     margin: 0;
-    color: #c6ff00;
+    color: #c3d833;
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -7772,7 +7772,7 @@ input::placeholder, textarea::placeholder {
 .request-phone {
     display: inline-block;
     margin: 0.15rem 0 0.9rem;
-    color: #c6ff00;
+    color: #c3d833;
     font-size: 1.85rem;
     font-weight: 800;
     letter-spacing: -0.03em;
@@ -7809,12 +7809,12 @@ input::placeholder, textarea::placeholder {
 }
 
 .request-meta a {
-    color: #c6ff00;
+    color: #c3d833;
     font-weight: 650;
 }
 
 .request-card-head {
-    background: #c6ff00;
+    background: #c3d833;
     padding: 1.1rem 1.35rem;
 }
 
@@ -7907,9 +7907,9 @@ input::placeholder, textarea::placeholder {
 .request-form input:focus,
 .request-form select:focus,
 .request-form textarea:focus {
-    outline: 2px solid #c6ff00;
+    outline: 2px solid #c3d833;
     outline-offset: 2px;
-    border-color: #c6ff00;
+    border-color: #c3d833;
     box-shadow: none;
     transform: none;
 }
@@ -7957,7 +7957,7 @@ input::placeholder, textarea::placeholder {
     min-height: 1.15rem;
     margin-top: 0.15rem;
     padding: 0;
-    accent-color: #c6ff00;
+    accent-color: #c3d833;
     flex-shrink: 0;
 }
 
@@ -7975,7 +7975,7 @@ input::placeholder, textarea::placeholder {
 
 .request-consent-copy a,
 .request-consent-note a {
-    color: #c6ff00;
+    color: #c3d833;
     font-weight: 700;
     white-space: nowrap;
 }
@@ -7993,7 +7993,7 @@ input::placeholder, textarea::placeholder {
     min-height: 48px;
     border: 0;
     border-radius: 10px;
-    background: #c6ff00;
+    background: #c3d833;
     color: #0a0a0a;
     font: inherit;
     font-size: 1.05rem;
@@ -8025,7 +8025,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .request-legal a {
-    color: #c6ff00;
+    color: #c3d833;
     font-weight: 650;
 }
 
@@ -8047,7 +8047,7 @@ input::placeholder, textarea::placeholder {
 .request-faq .faq-item:hover,
 .request-faq .faq-item.active {
     background: #141414;
-    border-color: #c6ff00;
+    border-color: #c3d833;
     box-shadow: none;
     transform: none;
 }
@@ -8070,7 +8070,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .request-faq .faq-answer a {
-    color: #c6ff00;
+    color: #c3d833;
 }
 
 @media (max-width: 1040px) {
@@ -8214,7 +8214,7 @@ input::placeholder, textarea::placeholder {
 
 .lp-reviews a,
 .lp-text-link a {
-    color: #c6ff00;
+    color: #c3d833;
     font-weight: 800;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -8267,7 +8267,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .lp-request .request-disclaimer a {
-    color: #c6ff00;
+    color: #c3d833;
 }
 
 .repair-success {
@@ -8277,13 +8277,13 @@ input::placeholder, textarea::placeholder {
 
 .repair-success h2 {
     margin: 0 0 0.75rem;
-    color: #c6ff00;
+    color: #c3d833;
     font-size: 1.6rem;
     line-height: 1.2;
 }
 
 .repair-success h2:focus {
-    outline: 2px solid #c6ff00;
+    outline: 2px solid #c3d833;
     outline-offset: 4px;
 }
 
@@ -8298,7 +8298,7 @@ input::placeholder, textarea::placeholder {
 }
 
 .repair-success a {
-    color: #c6ff00;
+    color: #c3d833;
     font-weight: 800;
 }
 
@@ -8347,7 +8347,7 @@ input::placeholder, textarea::placeholder {
 
     .book-bar-call,
     .book-bar-call:hover {
-        background: #FF2D6D;
+        background: #ed326e;
         color: #ffffff !important;
         font-weight: 800;
         font-size: 19px;
@@ -8356,7 +8356,7 @@ input::placeholder, textarea::placeholder {
 
     .book-bar-book,
     .book-bar-book:hover {
-        background: #c6ff00;
+        background: #c3d833;
         color: #1f1a2e !important;
         font-weight: 800;
     }
@@ -8368,7 +8368,7 @@ input::placeholder, textarea::placeholder {
 }
 
 /* Light landing pages only. Other site pages stay on the dark theme.
-   Brand pink is the van-wrap hot pink #FF2D6D. Buttons on it use white
+   Brand pink is the van-wrap hot pink #ed326e. Buttons on it use white
    at weight 800 and 19px so the large-text contrast bar (3:1) applies. */
 body.lp-light {
     background: #ffffff;
@@ -8383,7 +8383,7 @@ body.lp-light .header {
 body.lp-light .top-contact-bar,
 body.lp-light .top-bar-phone,
 body.lp-light .top-bar-phone:hover {
-    background: #c6ff00;
+    background: #c3d833;
     color: #0a0a0a !important;
 }
 
@@ -8448,7 +8448,7 @@ body.lp-light .cc-rating:hover {
     margin: 0 auto;
     padding: 0.4rem 0.85rem;
     border-radius: 999px;
-    background: #c6ff00;
+    background: #c3d833;
     color: #0a0a0a !important;
     font-size: 0.95rem;
     font-weight: 800;
@@ -8475,9 +8475,9 @@ body.lp-light .book-bar-book,
 body.lp-light .book-bar-book:hover,
 body.lp-light .request-submit,
 body.lp-light .request-submit:hover {
-    background: #c6ff00;
+    background: #c3d833;
     color: #1f1a2e !important;
-    border-color: #c6ff00;
+    border-color: #c3d833;
     font-weight: 800;
 }
 
@@ -8485,9 +8485,9 @@ body.lp-light .page-contact-book,
 body.lp-light .page-contact-book:hover,
 body.lp-light .book-bar-call,
 body.lp-light .book-bar-call:hover {
-    background: #FF2D6D;
+    background: #ed326e;
     color: #ffffff !important;
-    border-color: #FF2D6D;
+    border-color: #ed326e;
     font-weight: 800;
     font-size: 19px;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
@@ -8511,7 +8511,7 @@ body.lp-light .request-card {
 }
 
 body.lp-light .request-card-head {
-    background: #c6ff00;
+    background: #c3d833;
 }
 
 body.lp-light .request-card-head h2,
@@ -8540,7 +8540,7 @@ body.lp-light .request-form textarea {
 body.lp-light .request-form input:focus,
 body.lp-light .request-form textarea:focus {
     border-color: #0a0a0a;
-    outline: 2px solid #c6ff00;
+    outline: 2px solid #c3d833;
 }
 
 body.lp-light .lp-consent {
@@ -8632,7 +8632,7 @@ body.lp-light h2,
 .cc-hot {
     display: inline-block;
     padding-bottom: 0.16em;
-    background-image: linear-gradient(#FF2D6D, #FF2D6D);
+    background-image: linear-gradient(#ed326e, #ed326e);
     background-repeat: no-repeat;
     background-size: 100% 0.1em;
     background-position: 0 100%;
@@ -8660,7 +8660,7 @@ body.lp-light .lp-hero::after {
     right: 0;
     bottom: 0;
     height: 18px;
-    background: #FF2D6D;
+    background: #ed326e;
     clip-path: polygon(0 55%, 100% 0, 100% 100%, 0 100%);
     pointer-events: none;
 }
@@ -8783,7 +8783,7 @@ body.lp-light .logo-image {
     min-height: 52px;
     padding: 0.85rem 1.25rem !important;
     border-radius: 999px !important;
-    background: #c6ff00 !important;
+    background: #c3d833 !important;
     color: #0a0a0a !important;
     border: 0 !important;
     font-weight: 800 !important;
@@ -8845,7 +8845,7 @@ body.lp-light .logo-image {
 }
 
 .hc-hero .hc-price {
-    background: #FF2D6D;
+    background: #ed326e;
     color: #ffffff;
     font-weight: 800;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
@@ -8859,7 +8859,7 @@ body.lp-light .logo-image {
 .book-bar-book:hover,
 .nav-book,
 .nav-book:hover {
-    background: #c6ff00 !important;
+    background: #c3d833 !important;
     color: #1f1a2e !important;
     border-color: #1f1a2e !important;
     font-weight: 800 !important;
@@ -8873,8 +8873,8 @@ body.lp-light .logo-image {
 .book-bar-call:hover,
 .heating-check-promo-call,
 .heating-check-promo-call:hover {
-    background: #FF2D6D !important;
-    border-color: #FF2D6D !important;
+    background: #ed326e !important;
+    border-color: #ed326e !important;
     color: #ffffff !important;
     font-weight: 800 !important;
     font-size: 19px !important;
@@ -8883,14 +8883,14 @@ body.lp-light .logo-image {
 
 .hc-price,
 .heating-check-promo-price {
-    background: #FF2D6D !important;
+    background: #ed326e !important;
     color: #ffffff !important;
     font-weight: 800 !important;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .heating-check-promo-kicker span {
-    background: #FF2D6D !important;
+    background: #ed326e !important;
     color: #ffffff !important;
     font-size: 15px !important;
     font-weight: 800 !important;
