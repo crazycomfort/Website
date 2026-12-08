@@ -33,7 +33,7 @@ function review(overrides) {
 
 const place = {
   rating: 4.94,
-  userRatingCount: 22,
+  userRatingCount: 28,
   reviews: [
     review({
       rating: 1,
@@ -98,7 +98,7 @@ const place = {
 const payload = buildReviewPayload(place, new Date("2026-12-03T20:00:00.000Z"));
 assert.equal(payload.ok, true);
 assert.equal(payload.rating, 4.9);
-assert.equal(payload.reviewCount, 22);
+assert.equal(payload.reviewCount, 28);
 assert.equal(payload.updatedAt, "2026-12-03T20:00:00.000Z");
 assert.deepEqual(
   payload.reviews.map((item) => item.author),
@@ -119,7 +119,7 @@ assert.equal(JSON.stringify(payload).includes("Three stars"), false);
 assert.equal(JSON.stringify(payload).includes("Three point nine"), false);
 assert.equal(JSON.stringify(payload).includes("javascript:"), false);
 assert.equal(buildReviewPayload({ rating: 4.9 }), null);
-assert.equal(buildReviewPayload({ rating: 0, userRatingCount: 22, reviews: [] }), null);
+assert.equal(buildReviewPayload({ rating: 0, userRatingCount: 28, reviews: [] }), null);
 
 const previousKey = process.env.GOOGLE_PLACES_API_KEY;
 const previousFetch = globalThis.fetch;
@@ -197,17 +197,17 @@ const outfile = path.join(mkdtempSync(path.join(tmpdir(), "cc-reviews-")), "goog
 writeFileSync(outfile, built.outputFiles[0].text);
 const client = await import(pathToFileURL(outfile).href);
 
-assert.equal(client.rewriteReviewCopy(" 4.9 · 22 Google reviews", "4.8", "30"), " 4.8 · 30 Google reviews");
+assert.equal(client.rewriteReviewCopy(" 4.9 · 28 Google reviews", "4.8", "30"), " 4.8 · 30 Google reviews");
 assert.equal(
-  client.rewriteReviewCopy("4.9 out of 5 · 22 Google reviews", "4.8", "30"),
+  client.rewriteReviewCopy("4.9 out of 5 · 28 Google reviews", "4.8", "30"),
   "4.8 out of 5 · 30 Google reviews"
 );
-assert.equal(client.rewriteReviewCopy("22 Google reviews", "4.8", "30"), "30 Google reviews");
+assert.equal(client.rewriteReviewCopy("28 Google reviews", "4.8", "30"), "30 Google reviews");
 assert.equal(client.rewriteReviewCopy("5 out of 5", "4.8", "30"), "5 out of 5");
-assert.equal(client.isUsableSnapshot({ ok: true, rating: "4.9", reviewCount: "22" }), true);
-assert.equal(client.isUsableSnapshot({ ok: false, rating: 4.9, reviewCount: 22 }), false);
+assert.equal(client.isUsableSnapshot({ ok: true, rating: "4.9", reviewCount: "28" }), true);
+assert.equal(client.isUsableSnapshot({ ok: false, rating: 4.9, reviewCount: 28 }), false);
 assert.equal(client.isUsableSnapshot({ ok: true, rating: 4.9, reviewCount: 0 }), false);
-assert.equal(client.isUsableSnapshot({ ok: true, rating: 0, reviewCount: 22 }), false);
+assert.equal(client.isUsableSnapshot({ ok: true, rating: 0, reviewCount: 28 }), false);
 assert.equal(
   client.reviewKey("Jack Philley", JACK_QUOTE),
   client.reviewKey("  jack   philley ", JACK_QUOTE.replace("Excellent", "Excellent"))
@@ -258,23 +258,23 @@ const { document } = parseHTML(`<!DOCTYPE html><html><head>
     "@context": "https://schema.org",
     "@graph": [{
       "@type": "LocalBusiness",
-      "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "22", "ratingCount": "22"}
+      "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "28", "ratingCount": "28"}
     }]
   }</script>
 </head><body>
-  <a class="cc-rating" data-google-rating data-google-review-count href="/reviews"><span class="cc-stars">★</span> 4.9 · 22 Google reviews</a>
+  <a class="cc-rating" data-google-rating data-google-review-count href="/reviews"><span class="cc-stars">★</span> 4.9 · 28 Google reviews</a>
   <section>
     <div>
       <span data-google-rating>4.9</span>
       <div>
         <div class="cc-stars" aria-label="4.9 out of 5 stars">★★★★★</div>
-        <p>4.9 out of 5 · 22 Google reviews</p>
+        <p>4.9 out of 5 · 28 Google reviews</p>
       </div>
     </div>
   </section>
   <div>
     <p>4.9</p>
-    <p><a href="/reviews">22 Google reviews</a></p>
+    <p><a href="/reviews">28 Google reviews</a></p>
   </div>
   <div class="cc-stars" aria-label="5 out of 5 stars">★★★★★</div>
   <div data-google-review-grid>
