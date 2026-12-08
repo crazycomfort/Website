@@ -1830,12 +1830,14 @@ html.cc-revealed .cc-reveal-target {
 /* Homepage subline: dark, readable, and large enough to scan under the headline. */
 body.home-park .hero-new .hero-new-body,
 body.home-park .hero-new .hero-new-body p {
-    max-width: 40rem !important;
+    max-width: none !important;
     font-size: 1.28rem !important;
     font-weight: 700 !important;
     line-height: 1.3 !important;
     color: #141414 !important;
     -webkit-text-fill-color: #141414 !important;
+    hyphens: none !important;
+    overflow-wrap: normal !important;
 }
 
 /* First screen: tighten the hero and shorten the skyline band without
@@ -1958,7 +1960,8 @@ body.site-brand main > section.park-proof {
     }
 }
 
-/* The fixed Call / Request Service bar must not sit on the $0 ticket. */
+/* Phones keep the full skyline and a whole mascot. Tickets start below the band.
+   The shorter skyline is desktop only. The subline stays smaller than the headline. */
 @media (max-width: 768px) {
     body.home-park .park-badges {
         margin-top: 6px !important;
@@ -1966,25 +1969,39 @@ body.site-brand main > section.park-proof {
     }
 
     body.home-park .hero-new .hero-new-body,
-    body.home-park .hero-new .hero-new-body p,
+    body.home-park .hero-new .hero-new-body p {
+        margin-bottom: 6px !important;
+        font-size: 1.05rem !important;
+        font-weight: 500 !important;
+        line-height: 1.4 !important;
+        color: #141414 !important;
+        -webkit-text-fill-color: #141414 !important;
+    }
+
     body.home-park .park-hero-actions,
     body.home-park .hero-new .cc-trust {
         margin-bottom: 6px !important;
     }
 
     body.home-park .park-skyline-wrap {
-        margin-top: 0;
+        margin-top: 6px;
+    }
+
+    body.home-park img.park-skyline {
+        height: auto !important;
+        object-fit: fill !important;
+        object-position: center !important;
     }
 
     body.home-park .park-tickets {
-        margin-top: -44px !important;
-        padding-top: 0.2rem !important;
+        margin-top: 0 !important;
+        padding-top: 0.85rem !important;
         padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important;
     }
 
     body.home-park .park-ticket-main {
-        padding-top: 0.45rem !important;
-        gap: 0.1rem !important;
+        padding-top: 1.1rem !important;
+        gap: 0.2rem !important;
     }
 
     body.home-park .park-ticket .park-ticket-price,
