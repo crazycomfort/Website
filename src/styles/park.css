@@ -153,6 +153,62 @@ body.site-brand .top-bar-divider {
 body.site-brand .top-bar-phone,
 body.site-brand .top-bar-phone:hover {
     background: transparent !important;
+    white-space: nowrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Small 24/7 tag beside the phone. Stays inside the lime bar and does not grow it. */
+body.site-brand .top-bar-emergency {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0.02rem 0.38rem;
+    border: 1px solid #352c56;
+    border-radius: 999px;
+    background: transparent;
+    color: #352c56 !important;
+    -webkit-text-fill-color: #352c56 !important;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.15;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+body.site-brand .top-bar-emergency-short {
+    display: none;
+}
+
+/* On a narrow phone the full label crowds the rating off the bar. */
+@media (max-width: 414px) {
+    body.site-brand .top-bar-emergency {
+        padding: 0 0.28rem;
+        font-size: 0.62rem;
+    }
+
+    body.site-brand .top-bar-emergency-full {
+        display: none;
+    }
+
+    body.site-brand .top-bar-emergency-short {
+        display: inline;
+    }
+}
+
+/* The review chip is already wide. Tighten only the new tag's gap so both stay on the bar. */
+@media (max-width: 375px) {
+    body.site-brand .top-bar-phone {
+        letter-spacing: 0;
+        gap: 0.15rem;
+    }
+
+    body.site-brand .top-contact-bar .cc-rating {
+        padding-left: 0.28rem !important;
+        padding-right: 0.28rem !important;
+    }
 }
 
 body.site-brand .header,
