@@ -2066,15 +2066,11 @@ body.site-brand main > section.park-proof {
     }
 }
 
-/* The license chip is a phone-only badge; desktop keeps it in the trust row. */
-.park-badge-license {
-    display: none !important;
-}
-
-/* Phone hero v2 (Dec 9, 2026). Phones and small tablets only; desktop untouched.
-   Full-width copy, one-row badges, a big tap-to-call, Book Online beside
-   Request Service, a compact trust row, and a smaller mascot that rides the
-   skyline so the first offer ticket starts on the first screen. */
+/* Phone hero v2. Phones and small tablets only; desktop (900px and up) is untouched.
+   Woman-Owned and the Google rating stay on one row. The family badge, license
+   chip, and check-mark trust lines are desktop-only. The mascot is larger and
+   still rides the skyline, with room above the band so the hat stays clear of
+   the buttons. */
 @media (max-width: 899px) {
     body.home-park .park-hero-grid {
         width: min(600px, calc(100% - 28px)) !important;
@@ -2083,8 +2079,13 @@ body.site-brand main > section.park-proof {
     }
 
     body.home-park .park-badges {
+        flex-wrap: nowrap !important;
         gap: 6px !important;
         margin: 10px 0 8px !important;
+    }
+
+    body.home-park .park-badges .park-badge-lime {
+        display: none !important;
     }
 
     body.home-park .park-badge,
@@ -2184,44 +2185,28 @@ body.site-brand main > section.park-proof {
     }
 
     body.home-park .hero-new .cc-trust {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
-        align-self: stretch !important;
-        gap: 2px 10px !important;
-        margin: 0 0 4px !important;
-        padding: 0 !important;
-        max-width: 560px;
-    }
-
-    body.home-park .park-badges .park-badge-license {
-        display: inline-flex !important;
-        background: #ffffff;
-        color: #352c56;
-        border-color: #352c56;
-    }
-
-    body.home-park .hero-new .cc-trust li:nth-child(4) {
         display: none !important;
     }
 
-    body.home-park .hero-new .cc-trust li {
-        font-size: 0.84rem !important;
-        line-height: 1.35 !important;
-        white-space: nowrap;
+    body.home-park .park-hero,
+    body.home-park .park-skyline-wrap {
+        overflow: visible !important;
     }
 
+    /* Room for the part of the mascot that stands above the skyline band.
+       48vw is about 187px at 390px wide, clamped between 162px and 206px. */
     body.home-park .park-skyline-wrap {
-        margin-top: 0 !important;
+        margin-top: max(0px, calc(clamp(162px, 48vw, 206px) - 21.6875vw - 2px)) !important;
     }
 
     body.home-park .park-hero-mascot {
-        right: 4px !important;
-        bottom: 2px !important;
+        right: 2px !important;
+        bottom: 0 !important;
+        z-index: 4;
     }
 
     body.home-park .park-hero-mascot img {
-        height: 120px !important;
+        height: clamp(162px, 48vw, 206px) !important;
     }
 
     body.home-park .park-tickets {
@@ -2232,8 +2217,8 @@ body.site-brand main > section.park-proof {
 @media (max-width: 359px) {
     body.home-park .park-badge,
     body.home-park .park-badges .cc-rating {
-        font-size: 0.74rem !important;
-        padding: 0.1rem 0.5rem !important;
+        font-size: 0.72rem !important;
+        padding: 0.1rem 0.42rem !important;
     }
 
     body.home-park .hero-new .park-hero-actions > a {
@@ -2242,21 +2227,6 @@ body.site-brand main > section.park-proof {
 
     body.home-park .hero-new .park-hero-actions > a.park-call {
         font-size: 1.15rem !important;
-    }
-
-    body.home-park .hero-new .cc-trust li {
-        font-size: 0.78rem !important;
-    }
-
-    body.home-park .park-hero-mascot img {
-        height: 104px !important;
-    }
-}
-
-/* Small tablets: the art band is taller, so the mascot can be a little bigger. */
-@media (min-width: 600px) and (max-width: 899px) {
-    body.home-park .park-hero-mascot img {
-        height: 170px !important;
     }
 }
 
