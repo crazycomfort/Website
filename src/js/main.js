@@ -111,6 +111,20 @@ function initBookBarClearance() {
     watch();
 }
 
+// Homepage phones: keep the bottom bar tucked away while the hero buttons are on screen.
+function initHeroBookBar() {
+    if (!document.body.classList.contains('home-park')) return;
+    var bar = document.querySelector('.book-bar');
+    var actions = document.querySelector('.park-hero .park-hero-actions');
+    if (!bar || !actions || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            bar.classList.toggle('book-bar--hero', entry.isIntersecting);
+        });
+    }, { threshold: 0 });
+    io.observe(actions);
+}
+
 const HCP_BOOKING_URL = 'https://book.housecallpro.com/book/CrazyComfort/f81d5ca01b9c4621a3a4f261954ac6ac?v2=true';
 
 function ensureBookBar() {
@@ -119,6 +133,7 @@ function ensureBookBar() {
     if (!bar) {
         bar = document.createElement('nav');
         bar.className = 'book-bar';
+        if (document.body.classList.contains('home-park') && window.scrollY < 200) bar.classList.add('book-bar--hero');
         document.body.appendChild(bar);
     }
     bar.setAttribute('aria-label', 'Call or request service');
@@ -183,7 +198,7 @@ function skylineBand() {
     img.height = 347;
     img.decoding = 'async';
     img.src = '/assets/images/brand/skyline-trim-1600.png';
-    img.srcset = '/assets/images/brand/skyline-trim-1600.webp 1600w, /assets/images/brand/skyline-trim-3200.webp 3200w';
+    img.srcset = '/assets/images/brand/skyline-trim-800.webp 800w, /assets/images/brand/skyline-trim-1600.webp 1600w, /assets/images/brand/skyline-trim-3200.webp 3200w';
     img.sizes = '100vw';
     img.setAttribute('aria-hidden', 'true');
     return img;
@@ -338,6 +353,7 @@ function initSiteChrome() {
     ensureHeaderPhone();
     ensureRequestService();
     initBookBarClearance();
+    initHeroBookBar();
     initSectionFolds();
     initWrapChrome();
 }
