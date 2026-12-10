@@ -2111,8 +2111,8 @@ body.site-brand main > section.park-proof {
     body.home-park .hero-new .hero-new-body p {
         margin: 0 0 12px !important;
         font-family: var(--park-display) !important;
-        font-size: 1.22rem !important;
-        font-weight: 600 !important;
+        font-size: 1.2rem !important;
+        font-weight: 700 !important;
         line-height: 1.22 !important;
         letter-spacing: 0 !important;
         color: #141414 !important;
@@ -2271,5 +2271,42 @@ body.site-brand main > section.park-proof {
         transform: translateY(110%);
         opacity: 0;
         pointer-events: none;
+    }
+}
+
+/* Phones: Indoor Air Quality and Commercial match the four service tiles above
+   (copy on the left, lime icon column on the right) instead of a lime strip on top. */
+@media (max-width: 899px) {
+    body.home-park a.svc-mini {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 76px !important;
+        grid-template-areas: "copy art";
+        align-items: stretch !important;
+        gap: 0 !important;
+        padding: 0 !important;
+        overflow: hidden;
+    }
+
+    body.home-park a.svc-mini .svc-copy {
+        grid-area: copy;
+        padding: 0.8rem 0.75rem 0.85rem 0.95rem !important;
+        gap: 0.18rem !important;
+    }
+
+    body.home-park a.svc-mini .svc-art {
+        grid-area: art;
+        display: grid !important;
+        place-items: center !important;
+        align-self: stretch !important;
+        justify-content: center !important;
+        border-radius: 0 16px 16px 0;
+    }
+
+    body.home-park a.svc-mini .svc-name {
+        font-size: 1.4rem !important;
+    }
+
+    body.home-park a.svc-mini .svc-blurb {
+        font-size: 0.92rem !important;
     }
 }
