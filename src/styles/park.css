@@ -2193,10 +2193,19 @@ body.site-brand main > section.park-proof {
         overflow: visible !important;
     }
 
-    /* Room for the part of the mascot that stands above the skyline band.
-       48vw is about 187px at 390px wide, clamped between 162px and 206px. */
+    /* Phone skyline is the full trim, about 1.8x its natural height (152px at 390px wide),
+       stretched edge to edge so the rides are not cropped. The 1600px WebP is sharp enough
+       at that size. Margin keeps the mascot's hat above the buttons. */
+    body.home-park img.park-skyline {
+        width: 100% !important;
+        height: calc(21.6875vw * 1.8) !important;
+        margin: 0 !important;
+        object-fit: fill !important;
+        object-position: center bottom !important;
+    }
+
     body.home-park .park-skyline-wrap {
-        margin-top: max(0px, calc(clamp(162px, 48vw, 206px) - 21.6875vw - 2px)) !important;
+        margin-top: max(0px, calc(clamp(162px, 48vw, 206px) - 21.6875vw * 1.8 - 2px)) !important;
     }
 
     body.home-park .park-hero-mascot {

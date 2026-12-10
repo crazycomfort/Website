@@ -6,8 +6,8 @@
     <link rel="preload" as="image" href="/assets/images/brand/mascot-left.webp" imagesrcset="/assets/images/brand/mascot-left-270.webp 270w, /assets/images/brand/mascot-left.webp 538w" imagesizes="(max-width: 599px) 140px, (max-width: 899px) 170px, 340px" type="image/webp" fetchpriority="high">
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fredoka-700.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/lilita-one-latin.woff2" crossorigin data-cc-fonts>
-    <link rel="preload" href="/dist/styles.css?v=202612100015" as="style">
-    <link id="site-css" rel="stylesheet" href="/dist/styles.css?v=202612100015">
+    <link rel="preload" href="/dist/styles.css?v=202612100230" as="style">
+    <link id="site-css" rel="stylesheet" href="/dist/styles.css?v=202612100230">
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -506,7 +506,10 @@
                 <div class="park-hero-mascot">
                     <img src="/assets/images/brand/mascot-left.webp" srcset="/assets/images/brand/mascot-left-270.webp 270w, /assets/images/brand/mascot-left.webp 538w" sizes="(max-width: 599px) 140px, (max-width: 899px) 170px, 340px" width="538" height="844" alt="Crazy Comfort mascot, a jester on a unicycle holding a wrench" fetchpriority="high" decoding="async">
                 </div>
-                <img class="park-skyline" src="/assets/images/brand/skyline-trim-1600.png" srcset="/assets/images/brand/skyline-trim-800.webp 800w, /assets/images/brand/skyline-trim-1600.webp 1600w, /assets/images/brand/skyline-trim-3200.webp 3200w" sizes="100vw" width="1600" height="347" alt="" decoding="async">
+                <picture>
+                    <source media="(max-width: 899px)" srcset="/assets/images/brand/skyline-trim-1600.webp" type="image/webp">
+                    <img class="park-skyline" src="/assets/images/brand/skyline-trim-1600.png" srcset="/assets/images/brand/skyline-trim-800.webp 800w, /assets/images/brand/skyline-trim-1600.webp 1600w, /assets/images/brand/skyline-trim-3200.webp 3200w" sizes="100vw" width="1600" height="347" alt="" decoding="async">
+                </picture>
             </div>
         </section>
 
