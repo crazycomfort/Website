@@ -814,7 +814,8 @@ const LEAD_FORM_NAMES = new Set([
     'heating-repair-request',
     'ac-repair-request',
     'maintenance-request',
-    'ductwork-request'
+    'ductwork-request',
+    'exit-heating-check'
 ]);
 const ADS_CONTACT_CONVERSION = 'AW-17839379589/-ZS0COa1_f8bEIWpvbpC';
 
@@ -838,7 +839,8 @@ function reportConfirmedLead(formName) {
             'heating-repair-request': 'Heating Repair Request',
             'ac-repair-request': 'AC Repair Request',
             'maintenance-request': 'Maintenance Request',
-            'ductwork-request': 'Ductwork Request'
+            'ductwork-request': 'Ductwork Request',
+            'exit-heating-check': 'Exit Heating Safety Check'
         };
         const leadEvent = {
             event_category: 'Contact',
@@ -921,8 +923,28 @@ function showRepairRequestSuccess(form) {
     });
 }
 
+function showExitHeatingCheckSuccess(form) {
+    const dialog = form.closest('.cc-exit-dialog');
+    const lead = dialog ? dialog.querySelector('.cc-exit-lead') : null;
+    if (lead) lead.hidden = true;
+    const thanks = document.createElement('div');
+    thanks.className = 'cc-exit-thanks';
+    thanks.setAttribute('role', 'status');
+    thanks.setAttribute('aria-live', 'polite');
+    thanks.setAttribute('tabindex', '-1');
+    const message = document.createElement('p');
+    message.textContent = "Thanks. We'll call or text to set up a time.";
+    thanks.appendChild(message);
+    form.replaceWith(thanks);
+    thanks.focus({ preventScroll: true });
+}
+
 function showLeadFormSuccess(form) {
     const formName = netlifyFormName(form);
+    if (formName === 'exit-heating-check') {
+        showExitHeatingCheckSuccess(form);
+        return;
+    }
     if (formName === 'heating-check') {
         showHeatingCheckSuccess(form);
         return;
@@ -1396,3 +1418,294 @@ runAfterIdle(function () {
     initAtticModal();
     initScrollAnimations();
 });
+
+// Gentle exit card for the $59 Heating Safety Check.
+// Shown at most once every 14 days. A form submit, call, or booking link
+// suppresses it until those localStorage keys are cleared.
+const EXIT_SEEN_KEY = 'ccExitHeatingCheck';
+const EXIT_OPTOUT_KEY = 'ccExitHeatingCheckOptOut';
+const EXIT_SEEN_MS = 14 * 24 * 60 * 60 * 1000;
+
+function exitStorageGet(key) {
+    try {
+        return window.localStorage.getItem(key);
+    } catch (err) {
+        return null;
+    }
+}
+
+function exitStorageSet(key, value) {
+    try {
+        window.localStorage.setItem(key, value);
+        return true;
+    } catch (err) {
+        return false;
+    }
+}
+
+let exitPopupMemoryBlock = false;
+
+function exitPopupOptedOut() {
+    return exitStorageGet(EXIT_OPTOUT_KEY) === '1';
+}
+
+function exitPopupSeenRecently() {
+    const raw = exitStorageGet(EXIT_SEEN_KEY);
+    if (!raw) return false;
+    const seenAt = Number(raw);
+    if (!seenAt) return true;
+    return (Date.now() - seenAt) < EXIT_SEEN_MS;
+}
+
+function exitPopupSuppressed() {
+    return exitPopupMemoryBlock || exitPopupOptedOut() || exitPopupSeenRecently();
+}
+
+function exitPopupRememberOptOut() {
+    exitPopupMemoryBlock = true;
+    exitStorageSet(EXIT_OPTOUT_KEY, '1');
+}
+
+function exitPopupBlockedPath() {
+    const path = (window.location.pathname || '/').toLowerCase();
+    const bare = path.replace(/\/+$/, '') || '/';
+    if (bare === '/heating-check' || bare === '/specials' || bare === '/contact') return true;
+    if (path.indexOf('booking') !== -1) return true;
+    if (path.indexOf('thank') !== -1) return true;
+    return false;
+}
+
+function exitPopupUsesPointerExit() {
+    return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+}
+
+function exitDialogMarkup() {
+    return ''
+        + '<div class="cc-exit-card">'
+        + '<button type="button" class="cc-exit-close" aria-label="Close">'
+        + '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
+        + '<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>'
+        + '</svg></button>'
+        + '<p class="cc-exit-kicker">Before you go</p>'
+        + '<h2 id="cc-exit-title" class="cc-exit-title">$59 Heating Safety Check</h2>'
+        + '<p id="cc-exit-lead" class="cc-exit-lead">Get your heat checked before the next cold snap.</p>'
+        + '<form class="cc-exit-form" name="exit-heating-check" method="POST" data-netlify="true" netlify-honeypot="bot-field">'
+        + '<input type="hidden" name="form-name" value="exit-heating-check">'
+        + '<input type="hidden" name="subject" value="Exit popup: $59 Heating Safety Check">'
+        + '<input type="hidden" name="service_requested" value="$59 Heating Safety Check">'
+        + '<input type="hidden" name="page" value="">'
+        + '<input type="hidden" name="utm_source" value="">'
+        + '<input type="hidden" name="utm_medium" value="">'
+        + '<input type="hidden" name="utm_campaign" value="">'
+        + '<input type="hidden" name="utm_content" value="">'
+        + '<input type="hidden" name="utm_term" value="">'
+        + '<p class="netlify-honeypot" hidden><label>Don\'t fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>'
+        + '<label class="cc-exit-field"><span class="cc-exit-label">Name</span>'
+        + '<input id="cc-exit-name" name="name" type="text" autocomplete="name" required aria-required="true"></label>'
+        + '<label class="cc-exit-field"><span class="cc-exit-label">Phone</span>'
+        + '<input id="cc-exit-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true"></label>'
+        + '<label class="cc-exit-field"><span class="cc-exit-label">ZIP <span class="cc-exit-optional">optional</span></span>'
+        + '<input id="cc-exit-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10"></label>'
+        + '<button type="submit" class="cc-exit-submit">Request this check</button>'
+        + '</form>'
+        + '<p class="cc-exit-alt"><a class="cc-exit-link" href="' + HCP_BOOKING_URL + '" data-track="book-online" data-book-label="Exit heating check" target="_blank" rel="noopener noreferrer">Book online</a>'
+        + ' or call <a class="cc-exit-link" href="tel:832-403-7466">832-403-7466</a>.</p>'
+        + '<button type="button" class="cc-exit-dismiss">No thanks</button>'
+        + '<p class="cc-exit-legal"><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-conditions">Terms &amp; Conditions</a></p>'
+        + '</div>';
+}
+
+function initExitHeatingCheck() {
+    document.addEventListener('submit', function () {
+        exitPopupRememberOptOut();
+    }, true);
+
+    document.addEventListener('click', function (event) {
+        const target = event.target;
+        if (!target || typeof target.closest !== 'function') return;
+        const link = target.closest('a[href^="tel:"], a[data-track="book-online"], a[href*="book.housecallpro.com"]');
+        if (!link) return;
+        exitPopupRememberOptOut();
+    }, true);
+
+    if (exitPopupBlockedPath() || !document.body) return;
+    if (exitPopupSuppressed()) return;
+
+    let dialog = document.getElementById('cc-exit-dialog');
+    let created = false;
+    if (!dialog) {
+        dialog = document.createElement('dialog');
+        dialog.id = 'cc-exit-dialog';
+        dialog.className = 'cc-exit-dialog';
+        dialog.innerHTML = exitDialogMarkup();
+        dialog.inert = true;
+        document.body.appendChild(dialog);
+        created = true;
+    }
+
+    if (typeof dialog.showModal !== 'function') return;
+
+    dialog.setAttribute('aria-labelledby', 'cc-exit-title');
+    dialog.setAttribute('aria-describedby', 'cc-exit-lead');
+    if (!dialog.hasAttribute('tabindex')) dialog.setAttribute('tabindex', '-1');
+
+    const form = dialog.querySelector('form');
+    if (!form) return;
+    const pageField = form.querySelector('input[name="page"]');
+    if (pageField) pageField.value = window.location.pathname.slice(0, 300);
+    if (created) bindLeadForm(form);
+
+    let returnFocus = null;
+
+    function finishClose() {
+        document.documentElement.classList.remove('cc-exit-open');
+        dialog.inert = true;
+        const back = returnFocus;
+        returnFocus = null;
+        if (back && typeof back.focus === 'function' && document.contains(back)) {
+            back.focus({ preventScroll: true });
+        }
+    }
+
+    dialog.addEventListener('close', finishClose);
+
+    function closeExitPopup() {
+        if (!dialog.open) return;
+        dialog.close();
+    }
+
+    const closeBtn = dialog.querySelector('.cc-exit-close');
+    const dismissBtn = dialog.querySelector('.cc-exit-dismiss');
+    if (closeBtn) closeBtn.addEventListener('click', closeExitPopup);
+    if (dismissBtn) dismissBtn.addEventListener('click', closeExitPopup);
+
+    dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) closeExitPopup();
+    });
+
+    function exitFocusable() {
+        return Array.prototype.filter.call(
+            dialog.querySelectorAll('button, a[href], input, textarea, select'),
+            function (el) {
+                if (el.disabled || el.tabIndex < 0) return false;
+                if (el.closest('[hidden]')) return false;
+                return true;
+            }
+        );
+    }
+
+    dialog.addEventListener('keydown', function (event) {
+        if (event.key !== 'Tab' || !dialog.open) return;
+        const focusable = exitFocusable();
+        if (!focusable.length) {
+            event.preventDefault();
+            return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+        if (event.shiftKey) {
+            if (active === first || active === dialog || !dialog.contains(active)) {
+                event.preventDefault();
+                last.focus();
+            }
+            return;
+        }
+        if (active === last || !dialog.contains(active)) {
+            event.preventDefault();
+            first.focus();
+        }
+    });
+
+    function openExitPopup() {
+        if (dialog.open || exitPopupSuppressed()) return;
+        const active = document.activeElement;
+        if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName) && !dialog.contains(active)) return;
+        returnFocus = active && active !== document.body ? active : null;
+        dialog.inert = false;
+        try {
+            dialog.showModal();
+        } catch (err) {
+            dialog.inert = true;
+            return;
+        }
+        exitPopupMemoryBlock = true;
+        exitStorageSet(EXIT_SEEN_KEY, String(Date.now()));
+        document.documentElement.classList.add('cc-exit-open');
+        dialog.focus({ preventScroll: true });
+    }
+
+    if (exitPopupUsesPointerExit()) {
+        // Dwell is checked when the pointer actually leaves. Nothing opens on a timer.
+        document.addEventListener('mouseout', function (event) {
+            if (dialog.open || exitPopupSuppressed()) return;
+            if (performance.now() < 10000) return;
+            if (event.relatedTarget || event.toElement) return;
+            if (event.clientY > 0) return;
+            openExitPopup();
+        });
+        return;
+    }
+
+    // Phones: after a finger has reached the halfway point, a fast fling that
+    // arrives in the top quarter opens the card. No show-timer. Anchor jumps
+    // and slow scrolls never arm it, because they are not touch flings.
+    let reachedHalf = false;
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    let gestureStartY = lastY;
+    let gestureStartT = lastT;
+    let flickingUp = false;
+    let lastTouchAt = 0;
+
+    document.addEventListener('touchmove', function () {
+        lastTouchAt = performance.now();
+    }, { passive: true });
+
+    window.addEventListener('scroll', function () {
+        const now = performance.now();
+        const y = window.scrollY;
+        const scrollingEl = document.scrollingElement || document.documentElement;
+        const scrollable = scrollingEl.scrollHeight - window.innerHeight;
+        const touchRecent = lastTouchAt && (now - lastTouchAt) <= 1800;
+
+        if (!touchRecent || dialog.open || exitPopupSuppressed() || scrollable < 480) {
+            flickingUp = false;
+            lastY = y;
+            lastT = now;
+            gestureStartY = y;
+            gestureStartT = now;
+            return;
+        }
+
+        const progress = y / scrollable;
+        if (y > lastY + 1 && progress >= 0.5) reachedHalf = true;
+
+        const goingUp = y < lastY - 1;
+        const gap = now - lastT;
+        if (goingUp && (!flickingUp || gap > 280 || (now - gestureStartT) > 1800)) {
+            gestureStartY = lastY;
+            gestureStartT = now;
+            flickingUp = true;
+        } else if (!goingUp) {
+            flickingUp = false;
+            gestureStartY = y;
+            gestureStartT = now;
+        }
+
+        const traveled = gestureStartY - y;
+        const elapsed = Math.max(16, now - gestureStartT);
+        const minTravel = Math.max(window.innerHeight * 0.45, scrollable * 0.18);
+        const velocity = traveled / elapsed;
+        const nearTop = progress <= 0.25;
+        if (reachedHalf && flickingUp && nearTop && traveled >= minTravel && velocity >= 1.1 && elapsed <= 1800) {
+            openExitPopup();
+        }
+
+        lastY = y;
+        lastT = now;
+    }, { passive: true });
+}
+
+if (document.body) initExitHeatingCheck();
+else document.addEventListener('DOMContentLoaded', initExitHeatingCheck);

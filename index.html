@@ -1079,6 +1079,46 @@
         </div>
     </footer>
 
+    <dialog id="cc-exit-dialog" class="cc-exit-dialog" tabindex="-1" inert aria-labelledby="cc-exit-title" aria-describedby="cc-exit-lead">
+        <div class="cc-exit-card">
+            <button type="button" class="cc-exit-close" aria-label="Close">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                    <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+                </svg>
+            </button>
+            <p class="cc-exit-kicker">Before you go</p>
+            <h2 id="cc-exit-title" class="cc-exit-title">$59 Heating Safety Check</h2>
+            <p id="cc-exit-lead" class="cc-exit-lead">Get your heat checked before the next cold snap.</p>
+            <form class="cc-exit-form" name="exit-heating-check" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="exit-heating-check">
+                <input type="hidden" name="subject" value="Exit popup: $59 Heating Safety Check">
+                <input type="hidden" name="service_requested" value="$59 Heating Safety Check">
+                <input type="hidden" name="page" value="">
+                <input type="hidden" name="utm_source" value="">
+                <input type="hidden" name="utm_medium" value="">
+                <input type="hidden" name="utm_campaign" value="">
+                <input type="hidden" name="utm_content" value="">
+                <input type="hidden" name="utm_term" value="">
+                <p class="netlify-honeypot" hidden><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                <label class="cc-exit-field">
+                    <span class="cc-exit-label">Name</span>
+                    <input id="cc-exit-name" name="name" type="text" autocomplete="name" required aria-required="true">
+                </label>
+                <label class="cc-exit-field">
+                    <span class="cc-exit-label">Phone</span>
+                    <input id="cc-exit-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true">
+                </label>
+                <label class="cc-exit-field">
+                    <span class="cc-exit-label">ZIP <span class="cc-exit-optional">optional</span></span>
+                    <input id="cc-exit-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10">
+                </label>
+                <button type="submit" class="cc-exit-submit">Request this check</button>
+            </form>
+            <p class="cc-exit-alt"><a class="cc-exit-link" href="https://book.housecallpro.com/book/CrazyComfort/f81d5ca01b9c4621a3a4f261954ac6ac?v2=true" data-track="book-online" data-book-label="Exit heating check" target="_blank" rel="noopener noreferrer">Book online</a> or call <a class="cc-exit-link" href="tel:832-403-7466">832-403-7466</a>.</p>
+            <button type="button" class="cc-exit-dismiss">No thanks</button>
+            <p class="cc-exit-legal"><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-conditions">Terms &amp; Conditions</a></p>
+        </div>
+    </dialog>
     <script src="/dist/main.js?v=202612091800" defer></script>
 </body>
 </html>
