@@ -7,6 +7,7 @@ Live lead forms are Netlify Forms. Each form is static HTML with `data-netlify="
 | `contact` | `/contact/` |
 | `homepage-contact` | `/` |
 | `heating-check` | `/heating-check/` |
+| `exit-heating-check` | `/` (exit-intent card; `src/js/main.js` reuses this form name on other pages) |
 | `heating-repair-request` | `/services/heating-repair/` |
 | `ac-repair-request` | `/services/ac-repair/` |
 
