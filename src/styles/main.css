@@ -9,6 +9,7 @@
 html {
     overflow-x: hidden;
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--total-header-height, 154px) + 0.85rem);
 }
 
 /* Layout Stability - Prevent mobile jumping/layout shifts */
