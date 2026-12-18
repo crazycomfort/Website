@@ -183,7 +183,7 @@ body.site-brand .top-bar-emergency-short {
 }
 
 /* On a narrow phone the full label crowds the rating off the bar. */
-@media (max-width: 414px) {
+@media (max-width: 520px) {
     body.site-brand .top-bar-emergency {
         padding: 0 0.28rem;
         font-size: 0.62rem;
@@ -1040,7 +1040,13 @@ body.site-brand:not(.home-park) main > .homepage-section:first-of-type {
 body.site-brand:not(.home-park) main > .homepage-section:first-of-type,
 body.site-brand:not(.home-park) main > section:first-of-type,
 body.site-brand .specials-page {
-    padding-top: var(--total-header-height) !important;
+    padding-top: calc(var(--total-header-height) + 1.15rem) !important;
+}
+
+/* Theme-park skyline stays on the homepage hero only. Inner pages stay plain. */
+body.site-brand:not(.home-park) main .park-skyline,
+body.site-brand:not(.home-park) main .park-skyline-wrap {
+    display: none !important;
 }
 
 body.site-brand:not(.home-park) main > .park-skyline,
@@ -2542,4 +2548,106 @@ html.cc-exit-open body {
     .cc-exit-title {
         font-size: 1.35rem !important;
     }
+}
+
+/* Keep the homepage top bar at its current height. Inner pages need the extra
+   room so the Google reviews pill is not clipped. */
+body.home-park {
+    --top-bar-height: 38px;
+}
+
+@media (max-width: 768px) {
+    body.home-park {
+        --top-bar-height: 34px;
+    }
+}
+
+/* Inner-page lime bar: phone, 24/7 tag, and reviews pill stay fully visible. */
+body.site-brand:not(.home-park) .top-contact-bar {
+    height: var(--top-bar-height) !important;
+    min-height: var(--top-bar-height) !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    overflow: hidden;
+}
+
+body.site-brand:not(.home-park) .top-contact-bar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    min-width: 0;
+    padding-left: 0.7rem !important;
+    padding-right: 0.55rem !important;
+}
+
+body.site-brand:not(.home-park) .top-bar-phone {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 58%;
+}
+
+body.site-brand:not(.home-park) .top-contact-bar .cc-rating,
+body.site-brand:not(.home-park) .top-contact-bar .cc-rating:hover {
+    flex: 0 1 auto;
+    height: auto !important;
+    max-height: calc(var(--top-bar-height) - 10px);
+    margin: 0 0 0 auto !important;
+    padding: 0.16rem 0.52rem !important;
+    border-width: 1.5px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.15 !important;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+@media (max-width: 430px) {
+    body.site-brand:not(.home-park) .top-bar-phone {
+        font-size: 0.86rem !important;
+        letter-spacing: 0;
+        gap: 0.2rem;
+        max-width: none;
+    }
+
+    body.site-brand:not(.home-park) .top-contact-bar .cc-rating,
+    body.site-brand:not(.home-park) .top-contact-bar .cc-rating:hover {
+        font-size: 0.72rem !important;
+        padding: 0.14rem 0.4rem !important;
+    }
+}
+
+@media (min-width: 769px) {
+    body.site-brand:not(.home-park) .top-contact-bar .cc-rating,
+    body.site-brand:not(.home-park) .top-contact-bar .cc-rating:hover {
+        font-size: 0.88rem !important;
+        padding: 0.2rem 0.7rem !important;
+    }
+}
+
+/* Content lists: restore marker indent after the global padding reset. */
+body.site-brand main ul:not(.fs-facts):not(.fs-chips):not(.cc-trust):not(.nav-menu):not(.dropdown-menu):not(.footer-links):not(.footer-contact),
+body.site-brand main ol:not(.fs-steps),
+body.lp-light main ul:not(.cc-trust),
+body.lp-light main ol {
+    padding-left: 1.45rem !important;
+    margin-top: 0.55rem;
+    margin-bottom: 0.8rem;
+}
+
+body.site-brand main ul:not(.fs-facts):not(.fs-chips):not(.cc-trust) > li,
+body.site-brand main ol:not(.fs-steps) > li {
+    padding-left: 0.2rem;
+}
+
+@media (max-width: 768px) {
+    body.site-brand .container,
+    body.lp-light .container {
+        overflow-x: visible !important;
+    }
+}
+
+body.site-brand .cc-owned,
+body.site-brand .breadcrumb,
+body.site-brand main h1 {
+    scroll-margin-top: calc(var(--total-header-height) + 0.85rem);
 }

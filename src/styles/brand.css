@@ -2003,7 +2003,7 @@ body.lp-light .logo-image,
 @media (min-width: 769px) {
     body.site-brand,
     body.lp-light {
-        --top-bar-height: 38px;
+        --top-bar-height: 46px;
         --header-height: 100px;
         --total-header-height: calc(100px + var(--top-bar-height));
     }
@@ -2098,13 +2098,13 @@ body.lp-light .logo-image,
     :root {
         --header-h-mobile: 88px;
         --header-height: 88px;
-        --top-bar-height: 34px;
+        --top-bar-height: 44px;
     }
 
     body.site-brand .top-contact-bar {
-        min-height: 32px;
-        padding-top: 0.2rem;
-        padding-bottom: 0.2rem;
+        min-height: var(--top-bar-height);
+        padding-top: 0;
+        padding-bottom: 0;
     }
 
     body.site-brand {

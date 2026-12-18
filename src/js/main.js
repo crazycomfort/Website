@@ -241,26 +241,6 @@ function initWrapChrome() {
             return '<li>' + item.replace(/&/g, '&amp;') + '</li>';
         }).join('');
     }
-    if (!document.body.classList.contains('home-park')) {
-        var bandHost = document.querySelector('main > .homepage-section') || document.querySelector('main > section');
-        if (bandHost && !bandHost.querySelector('.park-skyline') && !document.querySelector('main > .park-skyline')) {
-            var band = skylineBand();
-            var display = window.getComputedStyle(bandHost).display;
-            if (display === 'flex' || display === 'inline-flex' || display === 'grid') {
-                bandHost.parentNode.insertBefore(band, bandHost);
-                bandHost.style.paddingTop = '2rem';
-            } else {
-                bandHost.insertBefore(band, bandHost.firstChild);
-                var pad = window.getComputedStyle(bandHost);
-                var padL = parseFloat(pad.paddingLeft) || 0;
-                var padR = parseFloat(pad.paddingRight) || 0;
-                if (padL || padR) {
-                    band.style.marginLeft = (-padL) + 'px';
-                    band.style.width = 'calc(100% + ' + (padL + padR) + 'px)';
-                }
-            }
-        }
-    }
     var footer = document.querySelector('footer');
     if (!footer) return;
     if (!footer.querySelector('.park-skyline')) footer.insertBefore(skylineBand(), footer.firstChild);
