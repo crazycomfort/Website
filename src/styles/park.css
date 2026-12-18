@@ -1043,6 +1043,12 @@ body.site-brand .specials-page {
     padding-top: calc(var(--total-header-height) + 1.15rem) !important;
 }
 
+/* Theme-park skyline stays on the homepage hero only. Inner pages stay plain. */
+body.site-brand:not(.home-park) main .park-skyline,
+body.site-brand:not(.home-park) main .park-skyline-wrap {
+    display: none !important;
+}
+
 body.site-brand:not(.home-park) main > .park-skyline,
 body.site-brand:not(.home-park) main > .homepage-section:first-of-type > .park-skyline,
 body.site-brand:not(.home-park) main > section:first-of-type > .park-skyline,
