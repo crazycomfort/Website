@@ -403,7 +403,7 @@ function initLiveGoogleReviews(options) {
         applyLiveGoogleReviews(doc, data, pathname);
       })
       .catch(function () {
-        // Static 28-review baseline stays in place.
+        // Static 322-review baseline stays in place.
       });
   };
   if (doc.readyState === "loading") {
