@@ -1399,7 +1399,7 @@ runAfterIdle(function () {
     initScrollAnimations();
 });
 
-// Gentle exit card for the $59 Heating Safety Check.
+// Gentle exit card for the $69 Heating Safety Check.
 // Shown at most once every 14 days. A form submit, call, or booking link
 // suppresses it until those localStorage keys are cleared.
 const EXIT_SEEN_KEY = 'ccExitHeatingCheck';
@@ -1467,12 +1467,12 @@ function exitDialogMarkup() {
         + '<path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>'
         + '</svg></button>'
         + '<p class="cc-exit-kicker">Before you go</p>'
-        + '<h2 id="cc-exit-title" class="cc-exit-title">$59 Heating Safety Check</h2>'
+        + '<h2 id="cc-exit-title" class="cc-exit-title">$69 Heating Safety Check</h2>'
         + '<p id="cc-exit-lead" class="cc-exit-lead">Get your heat checked before the next cold snap.</p>'
         + '<form class="cc-exit-form" name="exit-heating-check" method="POST" data-netlify="true" netlify-honeypot="bot-field">'
         + '<input type="hidden" name="form-name" value="exit-heating-check">'
-        + '<input type="hidden" name="subject" value="Exit popup: $59 Heating Safety Check">'
-        + '<input type="hidden" name="service_requested" value="$59 Heating Safety Check">'
+        + '<input type="hidden" name="subject" value="Exit popup: $69 Heating Safety Check">'
+        + '<input type="hidden" name="service_requested" value="$69 Heating Safety Check">'
         + '<input type="hidden" name="page" value="">'
         + '<input type="hidden" name="utm_source" value="">'
         + '<input type="hidden" name="utm_medium" value="">'
